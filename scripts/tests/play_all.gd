@@ -75,4 +75,6 @@ func _run() -> void:
 	print("RESULTS PLAYED: %d   PROBLEMS: %d" % [played, bad])
 	for f in [save.path, save.path + ".bak", save.path + ".tmp"]:
 		if FileAccess.file_exists(f): DirAccess.remove_absolute(f)
+	if main.current: main.stop_show()
+	await root.get_node("Sound").hush()
 	quit(1 if bad else 0)

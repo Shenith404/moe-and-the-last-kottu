@@ -82,7 +82,7 @@ func _run() -> void:
 		main.start_scene(story.owner_scene[id], false)
 		main.choose(id)
 		main.skip()
-		for i in 24: await process_frame
+		for i in 6: await process_frame
 		await _check("panel " + id)
 	await _shot("%s/panel_%s.png" % [dir, a.size])
 	# Every subtitle at the largest size.
@@ -108,6 +108,8 @@ func _run() -> void:
 	await _shot("%s/subtitle_%s.png" % [dir, a.size])
 	print("TEXT %s: looked at %d texts, tallest subtitle %d, PROBLEMS %d" % [a.size, looked, most, bad])
 	for f: String in [save.path, save.path + ".bak"]: DirAccess.remove_absolute(f)
+	if main.current: main.stop_show()
+	await root.get_node("Sound").hush()
 	quit(1 if bad else 0)
 
 func _shot(path: String) -> void:

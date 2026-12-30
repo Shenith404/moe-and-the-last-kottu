@@ -149,4 +149,6 @@ func _run() -> void:
 	print("VOICE lines %d, without a voice file %d" % [story.lines.size(), no_voice])
 	print("RULES passed %d, PROBLEMS %d" % [good, bad])
 	for f: String in [save.path, save.path + ".bak"]: DirAccess.remove_absolute(f)
+	if main.current: main.stop_show()
+	await root.get_node("Sound").hush()
 	quit(1 if bad else 0)

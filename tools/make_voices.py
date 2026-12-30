@@ -55,6 +55,9 @@ def main():
         c, e = r["character"], r["emotion"]; x = special(c, r["text"], e); rate = SR
         if x is not None: rate = FX
         else:
+            import torch
+            if not hasattr(torch.jit, "script"): torch.jit.script = lambda f=None, *a, **k: f      # newer torch dropped it; a helper library still asks for it
+            torch.set_num_threads(2)
             from kokoro import KPipeline
             v, p, s = CAST[c]; lang = v[0]
             if lang not in pipes: pipes[lang] = KPipeline(lang_code=lang, repo_id="hexgrad/Kokoro-82M", device="cpu")

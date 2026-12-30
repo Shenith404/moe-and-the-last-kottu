@@ -68,3 +68,12 @@ func music(track: String) -> void:
 func voice_level() -> float:
 	var i := AudioServer.get_bus_index("Voice")
 	return clampf(remap(AudioServer.get_bus_peak_volume_left_db(i, 0) - AudioServer.get_bus_volume_db(i), -34.0, -9.0, 0.0, 1.0), 0.0, 1.0)
+
+## Stops every sound and waits for the sound card to let go, so the game closes cleanly.
+func hush() -> void:
+	for p: Node in get_tree().root.find_children("*", "AudioStreamPlayer", true, false): p.stop()
+	_music.stream = null
+	_cache.clear()
+	await get_tree().create_timer(0.05, true, false, true).timeout
+	var until := Time.get_ticks_msec() + 200
+	while Time.get_ticks_msec() < until: await get_tree().process_frame

@@ -103,4 +103,6 @@ func _run() -> void:
 	print("rounds %d  actions %s" % [n, counts])
 	print("MASH seed %d: PROBLEMS %d" % [a.seed, bad])
 	for f: String in [save.path, save.path + ".bak"]: DirAccess.remove_absolute(f)
+	if main.current: main.stop_show()
+	await root.get_node("Sound").hush()
 	quit(1 if bad else 0)

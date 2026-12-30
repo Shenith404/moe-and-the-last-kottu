@@ -20,6 +20,7 @@ var _skip_to: Callable
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().auto_accept_quit = false
 	stage = Node2D.new()
 	stage.process_mode = Node.PROCESS_MODE_PAUSABLE
 	add_child(stage)
@@ -37,6 +38,17 @@ func _ready() -> void:
 	top.add_child(menus)
 	menus.apply_window()
 	go_menu()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST: leave()
+
+var _leaving := false
+func leave() -> void:
+	if _leaving: return
+	_leaving = true
+	stop_show()
+	await Sound.hush()
+	get_tree().quit()
 
 func _set_state(s: int) -> void:
 	state = s

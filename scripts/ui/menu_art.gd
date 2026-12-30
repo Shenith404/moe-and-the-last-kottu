@@ -4,10 +4,12 @@ extends Control
 const LOOK := Vector2(-330, -250)
 var world := Node2D.new()
 
-func _ready() -> void:
+func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	z_index = -60
+
+func _ready() -> void:
 	add_child(world)
 	resized.connect(_fit)
 	_fit()
@@ -40,4 +42,4 @@ func _fit() -> void:
 	world.position = size / 2.0 - LOOK
 
 func _process(_dt: float) -> void:
-	_dish.position = _moe.position + (_moe.hand_global("r") - _moe.global_position) + Vector2(0, -34)
+	_dish.position = _moe.position + (_moe.hand_global("r") - _moe.global_position) + Vector2(26, -34)

@@ -67,7 +67,7 @@ func open_main() -> void:
 	hold.add_child(UiKit.button("Gallery", open_gallery, Pal.TEAL_DARK))
 	hold.add_child(UiKit.button("Settings", open_settings, Pal.TEAL_DARK))
 	hold.add_child(UiKit.button("Credits", open_credits, Pal.TEAL_DARK))
-	hold.add_child(UiKit.button("Quit", func() -> void: get_tree().quit(), Pal.PLUM_LIGHT))
+	hold.add_child(UiKit.button("Quit", main.leave, Pal.PLUM_LIGHT))
 	_focus(first if first else play)
 	if Save.notice != "":
 		var n := UiKit.label(Save.notice, 26, Pal.INK)

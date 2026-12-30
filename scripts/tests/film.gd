@@ -81,4 +81,6 @@ func _run() -> void:
 		print("%s: %.1f s, %d pictures" % [id, ticks / 30.0, pics.size()])
 	for f in [save.path, save.path + ".bak", save.path + ".tmp"]:
 		if FileAccess.file_exists(f): DirAccess.remove_absolute(f)
+	if main.current: main.stop_show()
+	await root.get_node("Sound").hush()
 	quit()
