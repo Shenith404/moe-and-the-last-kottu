@@ -14,8 +14,8 @@ func set_stage() -> void:
 		diners.append(d)
 		p("big_diner", x + 62, FLOOR, 0.8, 2)
 		p("dish", x + 74, -62, 0.6, 3)
-	waiter = a("person", -170, "hips", "bored", -1)
-	waiter.coat = Pal.INK
+	waiter = a("person", -170, "hips", "bored", -1, "apron")
+	waiter.coat = Pal.CHILLI_DARK
 	cast["waiter"] = waiter
 	cast["diner"] = diners[0]
 	moe = a("moe", -480, "idle", "normal")
@@ -104,11 +104,14 @@ func soup() -> void:
 	sfx("rattle", 1, -6)
 	await w(0.9)
 
-func skates() -> void:
-	for k: float in [-14.0, 18.0]:
-		var s_ := p("skates", 0, 0, 0.32, 0)
+func _skates() -> void:
+	for side: float in [-34.0, 34.0]:
+		var s_ := p("skates", 0, 0, 0.3, 1)
 		s_.reparent(moe, false)
-		s_.position = Vector2(k, -4)
+		s_.position = Vector2(side, 2)
+
+func skates() -> void:
+	_skates()
 	act(moe, "surf", "happy")
 	go(moe, Vector2(-250, FLOOR), 1.4, Tween.TRANS_QUAD, Tween.EASE_IN)
 	await say()
@@ -117,6 +120,7 @@ func skates() -> void:
 	for i in 4:
 		cut(["dining", "corridor", "luggage", "corridor"][i], Vector2(0, -200), 1.2)
 		moe = a("moe", -800, "surf" if i < 2 else "fall", "worried" if i < 2 else "panic")
+		_skates()
 		sfx("whoosh", 1.0 + i * 0.12)
 		if i == 1: say()
 		var s := 0.75 - i * 0.13
@@ -125,6 +129,7 @@ func skates() -> void:
 	cut("sunrise", Vector2(0, -240), 1.0)
 	p("big_carriage", -900, 62, 1.0, 1)
 	moe = a("moe", -700, "fall", "panic")
+	_skates()
 	sfx("slide_down")
 	await hop(moe, Vector2(-160, 44), 150, 0.7).finished
 	moe.set_anim("surf")

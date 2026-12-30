@@ -43,7 +43,7 @@ func ramp() -> void:
 	var tk := p("big_tuktuk", -1300, 40, 1.1, 4)
 	tk.colour = Pal.CHILLI
 	tk.level = 1.0
-	var d := person(0, Pal.TEAL, "sit", 1.0, "cap", "bored")
+	var d := person(0, Pal.LANTERN, "sit", 1.0, "cap", "bored")
 	cast["driver"] = d
 	d.scale = Vector2.ONE * 0.72
 	d.z_index = 3
@@ -58,8 +58,8 @@ func ramp() -> void:
 	slow(0.35)
 	go(r, Vector2(-1700, 40), 0.6, Tween.TRANS_LINEAR)
 	look(Vector2(150, -460), 1.5, 0.35)
-	hop(tk, Vector2(420, -320), 260, 2.4)
-	to(tk, "rotation", 0.1, 2.2)
+	hop(tk, Vector2(420, -320), 260, 1.9)
+	to(tk, "rotation", 0.1, 1.8)
 	say(0.0)
 	while speaking(): await get_tree().process_frame
 	d.facing = -1
@@ -161,6 +161,8 @@ func hook() -> void:
 	sfx("train_horn")
 	var pas := person(-760, Pal.TEAL, "sit", 1.0, "tophat", "bored")
 	pas.z_index = 3
+	var bench := p("seat", -768, 0, 1.0, 2)
+	go(bench, Vector2(-648, -4), 1.8)
 	go(pas, Vector2(-640, 44), 1.8)
 	await w(1.0)
 	await say()

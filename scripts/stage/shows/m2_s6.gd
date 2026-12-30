@@ -68,7 +68,7 @@ func _process(dt: float) -> void:
 func kite() -> void:
 	var k := p("kite", -120, -250, 1.1, 6)
 	pop(k)
-	hold(k, moe, "r", Vector2(20, -90))
+	hold(k, moe, "r", Vector2(34, -150))
 	act(moe, "hold_up", "happy")
 	sfx("wind")
 	sfx("flap")
@@ -78,20 +78,16 @@ func kite() -> void:
 	moe.set_anim("hold_up")
 	await say()
 	say()
-	to(moe, "scale", Vector2.ONE * 0.05, 3.0, Tween.TRANS_QUAD, Tween.EASE_OUT)
-	to(k, "scale", Vector2.ONE * 0.05, 3.0, Tween.TRANS_QUAD, Tween.EASE_OUT)
-	go(moe, Vector2(330, -720), 3.0, Tween.TRANS_QUAD, Tween.EASE_OUT)
+	to(moe, "scale", Vector2.ONE * 0.13, 3.0, Tween.TRANS_QUAD, Tween.EASE_OUT)
+	to(k, "scale", Vector2.ONE * 0.13, 3.0, Tween.TRANS_QUAD, Tween.EASE_OUT)
+	go(moe, Vector2(330, -690), 3.0, Tween.TRANS_QUAD, Tween.EASE_OUT)
 	sfx("slide_up", 0.7)
 	await w(3.0)
 	while speaking(): await w(0.05)
-	drop(k)
-	k.visible = false
-	moe.visible = false
-	var d := p("pea", 330, -720, 0.8, 6)
-	d.colour = Pal.CREAM
 	sfx("sparkle", 1.4, -8)
-	fx("sparks", Vector2(330, -720), 5, 0.4)
-	look(Vector2(200, -560), 1.5, 0.9)
+	fx("sparks", Vector2(330, -700), 5, 0.4)
+	hold(k, moe, "r", Vector2(5, -20))
+	look(Vector2(260, -600), 2.0, 0.9)
 	await say()
 	await w(0.3)
 
@@ -108,7 +104,7 @@ func glue() -> void:
 	await say()
 	g.queue_free()
 	await say()
-	var cal := p("calendar", 330, -330, 1.2, 9)
+	var cal := p("calendar", 180, -330, 1.1, 9)
 	pop(cal)
 	var nest: Prop = null
 	for i in 5:

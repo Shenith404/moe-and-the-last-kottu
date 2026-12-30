@@ -760,6 +760,8 @@ func _p_big_station() -> void:
 	L([V(0, -505), V(19, -497)], 6, Pal.INK, false)
 
 func _p_big_bridge() -> void:
+	for i in 7: R(-196 + i * 62, -376, 14, 50, Pal.WOOD_DARK)
+	R(-216, -386, 432, 16, Pal.WOOD, true, 6)
 	R(-210, -330, 420, 80, Color("8a6a5a"), true, 6)
 	for i in 6: R(-200 + i * 68, -322, 60, 28, Color("a07d6a"), false)
 	if level > 0.0:

@@ -58,6 +58,7 @@ func mail() -> void:
 	to(moe, "scale", Vector2(0.25, 0.25), 0.5)
 	await w(0.5)
 	moe.visible = false
+	s_.visible = false
 	sfx("gulp")
 	to(chute, "scale", Vector2(1.12, 0.92), 0.12)
 	await w(0.12)
@@ -83,10 +84,11 @@ func parrot() -> void:
 	sfx("click", 0.6)
 	sfx("squeak", 0.7)
 	for i in 5:
-		var h := person(-820 + i * 78, [Pal.LANTERN, Pal.TEAL, Pal.CHILLI, Pal.PLUM_LIGHT, Color("8fb84a")][i], "write", 1.0, ["cap", "bun", "", "tophat", "cap"][i], "happy")
+		var h := person(-880 + i * 78, [Pal.LANTERN, Pal.TEAL, Pal.CHILLI, Pal.PLUM_LIGHT, Color("8fb84a")][i], "write", 1.0, ["cap", "bun", "", "tophat", "cap"][i], "happy")
 		go(h, Vector2(h.position.x + 110, FLOOR), 0.6)
 	look(Vector2(-240, -170), 1.45, 0.6)
 	act(moe, "stiff", "shock")
+	moe.z_index = 5
 	b.look = Vector2(0.4, -0.2)
 	await say()
 	act(moe, "shout", "panic")

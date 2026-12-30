@@ -236,7 +236,8 @@ func do_dance() -> void:
 	await say()
 	await w(0.6)
 	act(moe, "hips", "sly")
-	var c := p("teacup", 260, -112, 0.4, 5)
+	var c := p("teacup", 0, 0, 0.4, 5)
+	hold(c, baron, "l", Vector2(0, -10))
 	sfx("ding", 1.4)
 	recipe.visible = false
 	await say()

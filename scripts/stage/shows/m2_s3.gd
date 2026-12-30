@@ -38,8 +38,8 @@ func intro() -> void:
 func harmony() -> void:
 	act(moe, "sing", "sing")
 	dark(0.35, 0.6, Color("0a2440"))
-	p("spot", -400, FLOOR, 0.9, -1)
-	p("spot", 260, FLOOR, 1.5, -1)
+	p("spot", -400, FLOOR, 0.9, -3)
+	p("spot", 260, FLOOR, 1.5, -3)
 	for i in 3:
 		var n := p("music", -340 + i * 60, -260, 0.55, 8)
 		hop(n, Vector2(420 + i * 70, -420), 90 + i * 30, 3.4)

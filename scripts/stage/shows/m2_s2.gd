@@ -103,7 +103,7 @@ func seat() -> void:
 	var cover := p("seat", -240, -44, 1.15, -1)
 	cover.visible = false
 	await say()
-	var man: Humanoid = a("giant", 900, "walk", "bored", -1)
+	var man: Humanoid = a("giant", 900, "walk", "bored", -1, "tophat")
 	man.scale = Vector2.ONE * 0.72
 	cast["largeman"] = man
 	mild.visible = false

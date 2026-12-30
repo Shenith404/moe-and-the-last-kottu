@@ -47,11 +47,14 @@ func _run() -> void:
 		var parts := id.split(":")
 		if id.begins_with("m"):
 			if id in ["menu", "missions"]: parts = ["page", id]
+			elif not root.get_node("Story").owner_scene.has(id):
+				print("UNKNOWN RESULT: ", id)
+				continue
 			else:
 				main.replaying = false
 				main.start_scene(root.get_node("Story").owner_scene[id], false)
 				main.choose(id)
-		if parts[0] in ["gallery", "settings", "credits"]: parts = ["page", id]
+		if id in ["gallery", "settings", "credits"]: parts = ["page", id]
 		match parts[0]:
 			"intro": main.start_scene(parts[1], true)
 			"cards": main.start_scene(parts[1], false)

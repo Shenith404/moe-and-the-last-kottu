@@ -237,7 +237,10 @@ func say(tail := 0.12) -> void:
 	Sound.speaking = 1
 	var ticket := _voice
 	subtitle.emit(line, secs)
-	await w(secs)
+	# Speech keeps its normal speed during slow motion.
+	var talk := create_tween().set_ignore_time_scale(true)
+	talk.tween_interval(maxf(secs / fast, 0.001))
+	await talk.finished
 	if _voice == ticket or stream == null:
 		Sound.speaking = 0
 		if is_instance_valid(who): who.talking = false

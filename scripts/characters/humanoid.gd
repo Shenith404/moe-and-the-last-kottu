@@ -11,7 +11,6 @@ const BODY := {
 	"bland": {torso = 108.0, thigh = 48.0, shin = 50.0, arm = 50.0, fore = 50.0, head = 44.0, limb = 16.0},
 	"person": {torso = 78.0, thigh = 46.0, shin = 46.0, arm = 42.0, fore = 42.0, head = 40.0, limb = 15.0},
 	"granny": {torso = 56.0, thigh = 30.0, shin = 30.0, arm = 32.0, fore = 32.0, head = 38.0, limb = 13.0},
-	"largeman_": {torso = 130.0, thigh = 40.0, shin = 40.0, arm = 60.0, fore = 58.0, head = 50.0, limb = 24.0},
 	"giant": {torso = 230.0, thigh = 80.0, shin = 80.0, arm = 120.0, fore = 115.0, head = 88.0, limb = 42.0},
 }
 
@@ -51,14 +50,14 @@ func _targets() -> Dictionary:
 		"fall": p.merge({la1 = 205 + sin(t * 22) * 18, ra1 = 155 - sin(t * 22) * 18, ll1 = -34 + sin(t * 16) * 14, rl1 = 34 - sin(t * 16) * 14, ll2 = -30, rl2 = -30, sy = 1.08, sx = 0.94}, true)
 		"celebrate":
 			var h := absf(sin(t * 8.0))
-			p.merge({la1 = -152 - h * 14, ra1 = 152 + h * 14, la2 = -14, ra2 = 14, lift = h * 34, ll1 = -14, rl1 = 14, ll2 = -h * 30, rl2 = -h * 30, sy = 0.94 + h * 0.12, sx = 1.05 - h * 0.09}, true)
+			p.merge({la1 = -128 - h * 14, ra1 = 128 + h * 14, la2 = -24, ra2 = 24, lift = h * 34, ll1 = -14, rl1 = 14, ll2 = -h * 30, rl2 = -h * 30, sy = 0.94 + h * 0.12, sx = 1.05 - h * 0.09}, true)
 		"think": p.merge({ra1 = 44, ra2 = 118, la1 = 26, la2 = 74, head = 10 + sin(t * 1.6) * 3, lean = -3}, true)
 		"hide": p.merge({ll1 = 82, rl1 = 92, ll2 = -140, rl2 = -140, lean = 26, la1 = 100, ra1 = 108, la2 = 96, ra2 = 96, head = 16}, true)
 		"squashed": p.merge({sy = 0.36, sx = 1.5, la1 = -84, ra1 = 84, ll1 = -34, rl1 = 34}, true)
 		"dizzy": p.merge({lean = sin(t * 4.0) * 12, head = cos(t * 4.0) * 16, la1 = -24 + sin(t * 4) * 20, ra1 = 24 + sin(t * 4) * 20, ll1 = -12, rl1 = 12}, true)
 		"point": p.merge({ra1 = 92, ra2 = 0, la1 = -40, la2 = 96, lean = 5}, true)
 		"offer": p.merge({ra1 = 62, ra2 = 28, la1 = 54, la2 = 34, lean = 5}, true)
-		"hold_up": p.merge({ra1 = 166 + sin(t * 3) * 3, ra2 = 6, la1 = -38, la2 = 92}, true)
+		"hold_up": p.merge({ra1 = 122 + sin(t * 3) * 3, ra2 = 34, la1 = -38, la2 = 92}, true)
 		"hips": p.merge({la1 = -52, la2 = 98, ra1 = 52, ra2 = -98, lean = -4}, true)
 		"shrug": p.merge({la1 = -44, la2 = -76, ra1 = 44, ra2 = 76, head = 10}, true)
 		"shout": p.merge({la1 = 112, la2 = 84, ra1 = 104, ra2 = 92, lean = -9 + sin(t * 30) * 1.5, head = -8}, true)
@@ -260,7 +259,7 @@ func _draw_pom() -> void:
 	shapes.circle(Vector2(3, -64), 9, tint(Pal.CREAM_DARK), false)
 
 func _sleeve(s: String, c: Color) -> Color:
-	var sleeve: Color = {"clang": Pal.CREAM, "mild": Color("37506b"), "bland": Color("77777f"), "amma": Pal.CHILLI, "person": coat, "granny": coat, "giant": Color("4f6fa0")}.get(who, c)
+	var sleeve: Color = {"clang": Pal.CREAM, "mild": Color("37506b"), "bland": Color("77777f"), "amma": Pal.CHILLI, "person": coat, "granny": coat, "giant": Color("4f6fa0") if extra != "tophat" else Color("b8622a")}.get(who, c)
 	return tint(sleeve.darkened(0.16) if s == "l" and who != "moe" else sleeve)
 
 func _draw_up(s: String, w: float, c: Color) -> void:
@@ -315,8 +314,10 @@ func _torso(w: float, ink: Color) -> void:
 			shapes.poly([neck + Vector2(-14, 0), neck + Vector2(14, 0), neck.lerp(hip, 0.62)], Color("c9c9cc"), false)
 			shapes.line([neck + Vector2(0, 8), neck.lerp(hip, 0.55)], 9, Color("55555c"), false)
 		"giant":
-			shapes.ellipse(hip.lerp(neck, 0.48), Vector2(150, 142), tint(Color("4f6fa0")), true)
-			for i in 4: shapes.arc(hip.lerp(neck, 0.48), 128 - i * 34.0, 0.4, 1.4, 10, tint(Color("3c5684")))
+			shapes.ellipse(hip.lerp(neck, 0.48), Vector2(150, 142), tint(Color("4f6fa0") if extra != "tophat" else Color("b8622a")), true)
+			for i in 4: if extra != "tophat": shapes.arc(hip.lerp(neck, 0.48), 128 - i * 34.0, 0.4, 1.4, 10, tint(Color("3c5684")))
+			if extra == "tophat":
+				for i in 3: shapes.circle(hip.lerp(neck, 0.48) + Vector2(70, -70 + i * 60), 13, tint(Pal.CREAM), false)
 		_:
 			var a := _side(neck, 22)
 			var b := _side(hip - up * 10, 28 if who == "person" else 40)
@@ -382,8 +383,12 @@ func _head(part: String, ink: Color) -> void:
 			if part == "skull": shapes.circle(Vector2.ZERO, r, ink)
 			if part == "face": draw_eyes(Vector2(16, 0), 32, Vector2(23, 26), Pal.WHITE, ink, ink)
 			if part == "face": draw_mouth(Vector2(18, 54), 38)
-			if part == "hat": shapes.poly([Vector2(-r - 4, -20), Vector2(-60, -76), Vector2(-90, -150), Vector2(-150, -96), Vector2(-120, -170), Vector2(-40, -164), Vector2(60, -76), Vector2(r + 4, -20)], tint(Pal.CHILLI))
-			if part == "hat": shapes.circle(Vector2(-150, -92), 24, tint(Pal.CREAM))
+			if part == "hat" and extra == "tophat":
+				shapes.rect(Rect2(-54, -190, 108, 116), tint(Pal.INK))
+				shapes.line([Vector2(-92, -72), Vector2(92, -72)], 20, tint(Pal.INK))
+				shapes.line([Vector2(-50, -92), Vector2(50, -92)], 18, tint(Pal.CHILLI), false)
+			elif part == "hat": shapes.poly([Vector2(-r - 4, -20), Vector2(-60, -76), Vector2(-90, -150), Vector2(-150, -96), Vector2(-120, -170), Vector2(-40, -164), Vector2(60, -76), Vector2(r + 4, -20)], tint(Pal.CHILLI))
+			if part == "hat" and extra != "tophat": shapes.circle(Vector2(-150, -92), 24, tint(Pal.CREAM))
 		_:
 			if part == "skull": shapes.circle(Vector2.ZERO, r, ink)
 			if part == "face": draw_eyes(Vector2(8, 0), 14, Vector2(11, 14), Pal.WHITE, ink, ink)
