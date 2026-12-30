@@ -11,7 +11,7 @@ var outline := Pal.CREAM
 var border := 5.0
 var grey := 0.0
 var _sig := 0
-const ANIMATED := ["rocket", "clock", "blades", "plate", "fan", "soup", "kite", "teacup", "dance", "bird", "tuktuk", "big_tuktuk", "laser"]
+const ANIMATED := ["rocket", "clock", "blades", "plate", "fan", "soup", "kite", "teacup", "dance", "bird", "tuktuk", "big_tuktuk", "laser", "curtain", "mirrorball", "powerlight"]
 var s := Shapes.new()
 
 func _process(dt: float) -> void:
@@ -52,7 +52,9 @@ func _draw() -> void:
 		"banner": _write(label, V(0, 0), 46, Pal.CREAM)
 		"note": _write(label, V(0, 0), 30)
 		"calendar": _write(label, V(0, 14), 38)
-		"clock_face": pass
+		"label": _write(label, V(0, 0), 32)
+		"big_tunnel": _write("LOW\nCLEARANCE", V(-20, -555), 44)
+		"big_chute": _write("POST", V(0, -278), 32)
 
 # ---------- card icons ----------
 
@@ -707,3 +709,187 @@ func _p_gravy() -> void:
 	P([V(-46, -24), V(40, -24), V(66, -40), V(44, 22), V(-34, 22)], Pal.CREAM)
 	E(0, -24, 42, 10, Pal.WOOD, false)
 	A(-52, 0, 17, PI * 0.5, PI * 1.5, 8, Pal.CREAM, true)
+
+# ==================== Mission 2 ====================
+
+func _p_big_carriage() -> void:
+	R(-430, -350, 860, 300, colour if colour != Pal.CHILLI else Pal.GREEN_MID, true, 16)
+	P([V(-450, -340), V(-400, -396), V(400, -396), V(450, -340)], Color("cbb98f"))
+	R(-430, -120, 860, 13, Pal.BRASS, false)
+	for i in 6:
+		if level > 0.0 and i == 5: R(-385 + i * 134, -300, 100, 250, Pal.INK, false, 6)
+		else: R(-385 + i * 134, -300, 100, 130, Pal.GLOW, false, 9)
+	R(-450, -62, 900, 27, Pal.INK)
+	for i in 4:
+		C(-330 + i * 220, -24, 38, Pal.INK)
+		C(-330 + i * 220, -24, 15, Pal.BRASS, false)
+	R(430, -70, 60, 19, Pal.STEEL_DARK)
+
+func _p_big_engine() -> void:
+	R(-260, -390, 190, 330, Pal.GREEN_MID, true, 12)
+	R(-280, -416, 230, 34, Pal.CHILLI, true, 9)
+	R(-226, -340, 110, 110, Pal.GLOW, false, 8)
+	R(-80, -270, 330, 200, Pal.GREEN_MID, true, 55)
+	R(150, -390, 58, 130, Pal.INK, true, 6)
+	R(136, -412, 86, 29, Pal.BRASS, true, 6)
+	for x: float in [-10.0, 80.0]: R(x, -270, 14, 200, Pal.BRASS, false)
+	C(255, -170, 30, Pal.GLOW)
+	P([V(230, -80), V(330, -14), V(220, -14)], Pal.CHILLI)
+	for i in 3:
+		C(-180 + i * 160, -36, 50, Pal.INK)
+		C(-180 + i * 160, -36, 21, Pal.CHILLI, false)
+
+func _p_big_ramp() -> void:
+	P([V(-260, 0), V(170, -190), V(170, 0)], Pal.WOOD)
+	L([V(-250, -8), V(170, -192)], 13, Pal.BRASS)
+	L([V(60, -138), V(60, 0)], 9, Pal.WOOD_DARK, false)
+
+func _p_big_tunnel() -> void:
+	P([V(-60, 0), V(-60, -900), V(1500, -900), V(1500, 0)], Color("37505a"))
+	P([V(60, 0), V(60, -340), V(120, -430), V(1500, -430), V(1500, 0)], Pal.INK, false)
+	R(-190, -640, 340, 170, Pal.GLOW, true, 9)
+
+func _p_big_station() -> void:
+	R(-420, -330, 840, 330, Color("b9835a"), true, 6)
+	P([V(-480, -330), V(480, -330), V(360, -460), V(-360, -460)], Pal.CHILLI_DARK)
+	R(-70, -200, 140, 200, Pal.WOOD_DARK, false, 5)
+	for x: float in [-340.0, -210.0, 120.0, 260.0]: R(x, -230, 90, 110, Pal.GLOW, false, 5)
+	R(-60, -560, 120, 110, Pal.CREAM, true, 9)
+	C(0, -505, 38, Pal.WHITE, false)
+	L([V(0, -505), V(0, -530)], 6, Pal.INK, false)
+	L([V(0, -505), V(19, -497)], 6, Pal.INK, false)
+
+func _p_big_bridge() -> void:
+	R(-210, -330, 420, 80, Color("8a6a5a"), true, 6)
+	for i in 6: R(-200 + i * 68, -322, 60, 28, Color("a07d6a"), false)
+	if level > 0.0:
+		C(-60, -286, 18, Pal.WHITE, false)
+		C(0, -286, 18, Pal.WHITE, false)
+		C(-66, -282, 8, Pal.INK, false)
+		C(-6, -282, 8, Pal.INK, false)
+		A(-30, -262, 11, 0.2, 2.9, 5, Pal.INK)
+
+func _p_big_bed() -> void:
+	R(-420, -96, 840, 40, Pal.WOOD, true, 6)
+	R(-440, -190, 30, 190, Pal.WOOD_DARK, true, 5)
+	R(410, -150, 30, 150, Pal.WOOD_DARK, true, 5)
+
+func _p_curtain() -> void:
+	outline = Color.TRANSPARENT
+	var k := sin(t * 1.8) * 26 * level
+	for i in 5: P([V(-60 + i * 24, -260), V(-36 + i * 24, -260), V(-36 + i * 24 + k, 0), V(-60 + i * 24 + k, 0)], Pal.CHILLI if i % 2 else Pal.CHILLI_DARK, false)
+
+func _p_bags() -> void:
+	var c := [Pal.WOOD, Pal.TEAL_DARK, Pal.CHILLI_DARK, Pal.BRASS, Color("5b86c4"), Color("6d3580")]
+	for r in 7:
+		for i in 4 - r % 2:
+			var x := -230 + i * 116 + (58 if r % 2 else 0)
+			var y := -72 - r * 71
+			R(x, y, 108, 68, c[(i * 2 + r * 3) % 6], true, 9)
+			A(x + 54, y, 13, PI, TAU, 7, Pal.INK, false)
+			R(x + 40, y + 27, 28, 13, Pal.CREAM, false, 2)
+
+func _p_big_chute() -> void:
+	R(-80, -330, 160, 330, Pal.STEEL_DARK, true, 12)
+	R(-56, -230, 112, 150, Pal.INK, false, 9)
+	R(-66, -300, 132, 44, Pal.GLOW, false, 6)
+
+func _p_newspaper() -> void:
+	R(-74, -50, 148, 100, Pal.CREAM, true, 3)
+	R(-60, -38, 120, 13, Pal.INK, false)
+	for i in 8: R(-60 + (i % 2) * 64, -16 + (i / 2) * 15, 54, 6, Pal.CREAM_DARK, false)
+	L([V(0, -46), V(0, 46)], 3, Pal.CREAM_DARK, false)
+
+func _p_clipboard() -> void:
+	R(-34, -46, 68, 92, Pal.WOOD, true, 5)
+	R(-26, -34, 52, 74, Pal.WHITE, false)
+	for i in 4: R(-19, -24 + i * 15, 38, 5, Pal.CREAM_DARK, false)
+	R(-13, -52, 26, 13, Pal.STEEL, false, 3)
+
+func _p_big_diner() -> void:
+	R(-110, -112, 220, 17, Pal.WHITE)
+	P([V(-116, -100), V(116, -100), V(96, -34), V(-96, -34)], Pal.WHITE)
+	L([V(0, -40), V(0, 0)], 17, Pal.WOOD_DARK)
+	C(-54, -126, 16, Pal.GLOW)
+	L([V(-54, -112), V(-54, -108)], 9, Pal.BRASS)
+
+func _p_big_bowl() -> void:
+	P([V(-190, -130), V(190, -130), V(120, 0), V(-120, 0)], Pal.TEAL)
+	L([V(-196, -132), V(196, -132)], 21, Pal.CREAM)
+	E(0, -140, 170, 13, Pal.LANTERN, false)
+
+func _p_leaf() -> void:
+	P([V(-34, 0), V(0, -19), V(38, 0), V(0, 19)], Color("8fb84a"))
+	L([V(-28, 0), V(28, 0)], 4, Color("5f9a3f"), false)
+
+func _p_big_boat() -> void:
+	P([V(-430, -190), V(430, -190), V(330, -20), V(-330, -20)], Pal.LANTERN)
+	L([V(-420, -190), V(420, -190)], 74, Pal.CHILLI)
+	for x: float in [-260.0, 0.0, 260.0]: L([V(x - 50, -190), V(x + 50, -190)], 74, Pal.CREAM, false)
+	for i in 4:
+		C(-270 + i * 180, -14, 38, Pal.INK)
+		C(-270 + i * 180, -14, 15, Pal.BRASS, false)
+
+func _p_label() -> void:
+	R(-110, -34, 220, 68, Pal.GLOW, true, 6)
+
+func _p_big_steel() -> void:
+	R(-150, -480, 300, 484, Pal.STEEL_DARK, true, 9)
+	R(-128, -458, 256, 462, Pal.STEEL, false, 4)
+	for y: float in [-430.0, -40.0]:
+		for x: float in [-105.0, 105.0]: C(x, y, 10, Pal.STEEL_DARK, false)
+	C(0, -230, 38, Pal.STEEL_DARK, false)
+	C(0, -230, 19, Pal.CHILLI if level < 0.5 else Pal.TEAL, false)
+
+func _p_toolbox() -> void:
+	R(-60, -46, 120, 50, Pal.CHILLI, true, 6)
+	A(0, -46, 22, PI, TAU, 8, Pal.STEEL, true)
+
+func _p_spanner() -> void:
+	L([V(-36, 0), V(30, 0)], 13, Pal.STEEL)
+	A(46, 0, 17, 0.6, TAU - 0.6, 11, Pal.STEEL, true)
+
+func _p_wheels() -> void:
+	L([V(-34, -10), V(34, -10)], 13, Pal.STEEL)
+	for x: float in [-28.0, 28.0]:
+		C(x, 0, 16, Pal.INK)
+		C(x, 0, 6, Pal.CHILLI, false)
+
+func _p_powerlight() -> void:
+	outline = Color.TRANSPARENT
+	C(0, 0, 21, Color(Pal.TEAL, 0.35), false)
+	C(0, 0, 9, Pal.TEAL if int(t * 3) % 2 else Pal.GLOW, false)
+
+func _p_recipe() -> void:
+	R(-40, -52, 80, 104, Pal.CREAM, true, 4)
+	E(0, -14, 27, 17, Pal.LANTERN, false)
+	P([V(-13, -18), V(0, -34), V(13, -18)], Pal.CHILLI, false)
+	for i in 3: R(-26, 13 + i * 12, 52 - i * 8, 5, Pal.TEAL, false)
+
+func _p_manual() -> void:
+	R(-40, -52, 80, 104, Pal.CREAM, true, 4)
+	R(-16, -36, 32, 30, Pal.INK, false, 3)
+	for k: float in [-13.0, 13.0]: L([V(k, -8), V(k, 12)], 5, Pal.INK, false)
+	for i in 2: R(-26, 23 + i * 12, 52, 5, Pal.STEEL_DARK, false)
+
+func _p_mirrorball() -> void:
+	L([V(0, -600), V(0, -54)], 5, Pal.STEEL)
+	_p_dance()
+
+func _p_score() -> void:
+	L([V(0, 34), V(0, 90)], 11, Pal.WOOD)
+	C(0, 0, 44, Pal.CREAM)
+	if level > 0.5:
+		L([V(-15, -18), V(-15, 18)], 9, Pal.CHILLI, false)
+		A(13, 0, 14, 0, TAU, 9, Pal.CHILLI)
+	else: L([V(0, -18), V(0, 18)], 9, Pal.INK, false)
+
+func _p_lunchboxes() -> void:
+	for i in 9: R(-34 + (i % 2) * 5, -30 - i * 27, 68, 25, [Pal.TEAL, Pal.CHILLI, Pal.LANTERN][i % 3], true, 6)
+
+func _p_bed_quilt() -> void:
+	R(-210, -60, 420, 72, Pal.TEAL_DARK, true, 19)
+
+func _p_big_smoke() -> void:
+	outline = Color.TRANSPARENT
+	for i in 5: C(-70 + i * 36, -30 - (i * 31) % 50, 38, Color(Pal.GREY, 0.5), false)

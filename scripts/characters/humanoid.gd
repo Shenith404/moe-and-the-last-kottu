@@ -11,6 +11,7 @@ const BODY := {
 	"bland": {torso = 108.0, thigh = 48.0, shin = 50.0, arm = 50.0, fore = 50.0, head = 44.0, limb = 16.0},
 	"person": {torso = 78.0, thigh = 46.0, shin = 46.0, arm = 42.0, fore = 42.0, head = 40.0, limb = 15.0},
 	"granny": {torso = 56.0, thigh = 30.0, shin = 30.0, arm = 32.0, fore = 32.0, head = 38.0, limb = 13.0},
+	"largeman_": {torso = 130.0, thigh = 40.0, shin = 40.0, arm = 60.0, fore = 58.0, head = 50.0, limb = 24.0},
 	"giant": {torso = 230.0, thigh = 80.0, shin = 80.0, arm = 120.0, fore = 115.0, head = 88.0, limb = 42.0},
 }
 

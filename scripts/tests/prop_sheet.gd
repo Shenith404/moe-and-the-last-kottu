@@ -12,10 +12,10 @@ func _initialize() -> void:
 	for i in names.size():
 		var q: Node2D = load("res://scripts/stage/prop.gd").new()
 		q.kind = names[i]
-		var big: bool = names[i].begins_with("big_") or names[i] in ["plane", "banner", "box", "spot", "chair", "bubblewrap", "ticket", "rope", "wraps"]
+		var big: bool = names[i].begins_with("big_") or names[i] in ["bags", "curtain", "lunchboxes", "goosecrowd", "building", "plane", "banner", "box", "spot", "chair", "bubblewrap", "ticket", "rope", "wraps"]
 		q.scale = Vector2.ONE * (0.32 if big else 0.62)
 		q.level = 0.5
-		q.position = Vector2(70 + (i % 14) * 136, 75 + (i / 14) * 135 + (45 if big else 0))
+		q.position = Vector2(70 + (i % 17) * 113, 75 + (i / 17) * 125 + (45 if big else 0))
 		root.add_child(q)
 	for i in 20: await process_frame
 	await RenderingServer.frame_post_draw
