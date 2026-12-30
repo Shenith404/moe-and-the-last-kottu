@@ -70,24 +70,53 @@ func polygon(p: PackedVector2Array, c: Color) -> void:
 	for i in tr: idx.append(b + i)
 	_rim(b, n)
 
+## A thick line. Gentle bends are one smooth ribbon; sharp corners get a round joint.
 func stroke(p: PackedVector2Array, width: float, c: Color) -> void:
 	if p.size() < 2 or width <= 0.0: return
 	var h := width * 0.5
-	for i in p.size() - 1:
-		var d := p[i + 1] - p[i]
-		if d.length_squared() < 0.0001: continue
-		var s := Vector2(-d.y, d.x).normalized()
-		var b := pts.size()
-		pts.append_array([p[i] - s * h, p[i + 1] - s * h, p[i + 1] + s * h, p[i] + s * h, p[i] - s * (h + RIM), p[i + 1] - s * (h + RIM), p[i + 1] + s * (h + RIM), p[i] + s * (h + RIM)])
-		_colour(c, 4, 4)
-		for q: int in [0, 1, 2, 0, 2, 3, 0, 1, 5, 0, 5, 4, 3, 2, 6, 3, 6, 7]: idx.append(b + q)
-	if width > 3.0:
-		var closed := p[0].distance_squared_to(p[-1]) < 0.5
-		for i in p.size():
-			if i > 0 and i < p.size() - 1:
-				if (p[i] - p[i - 1]).normalized().dot((p[i + 1] - p[i]).normalized()) > 0.985: continue
-			elif closed and i == 0: continue
-			ellipse(Transform2D(0, p[i]), Vector2(h, h), c)
+	var q := PackedVector2Array([p[0]])
+	for i in range(1, p.size()):
+		if q[-1].distance_squared_to(p[i]) > 0.0001: q.append(p[i])
+	var n := q.size()
+	if n < 2: return
+	var closed := n > 3 and q[0].distance_squared_to(q[-1]) < 0.5
+	var dirs := PackedVector2Array()
+	for i in n - 1: dirs.append((q[i + 1] - q[i]).normalized())
+	var seam := closed and dirs[-1].dot(dirs[0]) > 0.8
+	var from := 0
+	for i in range(1, n):
+		if i < n - 1 and dirs[i - 1].dot(dirs[i]) > 0.8: continue
+		_ribbon(q, dirs, from, i, h, c, seam)
+		from = i
+		if width > 3.0 and i < n - 1: ellipse(Transform2D(0, q[i]), Vector2(h, h), c)
+	if width > 3.0 and not seam:
+		ellipse(Transform2D(0, q[0]), Vector2(h, h), c)
+		if not closed: ellipse(Transform2D(0, q[-1]), Vector2(h, h), c)
+
+func _ribbon(q: PackedVector2Array, dirs: PackedVector2Array, from: int, to: int, h: float, c: Color, seam: bool) -> void:
+	var b := pts.size()
+	for i in range(from, to + 1):
+		var d := dirs[mini(i, to - 1)]
+		if i > from and i < to: d = dirs[i - 1] + dirs[i]
+		elif seam and (i == 0 or i == q.size() - 1): d = dirs[-1] + dirs[0]
+		d = d.normalized()
+		var s := Vector2(-d.y, d.x) / maxf(0.5, d.dot(dirs[mini(i, to - 1)]))
+		var o := s * (h + RIM)
+		s *= h
+		pts.append(q[i] - o)
+		pts.append(q[i] - s)
+		pts.append(q[i] + s)
+		pts.append(q[i] + o)
+		var clear_ := Color(c, 0.0)
+		cols.append(clear_)
+		cols.append(c)
+		cols.append(c)
+		cols.append(clear_)
+		if i < to:
+			var k := b + (i - from) * 4
+			for e in 3:
+				idx.append(k + e); idx.append(k + e + 4); idx.append(k + e + 5)
+				idx.append(k + e); idx.append(k + e + 5); idx.append(k + e + 1)
 
 func emit(item: RID) -> void:
 	if not idx.is_empty():

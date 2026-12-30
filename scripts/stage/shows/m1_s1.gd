@@ -4,6 +4,8 @@ var moe: Actor
 var crowd: Array[Humanoid] = []
 const COATS := [Color("1fb8a6"), Color("e23d3d"), Color("ff9f3f"), Color("6d3580"), Color("5b86c4"), Color("8fb84a"), Color("d9a441")]
 
+var ticket: Prop
+
 func set_stage() -> void:
 	scenery("market")
 	var sign_ := p("big_sign", 1330)
@@ -16,8 +18,8 @@ func set_stage() -> void:
 		h.scale = Vector2.ONE * (0.94 + (i * 7 % 5) * 0.035)
 		crowd.append(h)
 	moe = a("moe", -400, "idle", "normal")
-	var n := p("note", -400, -330, 0.6)
-	n.label = "No. 200"
+	ticket = p("note", -400, -330, 0.6)
+	ticket.label = "No. 200"
 	frame(Vector2(-60, -190), 1.12)
 
 func intro() -> void:
@@ -33,6 +35,7 @@ func intro() -> void:
 	await say()
 
 func umbrella() -> void:
+	ticket.visible = false
 	act(moe, "think", "sly")
 	await w(0.7)
 	var u := p("umbrella", -400, -300, 1.5, 5)
@@ -70,6 +73,7 @@ func _steps(n: int) -> void:
 		if i < crowd.size(): create_tween().tween_property(crowd[i], "scale:y", crowd[i].scale.y, 0.25).from(crowd[i].scale.y * 0.88)
 
 func slippers() -> void:
+	ticket.visible = false
 	act(moe, "stomp", "happy")
 	var fire: Array = []
 	for k: float in [-24.0, 24.0]:
@@ -122,6 +126,7 @@ func slippers() -> void:
 	await say()
 
 func phones() -> void:
+	ticket.visible = false
 	var m := p("megaphone", -350, -190, 0.6)
 	act(moe, "shout", "happy")
 	hold(m, moe, "r", Vector2(24, -16))
