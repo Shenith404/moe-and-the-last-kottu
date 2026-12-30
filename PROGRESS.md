@@ -4,6 +4,9 @@ Last update: 31 December 2026, 00:45
 
 ## Where we are
 
+The project is on GitHub (public): https://github.com/Shenith404/moe-and-the-last-kottu
+Release v0.1.0 has the Windows zip. After a change: commit, `git push`, and make a new release with the new zip.
+
 All 10 phases are built. The game is in `builds/release/`. **Next: you play it and tell me what to change.**
 
 | Phase | State |
