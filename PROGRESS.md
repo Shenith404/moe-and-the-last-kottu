@@ -1,21 +1,47 @@
 # Progress: Moe and the Last Kottu
 
-Last update: 30 December 2026, 23:06
+Last update: 30 December 2026, 23:30
 
 ## Where we are
+
+All 10 phases are built. The game is in `builds/release/`. **Next: you play it and tell me what to change.**
 
 | Phase | State |
 |---|---|
 | 1 Setup | Done |
-| 2 Script | Done. **Waiting for your review** |
-| 3 Style | Done. **Waiting for your review** |
-| 4 Test scene 1.1 | Done. **Waiting for your review** |
-| 5 Mission 1 | Done, tested |
-| 6 Mission 2 | Done, tested |
+| 2 Script, 3 Style, 4 Scene 1.1 | Done. **Waiting for your review** (you chose "continue until 2:30") |
+| 5 Mission 1, 6 Mission 2 | Done, tested |
 | 7 Menus, saves, settings, gallery | Done, tested |
-| 8 Testing | Running |
-| 9 Windows release | Export settings ready |
-| 10 Publishing pack | Written, in `publishing/` |
+| 8 Testing | Done, see the checklist |
+| 9 Windows release | Done. **Waiting for your playthrough** |
+| 10 Publishing pack | Done, in `publishing/`. **Waiting for your review** |
+
+## Checklist (section 13 of the plan)
+
+| Check | Result |
+|---|---|
+| 49 options and 5 "too slow" results play and go to the right place | Pass, in the project and in the finished `.exe` |
+| 6 endings, 41 gallery entries | Pass |
+| Mission 2 openings (3 and the default) | Pass |
+| Fast clicking, keys, pausing, restarting | Pass, 2,678 random rounds in the last four runs |
+| Last instant of the timer gives one result | Pass, 4 orders in each of the 5 timed scenes |
+| Progress kept; missing and damaged saves | Pass |
+| Every line has a voice file and a subtitle | Pass, 252 of 252 |
+| Text at 1280x720, 1920x1080, 2560x1440, 3440x1440 | Pass |
+| No errors or warnings in a full playthrough | Pass |
+| 60 fps on this PC | Average 92 to 133 fps in the busiest results at 1920x1080. 99% of frames took under 19 ms. Single slower frames (26 to 142 ms) happen, mostly when the picture changes scene |
+| `.exe` runs from another folder | Pass |
+| Outside items in `CREDITS.md` | Pass |
+
+## Known bugs
+
+None known.
+
+## Not checked
+
+- Nobody has listened to the voices, music and effects yet. Only length, loudness, gaps and clipping were measured.
+- Fullscreen and the volume sliders were not tried by hand.
+- The game was only run on this PC.
 
 ## For you to review
 
@@ -41,6 +67,8 @@ Last update: 30 December 2026, 23:06
 | `rules.gd` | Saves, damaged saves, the last instant of the timer, unlocking, gallery |
 | `mash.gd` | Random fast clicks, keys, pauses, skips and restarts |
 | `text.gd` | No text is cut off, at one window size |
-| `fps.gd` | Drawing speed |
+| `fps.gd`, `fps_play.gd` | Drawing speed |
+| `tools/checks/play_all.sh` | The whole game in parts; any warning is a failure |
+| `tools/checks/voice_check.py` | Every voice file: length, loudness, gaps, clipping |
 | `leave.gd` | The game closes with no warnings |
 | `film.gd`, `shots.gd` | Pictures of any scene |
