@@ -1,5 +1,5 @@
 """Makes the first version of every voice line in data/voice_lines.csv with the Kokoro voice model.
-Usage: tools/venv/Scripts/python.exe tools/make_voices.py [--redo] [line id or start of line id ...]
+Usage: tools/venv/Scripts/python.exe tools/make_voices.py [--redo] [who=moe,clang] [part=0/2] [line id or start of line id ...]
 Files that already exist are kept, so your own recordings are safe unless you use --redo."""
 import csv, os, re, sys
 from pathlib import Path
@@ -10,14 +10,14 @@ import numpy as np, soundfile as sf
 from make_audio import honk, swish, filt, noise, T, sweep, SR as FX
 SR = 24000
 # character: (voice, pitch, speed). Pitch above 1 is higher.
-CAST = dict(moe=("am_puck", 1.13, 1.08), narrator=("bm_george", .86, .93), clang=("am_fenrir", .87, 1.12), amma=("bf_emma", 1.16, .92),
+CAST = dict(moe=("am_puck", 1.13, .93), narrator=("bm_george", .86, .93), clang=("am_fenrir", .87, .95), amma=("bf_emma", 1.16, .92),
     mild=("bm_lewis", .93, .82), spoonbot=("am_echo", 1.05, 1.0), bland=("bm_daniel", .84, .8), cat=("am_onyx", 1.02, 1.0), crowd=("af_sarah", 1.0, 1.0),
-    passenger=("bf_isabella", .96, .95), grandmother=("bf_alice", 1.1, .82), door=("am_adam", .7, .82), stranger=("bm_fable", 1.0, .9), smallchef=("am_fenrir", 1.5, 1.12),
+    passenger=("bf_isabella", .96, .95), grandmother=("bf_alice", 1.1, .82), door=("am_adam", .7, .82), stranger=("bm_fable", 1.0, .9), smallchef=("am_fenrir", 1.5, .95),
     announcer=("af_bella", 1.0, 1.0), driver=("am_eric", .95, .95), largeman=("am_adam", .78, .9), giant=("am_onyx", .68, .85), waiter=("bm_fable", 1.06, 1.05),
     diner=("bf_isabella", 1.04, .98), postal=("am_michael", .9, .85), parrot=("am_liam", 1.55, 1.15), bridge=("am_santa", .74, .85))
 SPEED = dict(panic=1.18, excited=1.12, shout=1.06, whisper=.92, tired=.86, squashed=.86, faint=.82, slow=.8, dizzy=.9, sleeping=.8, small=.95, joyful=1.12, triumph=1.05, flat=.95)
 PITCH = dict(panic=1.07, excited=1.04, squeaky=1.35, tiny=1.45, squashed=.95, whisper=.98, joyful=1.12, awakening=1.06, squash=.95)
-GAIN = dict(whisper=.55, muffled=.7, tiny=.4, distant=.42, fardistant=.22, small=.7, faint=.7, sleeping=.8)
+GAIN = dict(whisper=.55, muffled=.7, tiny=.55, distant=.5, fardistant=.42, small=.7, faint=.7, sleeping=.8)
 
 def special(c, text, emotion):
     """Animals and snores are made from scratch, not spoken."""
@@ -44,9 +44,11 @@ def clean(t):
 
 def main():
     args = [a for a in sys.argv[1:] if a != "--redo"]; redo = "--redo" in sys.argv; pipes = {}
-    part = next((a for a in args if a.startswith("part=")), None); args = [a for a in args if a != part]
+    part = next((a for a in args if a.startswith("part=")), None); args = [a for a in args if a != part and not a.startswith("who=")]
     rows = list(csv.DictReader(open(ROOT/"data/voice_lines.csv", encoding="utf-8")))
     rows = [r for r in rows if not args or any(r["line_id"].startswith(a) for a in args)]
+    who = [a[4:].split(",") for a in sys.argv if a.startswith("who=")]
+    if who: rows = [r for r in rows if r["character"] in who[0]]
     if part: i, n = map(int, part[5:].split("/")); rows = rows[i::n]
     made = 0
     for r in rows:
@@ -68,8 +70,9 @@ def main():
             if c == "parrot": x = np.tanh(2.2*x)
             if e in ("muffled", "squash"): x = np.interp(np.arange(len(x)), np.arange(len(x)), filt_at(x, 700))
         loud = np.where(np.abs(x) > .012*np.abs(x).max())[0]; x = x[max(0, loud[0]-int(.03*rate)):loud[-1]+int(.09*rate)] if c not in ("honk", "penguin") else x
-        rms = np.sqrt(np.mean(x[np.abs(x) > .02*np.abs(x).max()]**2)); x = np.tanh(x/rms*.16*(1.35 if e == "shout" else 1))*GAIN.get(e, 1)
+        rms = np.sqrt(np.mean(x[np.abs(x) > .02*np.abs(x).max()]**2)); x = np.tanh(x/rms*.16*(1.35 if e == "shout" else 1))*GAIN.get(e, 1)*.93
         f = min(240, len(x)//4); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f)
+        x *= min(1, .88/np.abs(x).max())
         out.parent.mkdir(parents=True, exist_ok=True); sf.write(out, x.astype("float32"), rate, format="OGG", subtype="VORBIS"); made += 1
         print(r["line_id"], round(len(x)/rate, 2), flush=True)
     print("VOICES_DONE made", made, "of", len(rows))

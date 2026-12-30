@@ -38,6 +38,10 @@ func _ready() -> void:
 	top.add_child(menus)
 	menus.apply_window()
 	go_menu()
+	if "--selfcheck" in OS.get_cmdline_user_args():
+		var c: Node = load("res://scripts/core/self_check.gd").new()
+		add_child(c)
+		c.run.call_deferred(self)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST: leave()

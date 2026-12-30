@@ -163,8 +163,11 @@ func walk(who: Actor, x: float, s: float, anim := "walk") -> void:
 ## An arc through the air.
 func hop(n: Node2D, to: Vector2, height: float, s: float) -> Tween:
 	var from := n.position
+	var id := n.get_instance_id()      # the thing may be removed while it is still in the air
 	var t := create_tween()
-	t.tween_method(func(k: float) -> void: n.position = from.lerp(to, k) - Vector2(0, sin(k * PI) * height), 0.0, 1.0, s / fast)
+	t.tween_method(func(k: float) -> void:
+		var q := instance_from_id(id) as Node2D
+		if q: q.position = from.lerp(to, k) - Vector2(0, sin(k * PI) * height), 0.0, 1.0, s / fast)
 	return t
 
 func to(n: Node, prop: String, value: Variant, s: float, trans := Tween.TRANS_SINE, ease_type := Tween.EASE_IN_OUT) -> Tween:

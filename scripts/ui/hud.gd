@@ -10,6 +10,8 @@ var _title: Label
 var _timer: ProgressBar
 var _skip: Label
 var _panel: Control
+var _read_time := 0.0      ## how much longer the subtitle must stay to be readable
+var _line_over := false
 
 func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -53,7 +55,9 @@ func _ready() -> void:
 	_skip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_skip)
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	if not get_tree().paused: _read_time -= dt
+	if _line_over and _read_time <= 0.0: _sub.visible = false
 	_timer.size = Vector2(620, 32)
 	_timer.position = Vector2((size.x - 620) * 0.5, 100)
 	_skip.position = Vector2(size.x - _skip.size.x - 30, 30)
@@ -76,10 +80,12 @@ func show_line(line: Dictionary, _secs := 0.0) -> void:
 	var tone: Color = {"moe": Pal.TEAL.lightened(0.25), "narrator": Pal.GLOW, "clang": Color("ff8d85"), "bland": Color("c9c9cc")}.get(line.character, Pal.LANTERN)
 	_sub_text.text = "[center][color=#%s]%s:[/color] %s[/center]" % [tone.to_html(false), Story.NAMES.get(line.character, line.character), line.text]
 	_sub.visible = true
+	_line_over = false
+	_read_time = clampf(0.5 + line.text.split(" ").size() * 0.22, 1.2, 4.0)
 	_place_sub()
 
 func hide_line() -> void:
-	_sub.visible = false
+	_line_over = true
 
 # ---------- choices ----------
 
@@ -167,7 +173,7 @@ func refocus() -> void:
 				return
 
 func clear() -> void:
-	hide_line()
+	_sub.visible = false
 	_title.visible = false
 	_timer.visible = false
 	_skip.visible = false

@@ -179,7 +179,10 @@ func tuktuk() -> void:
 	look(Vector2(390, -160), 1.6, 0.8)
 	sfx("tada")
 	await say()
-	await w(0.6)
+	await w(1.0)
+	fx("splash", Vector2(200, 170), 30, 1.2)
+	sfx("splat", 0.8)
+	await w(1.4)
 
 func share() -> void:
 	Sound.music("warm")
@@ -238,7 +241,11 @@ func share() -> void:
 	p("gravy", -80, -200, 0.6, 7)
 	await say()
 	act(moe, "celebrate", "happy")
-	await w(1.0)
+	look(Vector2(20, -190), 1.05, 1.8)
+	await w(1.1)
+	fx("confetti", Vector2(0, -430), 44)
+	sfx("ding", 0.8)
+	await w(2.0)
 
 # ---------- fails ----------
 

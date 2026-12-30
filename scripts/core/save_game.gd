@@ -3,7 +3,7 @@ extends Node
 signal changed
 const DEFAULT := {
 	version = 1, found = [], seen = [], last_m1_ending = "", resume = "",
-	settings = {master = 0.9, voice = 1.0, music = 0.6, effects = 0.8, subtitles = true, subtitle_size = 1, no_timer = false, reduced = false, fullscreen = false},
+	settings = {master = 0.9, voice = 1.0, music = 0.6, effects = 0.7, subtitles = true, subtitle_size = 1, no_timer = false, reduced = false, fullscreen = false},
 }
 var path := "user://save.json"
 var data: Dictionary = DEFAULT.duplicate(true)

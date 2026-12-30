@@ -21,7 +21,7 @@ func _ready() -> void:
 	Save.changed.connect(apply)
 
 func apply() -> void:
-	for b: Array in [["Master", "master"], ["Voice", "voice"], ["Effects", "effects"]]:
+	for b: Array in [["Master", "master"], ["Voice", "voice"]]:
 		var i := AudioServer.get_bus_index(b[0])
 		var v: float = Save.setting(b[1])
 		AudioServer.set_bus_volume_db(i, linear_to_db(maxf(v, 0.0001)))
@@ -33,6 +33,10 @@ func _process(dt: float) -> void:
 	var v: float = Save.setting("music")
 	AudioServer.set_bus_mute(i, v <= 0.001)
 	AudioServer.set_bus_volume_db(i, linear_to_db(maxf(v, 0.0001)) - _duck * 11.0)
+	i = AudioServer.get_bus_index("Effects")
+	v = Save.setting("effects")
+	AudioServer.set_bus_mute(i, v <= 0.001)
+	AudioServer.set_bus_volume_db(i, linear_to_db(maxf(v, 0.0001)) - _duck * 4.0)
 
 func stream(p: String) -> AudioStream:
 	if not _cache.has(p):
