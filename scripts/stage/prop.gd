@@ -215,7 +215,7 @@ func _p_feet() -> void:
 	s.xf = Transform2D.IDENTITY
 
 func _p_tuktuk() -> void:
-	s.xf = Transform2D(0, V(0.62, 0.62), 0, V(0, 78))
+	s.xf = Transform2D(0, V(0.56, 0.56), 0, V(0, 72))
 	_tuk(Pal.CHILLI)
 	s.xf = Transform2D.IDENTITY
 
@@ -406,12 +406,13 @@ func _p_button() -> void:
 # ---------- stage objects ----------
 
 func _tuk(c: Color) -> void:
-	P([V(-116, -44), V(-112, -166), V(66, -172), V(98, -92), V(128, -76), V(128, -36), V(-116, -36)], c)
-	P([V(-34, -92), V(-34, -150), V(54, -152), V(78, -92)], Color("3a1a44"), false)
-	P([V(-98, -92), V(-98, -150), V(-48, -150), V(-48, -92)], Color("3a1a44"), false)
-	P([V(-124, -162), V(-108, -186), V(66, -192), V(84, -168)], Pal.CREAM)
-	R(-116, -64, 244, 11, Pal.GLOW, false)
-	C(120, -62, 11, Pal.GLOW)
+	# Open sides: the driver stands behind this drawing and shows through the gap.
+	for x: float in [-108.0, -34.0, 62.0]: L([V(x, -100), V(x + (6 if x < 0 else -12), -226)], 13, c.darkened(0.2))
+	P([V(-122, -112), V(-46, -112), V(-34, -84), V(58, -84), V(74, -116), V(98, -108), V(130, -78), V(130, -36), V(-120, -36)], c)
+	P([V(-132, -218), V(-112, -248), V(66, -254), V(90, -222)], Pal.CREAM)
+	R(-120, -64, 250, 11, Pal.GLOW, false)
+	P([V(74, -116), V(98, -108), V(130, -78), V(130, -64), V(74, -64)], c.lightened(0.12), false)
+	C(122, -72, 11, Pal.GLOW)
 	for x: float in [-72.0, 92.0]:
 		C(x, -26, 27, Pal.INK)
 		s.line([V(x, -26) - V(17, 0).rotated(t * 14 * level), V(x, -26) + V(17, 0).rotated(t * 14 * level)], 6, Pal.STEEL, false)
@@ -515,7 +516,7 @@ func _p_big_table() -> void:
 
 func _p_dish() -> void:
 	E(0, 10, 48, 13, Pal.CREAM)
-	var c: Color = [Pal.CHILLI, Pal.LANTERN, Color("8fb84a"), Pal.BRASS][int(absf(position.x) + absf(position.y)) % 4]
+	var c: Color = [Pal.CHILLI, Pal.LANTERN, Color("8fb84a"), Pal.BRASS][int(absf(position.x) / 13.0 + absf(position.y) / 31.0) % 4]
 	E(0, -4, 34, 19, c)
 
 func _p_big_spoon() -> void:

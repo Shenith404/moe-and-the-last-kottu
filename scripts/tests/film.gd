@@ -1,5 +1,6 @@
 extends SceneTree
 ## Plays results in the real game and saves pictures along the way.
+## Run with --fixed-fps 30 --disable-vsync.
 ## Usage: --script res://scripts/tests/film.gd -- id=m1_s1_umbrella every=1.0 [speed=1] [size=1280x720]
 ## id can also be intro:m1_s1, open:sneak, menu, cards:m1_s1, gallery, settings, missions, credits, pause
 var args := {every = "1.0", speed = "1", size = "1280x720"}
@@ -42,8 +43,7 @@ func _run() -> void:
 	DirAccess.make_dir_recursive_absolute("res://builds/shots/film")
 	for id: String in args.id.split(","):
 		var name_ := id.replace(":", "_")
-		var began := Time.get_ticks_msec()
-		var done := [false]
+		var ticks := 0
 		var parts := id.split(":")
 		if id.begins_with("m"):
 			if id in ["menu", "missions"]: parts = ["page", id]
@@ -70,11 +70,12 @@ func _run() -> void:
 		var pics: Array = []
 		while main.state == start_state and pics.size() < 60:
 			await process_frame
-			if (Time.get_ticks_msec() - began) / 1000.0 >= next:
+			ticks += 1
+			if ticks / 30.0 >= next:
 				next += float(args.every)
 				pics.append(await _grab())
 		_sheet(pics, "res://builds/shots/film/%s.png" % name_)
-		print("%s: %.1f s, %d pictures" % [id, (Time.get_ticks_msec() - began) / 1000.0, pics.size()])
+		print("%s: %.1f s, %d pictures" % [id, ticks / 30.0, pics.size()])
 	for f in [save.path, save.path + ".bak", save.path + ".tmp"]:
 		if FileAccess.file_exists(f): DirAccess.remove_absolute(f)
 	quit()

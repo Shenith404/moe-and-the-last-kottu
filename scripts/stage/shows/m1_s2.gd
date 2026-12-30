@@ -83,8 +83,8 @@ func costume() -> void:
 	Sound.effect("tada", self)
 	p("big_arch", 0, 34, 1.15)
 	p("big_cake", 400, 40)
-	moe = a("moe", -80, "stiff", "shock", 1, "veil")
-	honk = a("honk", 90, "love", "love", -1)
+	moe = a("moe", -115, "stiff", "shock", 1, "veil")
+	honk = a("honk", 95, "love", "love", -1)
 	for i in 7:
 		var g: Goose = a("honk", -760 + i * 70 if i < 4 else 560 + (i - 4) * 90, "idle", "happy", 1.0 if i < 4 else -1.0)
 		g.scale = Vector2.ONE * 0.72
@@ -143,10 +143,10 @@ func _bounce(g: Prop) -> void:
 func tooslow() -> void:
 	moe.expression = "worried"
 	sfx("crickets")
-	await walk(honk, -210, 2.0)
+	await walk(honk, -118, 1.8)
 	act(honk, "stare", "angry")
 	act(moe, "stiff", "shock")
-	look(Vector2(-270, -170), 2.6, 1.4)
+	look(Vector2(-215, -170), 2.4, 1.4)
 	await say()
 	await w(0.8)
 	act(honk, "honk")

@@ -131,12 +131,14 @@ func cannon() -> void:
 	var shades := [Color("5b86c4"), Color("8fb84a"), Color("d9a441"), Color("6d3580"), Color("1fb8a6")]
 	for i in 5:
 		cut("store", Vector2(0, -230), 1.2)
-		hole.call(0.0, shades[i])
+		var shut := p("big_storedoor", 0, FLOOR, 1.0, 0)
+		shut.colour = Pal.CREAM
 		moe = a("moe", -900, "fly", "panic")
 		moe.position.y = -120
 		var gap := 0.62 - i * 0.1
 		go(moe, Vector2(900, -120), gap, Tween.TRANS_LINEAR)
 		await w(gap * 0.5)
+		hole.call(0.0, shades[i])
 		sfx("crash", 1.0 + i * 0.12, -3)
 		shake(18)
 		fx("dust", Vector2(0, -230), 16, 1.3)
@@ -148,8 +150,10 @@ func cannon() -> void:
 	man.position.y = -40
 	p("big_tub", 0, 44, 1.0, 3)
 	await w(0.8)
-	moe = a("moe", 70, "flop", "dizzy")
-	moe.position = Vector2(90, -60)
+	moe = a("moe", 70, "fall", "dizzy")
+	moe.rotation = PI
+	moe.position = Vector2(105, -900)
+	await go(moe, Vector2(105, -292), 0.3, Tween.TRANS_QUAD, Tween.EASE_IN).finished
 	sfx("splat")
 	fx("splash", Vector2(60, -130), 40, 1.4)
 	shake(20)

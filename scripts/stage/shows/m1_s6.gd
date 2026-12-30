@@ -12,7 +12,7 @@ func set_stage() -> void:
 	for i in 5: p("dish", -120 + i * 88, -62, 0.8, 3)
 	amma = a("amma", 330, "idle", "happy", -1)
 	spoon = p("big_spoon", 290, 0, 0.9, 4)
-	hold(spoon, amma, "r", Vector2(0, 40))
+	hold(spoon, amma, "r", Vector2(30, 40))
 	moe = a("moe", -260, "idle", "worried")
 	frame(Vector2(40, -170), 1.4)
 

@@ -330,6 +330,7 @@ func _torso(w: float, ink: Color) -> void:
 		shapes.poly([hip + Vector2(-44, -20), hip + Vector2(-86, -44), hip + Vector2(-40, -48)], tint(Pal.WHITE))
 
 func _head(part: String, ink: Color) -> void:
+	if part == "face" and expression == "back": return      # seen from behind
 	var r := _b("head")
 	var fur := Color("d8d2dc")
 	match who:

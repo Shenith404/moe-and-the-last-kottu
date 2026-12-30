@@ -54,10 +54,10 @@ func rhythm() -> void:
 	await say()
 	dark(0.45, 0.3, Pal.PLUM)
 	look(Vector2(0, -200), 1.15, 0.6)
-	for x: float in [-330.0, 0.0, 330.0]: p("spot", x, FLOOR, 1.1, 1)
+	for x: float in [-330.0, 0.0, 330.0]: p("spot", x, FLOOR, 1.1, -1)
 	var pots: Array = []
 	for i in 5:
-		var q := p("pot", -520 + i * 260, -330, 0.75, 1)
+		var q := p("pot", -520 + i * 260, -385, 0.75, -1)
 		q.colour = [Pal.CHILLI, Pal.TEAL, Pal.LANTERN, Color("3f6fb5"), Pal.BRASS][i]
 		pop(q)
 		pots.append(q)
@@ -205,7 +205,7 @@ func tooslow() -> void:
 	cal.queue_free()
 	moe.extra = "beard"
 	act(moe, "write", "tired")
-	for i in 7: p("pot", -210 + (i % 2) * 26, -10 - i * 62, 0.7, 3).colour = [Pal.CHILLI, Pal.TEAL, Pal.BRASS][i % 3]
+	for i in 7: p("pot", -445 + (i % 2) * 26, -4 - i * 62, 0.7, 3).colour = [Pal.CHILLI, Pal.TEAL, Pal.BRASS][i % 3]
 	act(clang, "hips", "happy")
 	look(Vector2(-240, -190), 1.6, 0.5)
 	await say()

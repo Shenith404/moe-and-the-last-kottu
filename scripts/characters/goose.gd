@@ -12,7 +12,7 @@ func _targets() -> Dictionary:
 		"honk": p.merge({neck = 24, puff = 1.09, wing = 26}, true)
 		"flap": p.merge({wing = 60 + sin(t * 26) * 50, neck = 14, bob = absf(sin(t * 13)) * 22}, true)
 		"stare": p.merge({neck = 34, tilt = 6}, true)
-		"sleep": p.merge({spin = 86, neck = -10, puff = 1.0 + sin(t * 1.8) * 0.03}, true)
+		"sleep": p.merge({spin = -86, neck = -10, puff = 1.0 + sin(t * 1.8) * 0.03}, true)
 		"salute": p.merge({wing = 122, neck = -6}, true)
 		"love": p.merge({neck = 8 + sin(t * 5) * 9, tilt = sin(t * 5) * 6, wing = 18}, true)
 	return p

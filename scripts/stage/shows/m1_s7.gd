@@ -97,15 +97,16 @@ func _driver(x: float, y: float, colour: Color, who: String) -> Array:
 	var tk := p("big_tuktuk", x, y, 1.1, int(y))
 	tk.colour = colour
 	tk.level = 1.0
-	var d: Actor = a(who, x, "idle", "angry")
+	var d: Actor = a(who, x, "sit" if who in ["moe", "clang"] else "idle", "angry")
 	d.z_index = int(y) - 1
-	d.scale = Vector2.ONE * (0.62 if who == "clang" else 0.78)
-	hold_seat(d, tk, Vector2(10, -62 if who != "clang" else -30))
+	d.scale = Vector2.ONE * {"clang": 0.62, "moe": 0.8, "cat": 1.15, "honk": 0.8}[who]
+	hold_seat(d, tk, {"clang": Vector2(0, -62), "moe": Vector2(6, -56), "cat": Vector2(10, -48), "honk": Vector2(-34, -30)}[who])
 	return [tk, d]
 
 func hold_seat(d: Actor, tk: Prop, off: Vector2) -> void:
 	_seats.append([d, tk, off])
 
+const COATS := [Color("1fb8a6"), Color("e23d3d"), Color("6d3580"), Color("5b86c4"), Color("d9a441")]
 var _seats: Array = []
 
 func _process(dt: float) -> void:
@@ -130,7 +131,7 @@ func tuktuk() -> void:
 	moe = mine[1]
 	moe.expression = "happy"
 	plate = p("plate", 180, -190, 0.6, 61)
-	_seats.append([plate, mine[0], Vector2(-20, -238)])
+	_seats.append([plate, mine[0], Vector2(-20, -286)])
 	sfx("engine")
 	var bob := create_tween().set_loops(20)
 	bob.tween_property(mine[0], "position:x", 220.0, 1.1).set_trans(Tween.TRANS_SINE)
@@ -139,7 +140,6 @@ func tuktuk() -> void:
 	var chef := _driver(-1300, 20, Pal.CHILLI, "clang")
 	go(chef[0], Vector2(-330, 20), 1.4)
 	sfx("engine", 0.8)
-	chef[1].set_anim("shout")
 	await say()
 	var cats := _driver(-1300, 120, Pal.LANTERN, "cat")
 	cats[1].prop_hat = "cap"
@@ -149,7 +149,7 @@ func tuktuk() -> void:
 	var geese := _driver(-1300, 190, Pal.PLUM_LIGHT, "honk")
 	go(geese[0], Vector2(-250, 190), 1.2)
 	sfx("engine", 1.4)
-	geese[1].set_anim("flap")
+	geese[1].set_anim("honk")
 	await say()
 	say()
 	for i in 4:
@@ -165,7 +165,7 @@ func tuktuk() -> void:
 	look(Vector2(120, -330), 0.95, 0.6)
 	slow(0.45)
 	sfx("slide_up")
-	act(moe, "celebrate", "happy")
+	moe.expression = "happy"
 	await hop(mine[0], Vector2(420, 60), 460, 1.0).finished
 	slow(1.0)
 	sfx("thud")
@@ -211,6 +211,7 @@ func share() -> void:
 	p("glow", 0, -200, 1.0, 3).colour = Pal.GLOW
 	for i in 9: p("dish", -440 + i * 110 + (20 if i > 3 else -10), -176, 0.75, 5).visible = i != 4
 	for i in 9:
+		if i in [3, 4, 5]: continue
 		var h := person(-760 + i * 190, [Pal.TEAL, Pal.LANTERN, Pal.PLUM_LIGHT, Color("8fb84a"), Color("5b86c4")][i % 5], ["celebrate", "idle", "offer"][i % 3], 1.0 if i < 5 else -1.0, ["bun", "", "tophat", "cap"][i % 4], "happy")
 		h.position.y = FLOOR - 26
 		h.z_index = -1
@@ -260,7 +261,7 @@ func rod() -> void:
 	act(clang, "shout", "angry")
 	var tiny: Humanoid = a("clang", 392, "hips", "angry", -1)
 	tiny.scale = Vector2.ONE * 0.32
-	tiny.position = Vector2(388, -196)
+	hold(tiny, clang, "head", Vector2(2, -34))
 	cast["smallchef"] = tiny
 	cast["clang"] = clang
 	say()
@@ -298,7 +299,7 @@ func fan() -> void:
 	flash()
 	sfx("tada")
 	for i in 10:
-		var h := person(-640 + i * 142, Pal.INK, "celebrate", 1.0 if i < 5 else -1.0)
+		var h := person(-640 + i * 142, COATS[i % 5], "celebrate", 1.0 if i < 5 else -1.0, ["", "bun", "tophat"][i % 3], "back")
 		h.position.y = 190
 		h.z_index = 9
 		h.scale = Vector2.ONE * 0.85

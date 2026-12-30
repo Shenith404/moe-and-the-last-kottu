@@ -311,7 +311,7 @@ func _vault() -> void:
 
 func _hill() -> void:
 	_add(0.03, _stars.bind(Color("0f0a26"), Color("5a3a7a"), 4, Vector2(300, -520)), -60)
-	_add(0.16, _market_city, -50)
+	_add(0.16, func(l: Layer) -> void: l.add(_market_city, Vector2(0, 330)), -50)
 	_add(1.0, func(l: Layer) -> void:
 		var top := PackedVector2Array()
 		for i in 41: top.append(Vector2(-2000 + i * 100, 30 + pow((i - 20) / 20.0, 2) * 420))

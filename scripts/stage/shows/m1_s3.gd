@@ -10,7 +10,7 @@ func set_stage() -> void:
 	gate = p("big_gate", 330)
 	gate.scale = Vector2(1.5, 1.4)
 	for i in 5:
-		var c: Critter = a("cat", [150, 300, 420, 560, 30][i], "idle", ["normal", "bored", "sly", "bored", "sly"][i], -1)
+		var c: Critter = a("cat", [150, 300, 420, 545, 670][i], "idle", ["normal", "bored", "sly", "bored", "sly"][i], -1)
 		c.coat = [Color("ff9f3f"), Color("8b8b91"), Color("fff0d2"), Color("6b4a3a"), Color("5b4a6b")][i]
 		c.scale = Vector2.ONE * [1.25, 1.0, 0.92, 1.05, 0.9][i]
 		c.clock = i * 0.7
@@ -99,7 +99,8 @@ func laser() -> void:
 		c.look = Vector2(0.8, -0.3)
 	await go(d, moe.position + Vector2(20, -195), 1.0).finished
 	act(moe, "stiff", "normal")
-	hold(d, moe, "head", Vector2(26, 6))
+	d.scale = Vector2.ONE * 0.85
+	hold(d, moe, "head", Vector2(10, 21))
 	look(Vector2(-250, -190), 2.4, 0.5)
 	await w(0.4)
 	await say()
