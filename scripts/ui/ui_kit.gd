@@ -49,3 +49,18 @@ static func button(text: String, action: Callable, c := Pal.CHILLI, size := 36, 
 		action.call())
 	b.mouse_entered.connect(func() -> void: if not b.disabled: b.grab_focus())
 	return b
+
+static var _knobs := {}
+
+## A round slider handle.
+static func knob(c: Color) -> Texture2D:
+	if not _knobs.has(c):
+		var im := Image.create(38, 38, false, Image.FORMAT_RGBA8)
+		for y in 38:
+			for x in 38:
+				var d := Vector2(x - 18.5, y - 18.5).length()
+				var col := Pal.INK.lerp(c, clampf(13.5 - d, 0.0, 1.0))
+				col.a = clampf(18.5 - d, 0.0, 1.0)
+				im.set_pixel(x, y, col)
+		_knobs[c] = ImageTexture.create_from_image(im)
+	return _knobs[c]

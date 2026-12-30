@@ -13,6 +13,7 @@ var stage: Node2D
 var hud: Hud
 var menus: Menus
 var current: Show
+var _opening := ""         ## the mission whose opening is playing
 var _held := 0.0
 var _seen_id := ""
 var _skip_to: Callable
@@ -72,6 +73,8 @@ func stop_show() -> void:
 		stage.remove_child(current)
 		current.queue_free()
 	current = null
+	_opening = ""
+	Sound.speaking = 0
 	Engine.time_scale = 1.0
 
 func _play(file: String, routine: String, ids: Array, seen_id: String, done: Callable) -> void:
@@ -109,6 +112,7 @@ func go_menu() -> void:
 
 func start_mission(id: String) -> void:
 	menus.close()
+	get_tree().paused = false
 	replaying = false
 	var m := Story.mission(id)
 	if id == "m2":
@@ -119,12 +123,14 @@ func start_mission(id: String) -> void:
 		_set_state(INTRO)
 		Sound.music("warm" if how == "share" else "baron")
 		_play("m2_open", pick.id.trim_prefix("m2_open_"), pick.lines, pick.id, start_scene.bind(m.scenes[0].id, true))
+		_opening = id
 	else:
 		start_scene(m.scenes[0].id, true)
 
 func start_scene(id: String, with_intro: bool) -> void:
 	menus.close()
 	get_tree().paused = false
+	replaying = false
 	scene = Story.scenes[id]
 	result = {}
 	Save.data.resume = id
@@ -190,6 +196,7 @@ func stop_or_freeze() -> void:
 
 func replay(id: String) -> void:
 	menus.close()
+	get_tree().paused = false
 	scene = Story.scenes[Story.owner_scene[id]]
 	result = Story.results[id]
 	replaying = true
@@ -198,6 +205,7 @@ func replay(id: String) -> void:
 
 func restart_scene() -> void:
 	get_tree().paused = false
-	if replaying: replay(result.id)
+	if _opening != "": start_mission(_opening)
+	elif replaying and not result.is_empty(): replay(result.id)
 	elif scene.is_empty(): go_menu()
 	else: start_scene(scene.id, false)

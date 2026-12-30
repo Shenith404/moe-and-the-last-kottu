@@ -12,7 +12,9 @@ func _init() -> void:
 
 func close() -> void:
 	page = ""
-	if is_instance_valid(_body): _body.queue_free()
+	if is_instance_valid(_body):
+		_body.visible = false      # so a second fast click cannot reach it
+		_body.queue_free()
 	_body = null
 
 func _sheet(name_: String, see_through := false) -> VBoxContainer:
@@ -28,6 +30,11 @@ func _sheet(name_: String, see_through := false) -> VBoxContainer:
 		_body.add_child(shade)
 	else:
 		_body.add_child(MenuArt.new())
+		if name_ != "main":
+			var dim := ColorRect.new()
+			dim.color = Color(Pal.INK, 0.62)
+			dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+			_body.add_child(dim)
 	var mid := CenterContainer.new()
 	mid.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_body.add_child(mid)
@@ -164,6 +171,8 @@ func open_settings() -> void:
 		s.add_theme_stylebox_override("slider", UiKit.box(Pal.PLUM_LIGHT, 8, 0, Pal.INK, 7))
 		s.add_theme_stylebox_override("grabber_area", UiKit.box(Pal.CHILLI, 8, 0, Pal.INK, 7))
 		s.add_theme_stylebox_override("grabber_area_highlight", UiKit.box(Pal.LANTERN, 8, 0, Pal.INK, 7))
+		for part: String in ["grabber", "grabber_highlight", "grabber_disabled"]:
+			s.add_theme_icon_override(part, UiKit.knob(Pal.CREAM if part == "grabber" else Pal.GLOW))
 		s.value_changed.connect(func(v: float) -> void: Save.set_setting(q[0], v))
 		grid.add_child(s)
 		if q[0] == "master": _focus(s)
@@ -219,6 +228,7 @@ func toggle_pause() -> void:
 	if get_tree().paused:
 		close()
 		get_tree().paused = false
+		main.hud.refocus()
 	else:
 		open_pause()
 

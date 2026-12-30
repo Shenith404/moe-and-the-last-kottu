@@ -57,11 +57,14 @@ func _process(_dt: float) -> void:
 	_timer.size = Vector2(620, 32)
 	_timer.position = Vector2((size.x - 620) * 0.5, 100)
 	_skip.position = Vector2(size.x - _skip.size.x - 30, 30)
-	if _sub.visible:
-		var wide := minf(size.x - 160.0, 1240.0)
-		_sub.custom_minimum_size.x = wide
-		_sub.size = Vector2(wide, 0)
-		_sub.position = Vector2((size.x - wide) * 0.5, size.y - _sub.size.y - 38)
+	if _sub.visible: _place_sub()
+
+func _place_sub() -> void:
+	var wide := minf(size.x - 160.0, 1240.0)
+	_sub_text.custom_minimum_size.x = wide - 28.0
+	_sub.custom_minimum_size.x = wide
+	_sub.size = Vector2(wide, 0)
+	_sub.position = Vector2((size.x - wide) * 0.5, size.y - _sub.size.y - 38)
 
 # ---------- subtitles ----------
 
@@ -73,6 +76,7 @@ func show_line(line: Dictionary, _secs := 0.0) -> void:
 	var tone: Color = {"moe": Pal.TEAL.lightened(0.25), "narrator": Pal.GLOW, "clang": Color("ff8d85"), "bland": Color("c9c9cc")}.get(line.character, Pal.LANTERN)
 	_sub_text.text = "[center][color=#%s]%s:[/color] %s[/center]" % [tone.to_html(false), Story.NAMES.get(line.character, line.character), line.text]
 	_sub.visible = true
+	_place_sub()
 
 func hide_line() -> void:
 	_sub.visible = false
@@ -154,12 +158,22 @@ func show_result(heading: String, title: String, joke: String, buttons: Array, t
 	card.scale = Vector2.ONE * 0.6
 	card.create_tween().tween_property(card, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
+## Gives the keyboard back to the cards or buttons after the pause menu closes.
+func refocus() -> void:
+	for n: Node in [_cards, _panel]:
+		if is_instance_valid(n):
+			for b in n.find_children("*", "BaseButton", true, false):
+				b.grab_focus.call_deferred()
+				return
+
 func clear() -> void:
 	hide_line()
 	_title.visible = false
 	_timer.visible = false
 	_skip.visible = false
 	for n: Node in [_cards, _panel]:
-		if is_instance_valid(n): n.queue_free()
+		if is_instance_valid(n):
+			n.visible = false
+			n.queue_free()
 	_cards = null
 	_panel = null
