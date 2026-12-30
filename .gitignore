@@ -1,0 +1,10 @@
+.godot/
+tools/downloads/
+tools/godot/
+tools/venv/
+tools/models/
+builds/*
+!builds/.gdignore
+__pycache__/
+*.tmp
+.claude/

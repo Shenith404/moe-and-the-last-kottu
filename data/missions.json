@@ -1,0 +1,1201 @@
+{
+  "missions": [
+    {
+      "id": "m1",
+      "title": "The Last Kottu",
+      "blurb": "Midnight at the market. One plate of the legendary kottu is left, and Moe is 200th in the queue.",
+      "openings": [],
+      "scenes": [
+        {
+          "id": "m1_s1",
+          "title": "The queue",
+          "timer": 0,
+          "next": "m1_s2",
+          "intro": {
+            "staging": "Night market. Lanterns sway. The camera pans along a very long queue and finds Moe at the back.",
+            "lines": [
+              "m1_s1_intro_01",
+              "m1_s1_intro_02",
+              "m1_s1_intro_03"
+            ]
+          },
+          "options": [
+            {
+              "id": "m1_s1_umbrella",
+              "name": "Giant umbrella",
+              "icon": "umbrella",
+              "result": "works",
+              "next": "m1_s2",
+              "title": "Light showers",
+              "joke": "Nobody questions the weather.",
+              "hint": "",
+              "staging": "Moe opens a huge umbrella, floats up and strolls across the crowd's heads. People hold out their hands to check for rain.",
+              "lines": [
+                "m1_s1_umbrella_01",
+                "m1_s1_umbrella_02",
+                "m1_s1_umbrella_03"
+              ]
+            },
+            {
+              "id": "m1_s1_slippers",
+              "name": "Rocket slippers",
+              "icon": "rocket",
+              "result": "fail",
+              "next": "m1_s1",
+              "title": "Frequent flyer",
+              "joke": "No legroom. No leg anything.",
+              "hint": "Fluffy footwear with a flight plan.",
+              "staging": "The slippers cough, then launch. Moe lands flat on the wing of a passing plane. A window blind slides shut.",
+              "lines": [
+                "m1_s1_slippers_01",
+                "m1_s1_slippers_02",
+                "m1_s1_slippers_03",
+                "m1_s1_slippers_04"
+              ]
+            },
+            {
+              "id": "m1_s1_phones",
+              "name": "Shout \"Free phones!\"",
+              "icon": "megaphone",
+              "result": "fail",
+              "next": "m1_s1",
+              "title": "Crowd pleaser",
+              "joke": "Everyone came. Everyone stayed. On him.",
+              "hint": "Never promise a crowd a gift.",
+              "staging": "Silence. Two hundred heads turn. Stampede. Dust settles. One very slow grandmother walks over Moe, step by step.",
+              "lines": [
+                "m1_s1_phones_01",
+                "m1_s1_phones_02",
+                "m1_s1_phones_03",
+                "m1_s1_phones_04"
+              ]
+            }
+          ],
+          "too_slow": null
+        },
+        {
+          "id": "m1_s2",
+          "title": "Sergeant Honk",
+          "timer": 8,
+          "next": "m1_s3",
+          "intro": {
+            "staging": "A rope barrier. A spotlight. A goose in a small cap turns its head very slowly.",
+            "lines": [
+              "m1_s2_intro_01",
+              "m1_s2_intro_02",
+              "m1_s2_intro_03"
+            ]
+          },
+          "options": [
+            {
+              "id": "m1_s2_lullaby",
+              "name": "Lullaby",
+              "icon": "music",
+              "result": "works",
+              "next": "m1_s3",
+              "title": "Sing-song surrender",
+              "joke": "The goose chose sleep.",
+              "hint": "",
+              "staging": "Moe sings terribly. Lanterns crack. The goose puts on a sleep mask on purpose and falls over.",
+              "lines": [
+                "m1_s2_lullaby_01",
+                "m1_s2_lullaby_02",
+                "m1_s2_lullaby_03"
+              ]
+            },
+            {
+              "id": "m1_s2_costume",
+              "name": "Goose costume",
+              "icon": "mask",
+              "result": "fail",
+              "next": "m1_s2",
+              "title": "Bird of a feather",
+              "joke": "They are registered at three ponds.",
+              "hint": "A disguise that works too well.",
+              "staging": "Moe waddles in as a goose. The Sergeant's eyes become hearts. Smash cut: a wedding, Moe in a veil, a cake with two geese on top.",
+              "lines": [
+                "m1_s2_costume_01",
+                "m1_s2_costume_02",
+                "m1_s2_costume_03",
+                "m1_s2_costume_04"
+              ]
+            },
+            {
+              "id": "m1_s2_bread",
+              "name": "Bread",
+              "icon": "bread",
+              "result": "fail",
+              "next": "m1_s2",
+              "title": "Crumb consequences",
+              "joke": "One slice. Four hundred opinions.",
+              "hint": "Sharing with one means sharing with all.",
+              "staging": "Moe holds out one slice. Pause. The ground shakes. Four hundred geese rise over the hill like a sunrise.",
+              "lines": [
+                "m1_s2_bread_01",
+                "m1_s2_bread_02",
+                "m1_s2_bread_03",
+                "m1_s2_bread_04"
+              ]
+            }
+          ],
+          "too_slow": {
+            "id": "m1_s2_tooslow",
+            "name": "Too slow",
+            "icon": "clock",
+            "result": "slow",
+            "next": "m1_s2",
+            "title": "Honk",
+            "joke": "One honk. Straight to the soul.",
+            "hint": "Stand still in front of the Sergeant.",
+            "staging": "The goose walks up. Nose to beak. A long silence. One honk. Moe falls over like a plank.",
+            "lines": [
+              "m1_s2_tooslow_01",
+              "m1_s2_tooslow_02",
+              "m1_s2_tooslow_03"
+            ]
+          }
+        },
+        {
+          "id": "m1_s3",
+          "title": "Cat gang alley",
+          "timer": 0,
+          "next": "m1_s4",
+          "intro": {
+            "staging": "A dark alley. Many pairs of eyes switch on. Cats in tiny waistcoats step out.",
+            "lines": [
+              "m1_s3_intro_01",
+              "m1_s3_intro_02",
+              "m1_s3_intro_03"
+            ]
+          },
+          "options": [
+            {
+              "id": "m1_s3_fishtax",
+              "name": "Pay the fish tax",
+              "icon": "fish",
+              "result": "works",
+              "next": "m1_s4",
+              "title": "Fully compliant",
+              "joke": "Keep the receipt for seven years.",
+              "hint": "",
+              "staging": "Moe hands over a fish. A cat inspects it with a magnifying glass, stamps a receipt and pulls a lever. The gate opens.",
+              "lines": [
+                "m1_s3_fishtax_01",
+                "m1_s3_fishtax_02",
+                "m1_s3_fishtax_03",
+                "m1_s3_fishtax_04"
+              ]
+            },
+            {
+              "id": "m1_s3_laser",
+              "name": "Laser pointer",
+              "icon": "laser",
+              "result": "fail",
+              "next": "m1_s3",
+              "title": "Light work",
+              "joke": "He was the toy all along.",
+              "hint": "Point it somewhere else.",
+              "staging": "The red dot dances on the wall, slides down and stops on Moe's own nose. Forty heads tilt. Pounce.",
+              "lines": [
+                "m1_s3_laser_01",
+                "m1_s3_laser_02",
+                "m1_s3_laser_03"
+              ]
+            },
+            {
+              "id": "m1_s3_bark",
+              "name": "Bark",
+              "icon": "dog",
+              "result": "fail",
+              "next": "m1_s3",
+              "title": "Bad accent",
+              "joke": "Fluent in wrong.",
+              "hint": "Speak the enemy's language. Badly.",
+              "staging": "Moe barks. The cats look at each other. One puts on reading glasses and points at a chart. Then they pounce.",
+              "lines": [
+                "m1_s3_bark_01",
+                "m1_s3_bark_02",
+                "m1_s3_bark_03",
+                "m1_s3_bark_04"
+              ]
+            }
+          ],
+          "too_slow": null
+        },
+        {
+          "id": "m1_s4",
+          "title": "The locked storeroom",
+          "timer": 0,
+          "next": "m1_s5",
+          "intro": {
+            "staging": "An enormous door with forty locks, chains and one tiny welcome mat.",
+            "lines": [
+              "m1_s4_intro_01",
+              "m1_s4_intro_02",
+              "m1_s4_intro_03"
+            ]
+          },
+          "options": [
+            {
+              "id": "m1_s4_knock",
+              "name": "Knock politely",
+              "icon": "hand",
+              "result": "works",
+              "next": "m1_s5",
+              "title": "After you",
+              "joke": "Forty locks, zero manners, until now.",
+              "hint": "",
+              "staging": "Moe wipes his feet and knocks twice. A pause. All forty locks open one by one. The door swings wide.",
+              "lines": [
+                "m1_s4_knock_01",
+                "m1_s4_knock_02",
+                "m1_s4_knock_03"
+              ]
+            },
+            {
+              "id": "m1_s4_key",
+              "name": "Giant key",
+              "icon": "key",
+              "result": "fail",
+              "next": "m1_s4",
+              "title": "Key mistake",
+              "joke": "He unlocked the entire street.",
+              "hint": "Turn it, and see what else turns.",
+              "staging": "Moe heaves the key round. The key turns. The door does not. The whole building spins with Moe on it.",
+              "lines": [
+                "m1_s4_key_01",
+                "m1_s4_key_02",
+                "m1_s4_key_03"
+              ]
+            },
+            {
+              "id": "m1_s4_cannon",
+              "name": "Cannon",
+              "icon": "cannon",
+              "result": "fail",
+              "next": "m1_s4",
+              "title": "Special delivery",
+              "joke": "Thirteen doors. No signature.",
+              "hint": "A fast way through. And through. And through.",
+              "staging": "Boom. Moe-shaped hole. Another door. Moe-shaped hole. Eleven more, faster and faster. A quiet pause. One last small crash.",
+              "lines": [
+                "m1_s4_cannon_01",
+                "m1_s4_cannon_02",
+                "m1_s4_cannon_03"
+              ]
+            }
+          ],
+          "too_slow": null
+        },
+        {
+          "id": "m1_s5",
+          "title": "The kitchen",
+          "timer": 8,
+          "next": "m1_s6",
+          "intro": {
+            "staging": "Steam, sparks and two flying blades. Chef Clang fills the kitchen.",
+            "lines": [
+              "m1_s5_intro_01",
+              "m1_s5_intro_02",
+              "m1_s5_intro_03"
+            ]
+          },
+          "options": [
+            {
+              "id": "m1_s5_rhythm",
+              "name": "Chop in rhythm",
+              "icon": "blades",
+              "result": "works",
+              "next": "m1_s6",
+              "title": "Chop chop",
+              "joke": "A hit single, served hot.",
+              "hint": "",
+              "staging": "Moe picks up two spoons and copies the beat. Pots join in. Lanterns become spotlights. Full musical number with a big finish.",
+              "lines": [
+                "m1_s5_rhythm_01",
+                "m1_s5_rhythm_02",
+                "m1_s5_rhythm_03",
+                "m1_s5_rhythm_04"
+              ]
+            },
+            {
+              "id": "m1_s5_chilli",
+              "name": "Chilli powder",
+              "icon": "chilli",
+              "result": "fail",
+              "next": "m1_s5",
+              "title": "Bless you",
+              "joke": "The roof sends its regards.",
+              "hint": "Something in the air. Then everything in the air.",
+              "staging": "Moe throws a pinch. It drifts back to him. His nose twitches. A long pause. The sneeze launches the roof into the sky.",
+              "lines": [
+                "m1_s5_chilli_01",
+                "m1_s5_chilli_02",
+                "m1_s5_chilli_03",
+                "m1_s5_chilli_04"
+              ]
+            },
+            {
+              "id": "m1_s5_dough",
+              "name": "Hide in the dough",
+              "icon": "dough",
+              "result": "fail",
+              "next": "m1_s5",
+              "title": "On a roti",
+              "joke": "Best served flat.",
+              "hint": "A soft place to hide, briefly.",
+              "staging": "Moe slides into the dough. The chef slaps, flattens, spins and flips it. A plate slides out with Moe's face on it.",
+              "lines": [
+                "m1_s5_dough_01",
+                "m1_s5_dough_02",
+                "m1_s5_dough_03"
+              ]
+            }
+          ],
+          "too_slow": {
+            "id": "m1_s5_tooslow",
+            "name": "Too slow",
+            "icon": "clock",
+            "result": "slow",
+            "next": "m1_s5",
+            "title": "Order up",
+            "joke": "Congratulations. You start forever ago.",
+            "hint": "Stand around in a kitchen and see.",
+            "staging": "The chef stops. Looks at Moe. Drops an apron over him. Calendar pages fly. Moe has a grey beard and is still washing pots.",
+            "lines": [
+              "m1_s5_tooslow_01",
+              "m1_s5_tooslow_02",
+              "m1_s5_tooslow_03",
+              "m1_s5_tooslow_04"
+            ]
+          }
+        },
+        {
+          "id": "m1_s6",
+          "title": "The chef's mother",
+          "timer": 0,
+          "next": "m1_s7",
+          "intro": {
+            "staging": "A cosy room. A tiny old lady, an enormous spoon, a table that goes on and on.",
+            "lines": [
+              "m1_s6_intro_01",
+              "m1_s6_intro_02",
+              "m1_s6_intro_03"
+            ]
+          },
+          "options": [
+            {
+              "id": "m1_s6_third",
+              "name": "Accept a third helping",
+              "icon": "plate",
+              "result": "works",
+              "next": "m1_s7",
+              "title": "Well rounded",
+              "joke": "He came, he sat, he rolled.",
+              "hint": "",
+              "staging": "Moe eats. He grows rounder with each bite until he is a ball in a beanie. Amma pats him and rolls him through the door.",
+              "lines": [
+                "m1_s6_third_01",
+                "m1_s6_third_02",
+                "m1_s6_third_03"
+              ]
+            },
+            {
+              "id": "m1_s6_full",
+              "name": "Say \"I'm full\"",
+              "icon": "stop",
+              "result": "fail",
+              "next": "m1_s6",
+              "title": "Wrong answer",
+              "joke": "Two words. Forty dishes.",
+              "hint": "Two words you never say in this room.",
+              "staging": "A spoon stops in mid-air. Thunder. The lights go out. When they return, forty dishes surround Moe.",
+              "lines": [
+                "m1_s6_full_01",
+                "m1_s6_full_02",
+                "m1_s6_full_03",
+                "m1_s6_full_04"
+              ]
+            },
+            {
+              "id": "m1_s6_call",
+              "name": "Fake phone call",
+              "icon": "phone",
+              "result": "fail",
+              "next": "m1_s6",
+              "title": "Hold the line",
+              "joke": "She sends her love. For six hours.",
+              "hint": "Someone always knows your mother.",
+              "staging": "Moe holds a banana to his ear. Amma takes it. She laughs. The clock spins six hours. Moe is a skeleton-thin heap on the floor.",
+              "lines": [
+                "m1_s6_call_01",
+                "m1_s6_call_02",
+                "m1_s6_call_03",
+                "m1_s6_call_04"
+              ]
+            }
+          ],
+          "too_slow": null
+        },
+        {
+          "id": "m1_s7",
+          "title": "The last plate",
+          "timer": 0,
+          "next": "",
+          "intro": {
+            "staging": "A golden beam of light. The last plate steams on a stone table. Chef Clang snores beside it.",
+            "lines": [
+              "m1_s7_intro_01",
+              "m1_s7_intro_02",
+              "m1_s7_intro_03"
+            ]
+          },
+          "options": [
+            {
+              "id": "m1_s7_sneak",
+              "name": "Sneak away",
+              "icon": "feet",
+              "result": "ending",
+              "next": "end",
+              "title": "Quiet bite",
+              "joke": "The loudest silence in history.",
+              "hint": "Not a sound. Until the best part.",
+              "staging": "Total silence. Moe tiptoes past the chef, the goose and the cats. He reaches a quiet hill, sits under the moon and lifts one bite. The crunch shakes the whole city awake.",
+              "lines": [
+                "m1_s7_sneak_01",
+                "m1_s7_sneak_02",
+                "m1_s7_sneak_03",
+                "m1_s7_sneak_04",
+                "m1_s7_sneak_05",
+                "m1_s7_sneak_06",
+                "m1_s7_sneak_07"
+              ]
+            },
+            {
+              "id": "m1_s7_tuktuk",
+              "name": "Tuk-tuk chase",
+              "icon": "tuktuk",
+              "result": "ending",
+              "next": "end",
+              "title": "Fast food",
+              "joke": "Three wheels, no brakes, extra sauce.",
+              "hint": "Somebody start the engine.",
+              "staging": "Moe dives into a tuk-tuk. The chef follows in one, the cats in one, the geese in one. Loops, ramps, a fruit stall. Moe jumps the canal and the others splash in, one after another.",
+              "lines": [
+                "m1_s7_tuktuk_01",
+                "m1_s7_tuktuk_02",
+                "m1_s7_tuktuk_03",
+                "m1_s7_tuktuk_04",
+                "m1_s7_tuktuk_05",
+                "m1_s7_tuktuk_06"
+              ]
+            },
+            {
+              "id": "m1_s7_share",
+              "name": "Share it",
+              "icon": "heart",
+              "result": "ending",
+              "next": "end",
+              "title": "Table for everyone",
+              "joke": "One plate. Two hundred spoons.",
+              "hint": "The kindest answer.",
+              "staging": "Moe wakes the chef and pushes the plate to the middle. The chef's chin wobbles. The wall lifts away and the whole market pulls up chairs. The goose brings bread.",
+              "lines": [
+                "m1_s7_share_01",
+                "m1_s7_share_02",
+                "m1_s7_share_03",
+                "m1_s7_share_04",
+                "m1_s7_share_05",
+                "m1_s7_share_06"
+              ]
+            },
+            {
+              "id": "m1_s7_rod",
+              "name": "Fishing rod",
+              "icon": "rod",
+              "result": "fail",
+              "next": "m1_s7",
+              "title": "Catch of the day",
+              "joke": "It is chefs all the way down.",
+              "hint": "Hook the plate. Or something above it.",
+              "staging": "Moe casts. The hook catches the chef's hat. Under it stands a smaller chef in a smaller hat.",
+              "lines": [
+                "m1_s7_rod_01",
+                "m1_s7_rod_02",
+                "m1_s7_rod_03",
+                "m1_s7_rod_04"
+              ]
+            },
+            {
+              "id": "m1_s7_fan",
+              "name": "Giant fan",
+              "icon": "fan",
+              "result": "fail",
+              "next": "m1_s7",
+              "title": "Wear and share",
+              "joke": "This season, everyone is wearing dinner.",
+              "hint": "Blow it towards you. And everyone else.",
+              "staging": "Moe switches on the fan. The plate empties across the crowd. A pause. Somebody poses. Lights, runway, fashion show.",
+              "lines": [
+                "m1_s7_fan_01",
+                "m1_s7_fan_02",
+                "m1_s7_fan_03"
+              ]
+            }
+          ],
+          "too_slow": null
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "title": "The Recipe Express",
+      "blurb": "Baron Bland steals the kottu recipe and boards a night train. By sunrise he will make all food taste of nothing.",
+      "openings": [
+        {
+          "id": "m2_open_a",
+          "after": "sneak",
+          "staging": "Moe's bedroom. He sneaks out of bed on tiptoe, still in his beanie. The floor creaks once.",
+          "lines": [
+            "m2_open_a_01",
+            "m2_open_a_02",
+            "m2_open_a_03"
+          ]
+        },
+        {
+          "id": "m2_open_b",
+          "after": "tuktuk",
+          "staging": "The tuk-tuk stands on three bent wheels, smoking. The bumper falls off. Then the horn.",
+          "lines": [
+            "m2_open_b_01",
+            "m2_open_b_02",
+            "m2_open_b_03"
+          ]
+        },
+        {
+          "id": "m2_open_c",
+          "after": "share",
+          "staging": "The whole market waves handkerchiefs. Amma hands Moe nine lunch boxes. The goose salutes.",
+          "lines": [
+            "m2_open_c_01",
+            "m2_open_c_02",
+            "m2_open_c_03"
+          ]
+        }
+      ],
+      "scenes": [
+        {
+          "id": "m2_s1",
+          "title": "Catch the train",
+          "timer": 0,
+          "next": "m2_s2",
+          "intro": {
+            "staging": "Moonlit station. The Recipe Express pulls away, trailing grey smoke. Moe arrives as the last carriage passes.",
+            "lines": [
+              "m2_s1_intro_01",
+              "m2_s1_intro_02"
+            ]
+          },
+          "options": [
+            {
+              "id": "m2_s1_ramp",
+              "name": "Tuk-tuk ramp",
+              "icon": "tuktuk",
+              "result": "works",
+              "next": "m2_s2",
+              "title": "Exact change only",
+              "joke": "The meter never sleeps.",
+              "hint": "",
+              "staging": "The tuk-tuk hits the ramp. Slow motion. Moon behind it. In mid-air the driver turns round and holds out a hand.",
+              "lines": [
+                "m2_s1_ramp_01",
+                "m2_s1_ramp_02",
+                "m2_s1_ramp_03"
+              ]
+            },
+            {
+              "id": "m2_s1_pogo",
+              "name": "Pogo stick",
+              "icon": "pogo",
+              "result": "fail",
+              "next": "m2_s1",
+              "title": "Low clearance",
+              "joke": "Up. Down. Up. Sign.",
+              "hint": "What goes up meets a tunnel.",
+              "staging": "Boing. Boing. Moe matches the train's speed, waves at a window, and meets a tunnel sign.",
+              "lines": [
+                "m2_s1_pogo_01",
+                "m2_s1_pogo_02",
+                "m2_s1_pogo_03"
+              ]
+            },
+            {
+              "id": "m2_s1_hook",
+              "name": "Grappling hook",
+              "icon": "hook",
+              "result": "fail",
+              "next": "m2_s1",
+              "title": "Station to station",
+              "joke": "He caught the wrong end of the journey.",
+              "hint": "Check what it is attached to.",
+              "staging": "The hook flies, wraps round the station roof and holds. The train pulls the rope. The whole station follows, tea stall included.",
+              "lines": [
+                "m2_s1_hook_01",
+                "m2_s1_hook_02",
+                "m2_s1_hook_03"
+              ]
+            }
+          ],
+          "too_slow": null
+        },
+        {
+          "id": "m2_s2",
+          "title": "Inspector Mild",
+          "timer": 8,
+          "next": "m2_s3",
+          "intro": {
+            "staging": "A long corridor. Slow footsteps. A tall, thin inspector unfolds round the door.",
+            "lines": [
+              "m2_s2_intro_01",
+              "m2_s2_intro_02"
+            ]
+          },
+          "options": [
+            {
+              "id": "m2_s2_library",
+              "name": "Library card",
+              "icon": "card",
+              "result": "works",
+              "next": "m2_s3",
+              "title": "Overdue but underway",
+              "joke": "Confidence is a kind of ticket.",
+              "hint": "",
+              "staging": "Moe presents the card with a bow. The inspector studies it for a long, long time, then punches it.",
+              "lines": [
+                "m2_s2_library_01",
+                "m2_s2_library_02",
+                "m2_s2_library_03"
+              ]
+            },
+            {
+              "id": "m2_s2_suitcase",
+              "name": "Hide in a suitcase",
+              "icon": "suitcase",
+              "result": "fail",
+              "next": "m2_s2",
+              "title": "Lost luggage",
+              "joke": "Signed for by a penguin.",
+              "hint": "Hide well enough to be posted.",
+              "staging": "Zip. Stamp. Lorry, ship, sledge. The case opens on white snow. A penguin holds a clipboard.",
+              "lines": [
+                "m2_s2_suitcase_01",
+                "m2_s2_suitcase_02",
+                "m2_s2_suitcase_03",
+                "m2_s2_suitcase_04"
+              ]
+            },
+            {
+              "id": "m2_s2_seat",
+              "name": "Pretend to be a seat",
+              "icon": "seat",
+              "result": "fail",
+              "next": "m2_s2",
+              "title": "Taken",
+              "joke": "Firm, but supportive.",
+              "hint": "Become furniture. Regret furniture.",
+              "staging": "Moe folds into a chair shape. A very large man sits down with a sigh and opens a newspaper.",
+              "lines": [
+                "m2_s2_seat_01",
+                "m2_s2_seat_02",
+                "m2_s2_seat_03"
+              ]
+            }
+          ],
+          "too_slow": {
+            "id": "m2_s2_tooslow",
+            "name": "Too slow",
+            "icon": "clock",
+            "result": "slow",
+            "next": "m2_s2",
+            "title": "Fine",
+            "joke": "The small print goes twice round.",
+            "hint": "Give a bored man time to write.",
+            "staging": "The inspector writes. The ticket gets longer. It loops round Moe until only his eyes show, like a mummy.",
+            "lines": [
+              "m2_s2_tooslow_01",
+              "m2_s2_tooslow_02",
+              "m2_s2_tooslow_03"
+            ]
+          }
+        },
+        {
+          "id": "m2_s3",
+          "title": "The snoring giant",
+          "timer": 0,
+          "next": "m2_s4",
+          "intro": {
+            "staging": "A giant sleeps across the whole carriage. The curtains move in and out with every snore.",
+            "lines": [
+              "m2_s3_intro_01",
+              "m2_s3_intro_02",
+              "m2_s3_intro_03"
+            ]
+          },
+          "options": [
+            {
+              "id": "m2_s3_harmony",
+              "name": "Snore in harmony",
+              "icon": "music",
+              "result": "works",
+              "next": "m2_s4",
+              "title": "Sleeping duet",
+              "joke": "Number one in the pillow charts.",
+              "hint": "",
+              "staging": "Moe breathes in and snores a perfect third above. Moonlight becomes a spotlight. The giant smiles, rolls over and clears the way.",
+              "lines": [
+                "m2_s3_harmony_01",
+                "m2_s3_harmony_02",
+                "m2_s3_harmony_03"
+              ]
+            },
+            {
+              "id": "m2_s3_peg",
+              "name": "Nose peg",
+              "icon": "peg",
+              "result": "fail",
+              "next": "m2_s3",
+              "title": "Under pressure",
+              "joke": "All that air has to go somewhere.",
+              "hint": "Block one end and wait.",
+              "staging": "Peg on. Silence. The giant swells like a balloon, fills the carriage and squashes Moe against the window. The peg pings.",
+              "lines": [
+                "m2_s3_peg_01",
+                "m2_s3_peg_02",
+                "m2_s3_peg_03"
+              ]
+            },
+            {
+              "id": "m2_s3_bubblewrap",
+              "name": "Tiptoe on bubble wrap",
+              "icon": "bubbles",
+              "result": "fail",
+              "next": "m2_s3",
+              "title": "Pop star",
+              "joke": "A solo in three thousand parts.",
+              "hint": "A quiet floor covering, it is not.",
+              "staging": "Moe lowers one toe. Pop. Freeze. Another. Pop. He slips. Every single bubble. One bubble is left. The giant pops it himself.",
+              "lines": [
+                "m2_s3_bubblewrap_01",
+                "m2_s3_bubblewrap_02",
+                "m2_s3_bubblewrap_03"
+              ]
+            }
+          ],
+          "too_slow": null
+        },
+        {
+          "id": "m2_s4",
+          "title": "The dining car",
+          "timer": 0,
+          "next": "m2_s5",
+          "intro": {
+            "staging": "White tablecloths, brass lamps and very fancy diners blocking the only aisle.",
+            "lines": [
+              "m2_s4_intro_01",
+              "m2_s4_intro_02"
+            ]
+          },
+          "options": [
+            {
+              "id": "m2_s4_foodfight",
+              "name": "Start a food fight",
+              "icon": "pie",
+              "result": "works",
+              "next": "m2_s5",
+              "title": "Table manners",
+              "joke": "Not one drop on the beanie.",
+              "hint": "",
+              "staging": "Moe flicks one pea. It lands on a monocle. A pause. Everything flies. Moe strolls behind a silver tray, untouched.",
+              "lines": [
+                "m2_s4_foodfight_01",
+                "m2_s4_foodfight_02",
+                "m2_s4_foodfight_03"
+              ]
+            },
+            {
+              "id": "m2_s4_soup",
+              "name": "Soup disguise",
+              "icon": "soup",
+              "result": "fail",
+              "next": "m2_s4",
+              "title": "Soup of the day",
+              "joke": "Compliments to nobody.",
+              "hint": "You are what you hide in.",
+              "staging": "Moe sits in a giant bowl with a leaf on his head. A diner dips a spoon, tastes, frowns and waves it away.",
+              "lines": [
+                "m2_s4_soup_01",
+                "m2_s4_soup_02",
+                "m2_s4_soup_03",
+                "m2_s4_soup_04"
+              ]
+            },
+            {
+              "id": "m2_s4_skates",
+              "name": "Roller skates",
+              "icon": "skates",
+              "result": "fail",
+              "next": "m2_s4",
+              "title": "Going places",
+              "joke": "Next stop: not this train.",
+              "hint": "Smooth floor. Long train. No brakes.",
+              "staging": "Moe rolls. Carriage after carriage flicks past. He rolls off the end, along the track, and past the next station, waving.",
+              "lines": [
+                "m2_s4_skates_01",
+                "m2_s4_skates_02",
+                "m2_s4_skates_03"
+              ]
+            }
+          ],
+          "too_slow": null
+        },
+        {
+          "id": "m2_s5",
+          "title": "The luggage car",
+          "timer": 0,
+          "next": "m2_s6",
+          "intro": {
+            "staging": "Mountains of suitcases block the way. At a tiny desk, a postal worker stamps things without looking up.",
+            "lines": [
+              "m2_s5_intro_01",
+              "m2_s5_intro_02",
+              "m2_s5_intro_03"
+            ]
+          },
+          "options": [
+            {
+              "id": "m2_s5_mail",
+              "name": "Mail himself forward",
+              "icon": "stamp",
+              "result": "works",
+              "next": "m2_s6",
+              "title": "First class",
+              "joke": "Handle with moderate care.",
+              "hint": "",
+              "staging": "Moe sticks a stamp on his own forehead and lies on the desk. Thump. The worker slides him down a chute.",
+              "lines": [
+                "m2_s5_mail_01",
+                "m2_s5_mail_02",
+                "m2_s5_mail_03"
+              ]
+            },
+            {
+              "id": "m2_s5_parrot",
+              "name": "Angry parrot",
+              "icon": "parrot",
+              "result": "fail",
+              "next": "m2_s5",
+              "title": "Tell-tale",
+              "joke": "Now everybody knows about the teddy.",
+              "hint": "Feathers, and no secrets.",
+              "staging": "The parrot is meant to scare people. It takes a microphone instead. Lights come on. A crowd takes notes.",
+              "lines": [
+                "m2_s5_parrot_01",
+                "m2_s5_parrot_02",
+                "m2_s5_parrot_03",
+                "m2_s5_parrot_04"
+              ]
+            },
+            {
+              "id": "m2_s5_boat",
+              "name": "Inflatable boat",
+              "icon": "boat",
+              "result": "fail",
+              "next": "m2_s5",
+              "title": "Full inflation",
+              "joke": "All aboard. All of it.",
+              "hint": "Pull the cord. Then stand well back.",
+              "staging": "Moe pulls the cord. The boat grows. Bags squash. Walls bulge. Pop: the carriage is now the boat, rolling on train wheels.",
+              "lines": [
+                "m2_s5_boat_01",
+                "m2_s5_boat_02",
+                "m2_s5_boat_03"
+              ]
+            }
+          ],
+          "too_slow": null
+        },
+        {
+          "id": "m2_s6",
+          "title": "The train roof",
+          "timer": 8,
+          "next": "m2_s7",
+          "intro": {
+            "staging": "Wind, moon and a very long roof. Low bridges ahead. Moe's scarf is horizontal.",
+            "lines": [
+              "m2_s6_intro_01",
+              "m2_s6_intro_02"
+            ]
+          },
+          "options": [
+            {
+              "id": "m2_s6_trolley",
+              "name": "Tea trolley",
+              "icon": "trolley",
+              "result": "works",
+              "next": "m2_s7",
+              "title": "High tea",
+              "joke": "Not a drop. Not one.",
+              "hint": "",
+              "staging": "Moe surfs the trolley over the gaps, teapot in one hand. He lands, pours and sips. Not a drop is spilled.",
+              "lines": [
+                "m2_s6_trolley_01",
+                "m2_s6_trolley_02",
+                "m2_s6_trolley_03"
+              ]
+            },
+            {
+              "id": "m2_s6_kite",
+              "name": "Kite",
+              "icon": "kite",
+              "result": "fail",
+              "next": "m2_s6",
+              "title": "Gone with the breeze",
+              "joke": "Please wave at the dot.",
+              "hint": "Hold on tight. Or perhaps let go.",
+              "staging": "The kite snaps open. Moe rises, waving. Smaller. Smaller. A very small dot. The dot squeaks.",
+              "lines": [
+                "m2_s6_kite_01",
+                "m2_s6_kite_02",
+                "m2_s6_kite_03"
+              ]
+            },
+            {
+              "id": "m2_s6_glue",
+              "name": "Super glue",
+              "icon": "glue",
+              "result": "fail",
+              "next": "m2_s6",
+              "title": "Stuck until Tuesday",
+              "joke": "At least the birds are settled.",
+              "hint": "A firm commitment to one spot.",
+              "staging": "Moe glues his feet down. Perfect grip. A calendar flips: Friday, Saturday, Sunday, Monday. Birds build a nest on his beanie.",
+              "lines": [
+                "m2_s6_glue_01",
+                "m2_s6_glue_02",
+                "m2_s6_glue_03"
+              ]
+            }
+          ],
+          "too_slow": {
+            "id": "m2_s6_tooslow",
+            "name": "Too slow",
+            "icon": "clock",
+            "result": "slow",
+            "next": "m2_s6",
+            "title": "Low bridge",
+            "joke": "The bridge had better reflexes.",
+            "hint": "Wait on a roof and look the wrong way.",
+            "staging": "A bridge comes closer. At the last second the bridge ducks politely. Moe jumps at the same moment. Bonk.",
+            "lines": [
+              "m2_s6_tooslow_01",
+              "m2_s6_tooslow_02",
+              "m2_s6_tooslow_03"
+            ]
+          }
+        },
+        {
+          "id": "m2_s7",
+          "title": "Spoon-Bot",
+          "timer": 8,
+          "next": "m2_s8",
+          "intro": {
+            "staging": "A steel door. A boxy robot unfolds. Its giant spoon arm hums.",
+            "lines": [
+              "m2_s7_intro_01",
+              "m2_s7_intro_02"
+            ]
+          },
+          "options": [
+            {
+              "id": "m2_s7_stir",
+              "name": "Ask it to stir some tea",
+              "icon": "teacup",
+              "result": "works",
+              "next": "m2_s8",
+              "title": "Stirring moment",
+              "joke": "Purpose: found. Oil: everywhere.",
+              "hint": "",
+              "staging": "Moe holds up a tiny cup. The giant spoon trembles, dips and stirs once. Oil tears roll. The door opens.",
+              "lines": [
+                "m2_s7_stir_01",
+                "m2_s7_stir_02",
+                "m2_s7_stir_03",
+                "m2_s7_stir_04"
+              ]
+            },
+            {
+              "id": "m2_s7_magnet",
+              "name": "Magnet hat",
+              "icon": "magnet",
+              "result": "fail",
+              "next": "m2_s7",
+              "title": "Head hunter",
+              "joke": "Every spoon. Every single spoon.",
+              "hint": "An attractive hat, in the worst way.",
+              "staging": "Moe clicks the hat on. The robot does not move. A rattle. Every spoon on the train arrives at once.",
+              "lines": [
+                "m2_s7_magnet_01",
+                "m2_s7_magnet_02",
+                "m2_s7_magnet_03",
+                "m2_s7_magnet_04"
+              ]
+            },
+            {
+              "id": "m2_s7_robotdance",
+              "name": "Robot dance",
+              "icon": "robot",
+              "result": "fail",
+              "next": "m2_s7",
+              "title": "Factory reset",
+              "joke": "Now with a two-year guarantee.",
+              "hint": "Convince a robot you are family.",
+              "staging": "Moe pops and locks. Spoon-Bot tilts its head, opens a toolbox and repairs him. Moe leaves with wheels and a power light.",
+              "lines": [
+                "m2_s7_robotdance_01",
+                "m2_s7_robotdance_02",
+                "m2_s7_robotdance_03",
+                "m2_s7_robotdance_04"
+              ]
+            }
+          ],
+          "too_slow": {
+            "id": "m2_s7_tooslow",
+            "name": "Too slow",
+            "icon": "clock",
+            "result": "slow",
+            "next": "m2_s7",
+            "title": "Portion control",
+            "joke": "Best before sunrise.",
+            "hint": "Keep a spoon waiting.",
+            "staging": "Scoop. Lid. Label. Moe sits in a clear box on a fridge shelf next to half a sandwich.",
+            "lines": [
+              "m2_s7_tooslow_01",
+              "m2_s7_tooslow_02",
+              "m2_s7_tooslow_03"
+            ]
+          }
+        },
+        {
+          "id": "m2_s8",
+          "title": "Baron Bland",
+          "timer": 0,
+          "next": "",
+          "intro": {
+            "staging": "The final carriage. Everything is grey. The Baron holds the only coloured thing: the recipe.",
+            "lines": [
+              "m2_s8_intro_01",
+              "m2_s8_intro_02",
+              "m2_s8_intro_03"
+            ]
+          },
+          "options": [
+            {
+              "id": "m2_s8_swap",
+              "name": "Swap the recipe",
+              "icon": "paper",
+              "result": "ending",
+              "next": "end",
+              "title": "Instructions unclear",
+              "joke": "He is still missing one screw.",
+              "hint": "He never reads the first page.",
+              "staging": "Moe swaps the papers behind his back. The Baron leaves with a proud, grey walk. Dawn. In his lair he unveils his masterpiece: a chair with five legs. He sits. It folds.",
+              "lines": [
+                "m2_s8_swap_01",
+                "m2_s8_swap_02",
+                "m2_s8_swap_03",
+                "m2_s8_swap_04",
+                "m2_s8_swap_05",
+                "m2_s8_swap_06",
+                "m2_s8_swap_07"
+              ]
+            },
+            {
+              "id": "m2_s8_spicy",
+              "name": "One spicy bite",
+              "icon": "chilli",
+              "result": "ending",
+              "next": "end",
+              "title": "Full flavour",
+              "joke": "It turns out he was only hungry.",
+              "hint": "Just one taste.",
+              "staging": "Moe holds out a spoonful. The Baron sighs and bites. A long pause. His moustache turns ginger. Colour bursts across his suit, the carriage and the whole train.",
+              "lines": [
+                "m2_s8_spicy_01",
+                "m2_s8_spicy_02",
+                "m2_s8_spicy_03",
+                "m2_s8_spicy_04",
+                "m2_s8_spicy_05",
+                "m2_s8_spicy_06",
+                "m2_s8_spicy_07"
+              ]
+            },
+            {
+              "id": "m2_s8_split",
+              "name": "Split the train",
+              "icon": "lever",
+              "result": "ending",
+              "next": "end",
+              "title": "Parting ways",
+              "joke": "He is still on point four of nine.",
+              "hint": "Every train has a join.",
+              "staging": "Moe pulls the coupling pin. The carriages part. The Baron rolls slowly backwards, still giving his speech. Sunrise. The train curves home. Far away, the Baron is still talking.",
+              "lines": [
+                "m2_s8_split_01",
+                "m2_s8_split_02",
+                "m2_s8_split_03",
+                "m2_s8_split_04",
+                "m2_s8_split_05",
+                "m2_s8_split_06",
+                "m2_s8_split_07"
+              ]
+            },
+            {
+              "id": "m2_s8_dance",
+              "name": "Dance battle",
+              "icon": "dance",
+              "result": "fail",
+              "next": "m2_s8",
+              "title": "Smooth operator",
+              "joke": "Nobody warned the floor.",
+              "hint": "Never judge a man by his cardigan.",
+              "staging": "Moe does his best move. The Baron puts down his tea. A mirror ball drops. He is astonishing. The judges faint.",
+              "lines": [
+                "m2_s8_dance_01",
+                "m2_s8_dance_02",
+                "m2_s8_dance_03",
+                "m2_s8_dance_04"
+              ]
+            },
+            {
+              "id": "m2_s8_button",
+              "name": "Big red button",
+              "icon": "button",
+              "result": "fail",
+              "next": "m2_s8",
+              "title": "Toot",
+              "joke": "Dangerous button. Tiny toot.",
+              "hint": "It is big. It is red. It is disappointing.",
+              "staging": "Moe slams the button. Music stops. Everyone braces. A tiny toot. Everyone stares at Moe. Someone coughs.",
+              "lines": [
+                "m2_s8_button_01",
+                "m2_s8_button_02",
+                "m2_s8_button_03"
+              ]
+            }
+          ],
+          "too_slow": null
+        }
+      ]
+    }
+  ]
+}

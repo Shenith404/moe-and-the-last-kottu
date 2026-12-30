@@ -1,0 +1,481 @@
+# Moe and the Last Kottu - full script
+# tools/build_story.py turns this file into data/missions.json and data/voice_lines.csv.
+#
+# @mission id | title | blurb
+# @opening id | when            (Mission 2 openings, chosen by the Mission 1 ending)
+# @scene   id | title | timer seconds (0 = no timer)
+# @opt     id | card name | icon | works, fail, slow or ending | title | one-line joke | gallery hint
+# ~ what we see on screen
+# character/emotion: spoken line
+
+@mission m1 | The Last Kottu | Midnight at the market. One plate of the legendary kottu is left, and Moe is 200th in the queue.
+
+@scene m1_s1 | The queue | 0
+~ Night market. Lanterns sway. The camera pans along a very long queue and finds Moe at the back.
+narrator/dramatic: Midnight. The market. One plate of legendary kottu remains.
+narrator/dry: And in the queue, at number two hundred... Moe.
+moe/confident: Two hundred is basically one. With extra steps.
+
+@opt umbrella | Giant umbrella | umbrella | works | Light showers | Nobody questions the weather. |
+~ Moe opens a huge umbrella, floats up and strolls across the crowd's heads. People hold out their hands to check for rain.
+moe/calm: Do not mind me. I am the weather.
+crowd/puzzled: Feels like a Moe-ish evening.
+narrator/dry: Cloudy, with a chance of queue jumping.
+
+@opt slippers | Rocket slippers | rocket | fail | Frequent flyer | No legroom. No leg anything. | Fluffy footwear with a flight plan.
+~ The slippers cough, then launch. Moe lands flat on the wing of a passing plane. A window blind slides shut.
+moe/excited: Comfortable and fast!
+moe/panic: Too fast! Too comfortable!
+passenger/bored: Not on my holiday.
+narrator/dry: He did reach the front. Of a different country.
+
+@opt phones | Shout "Free phones!" | megaphone | fail | Crowd pleaser | Everyone came. Everyone stayed. On him. | Never promise a crowd a gift.
+~ Silence. Two hundred heads turn. Stampede. Dust settles. One very slow grandmother walks over Moe, step by step.
+moe/shout: Free phones!
+narrator/dry: Two hundred people heard that.
+grandmother/sweet: Excuse me, dear. Nearly there. Other foot now.
+moe/squashed: Take your time.
+
+@scene m1_s2 | Sergeant Honk | 8
+~ A rope barrier. A spotlight. A goose in a small cap turns its head very slowly.
+narrator/dramatic: The kitchen gate is guarded by the finest soldier in the market.
+moe/confident: It is a goose.
+honk/stern: HONK. | (You will call me Sergeant.)
+
+@opt lullaby | Lullaby | music | works | Sing-song surrender | The goose chose sleep. |
+~ Moe sings terribly. Lanterns crack. The goose puts on a sleep mask on purpose and falls over.
+moe/singing: Sleepy little gooooose, please do not bite my knees.
+honk/tired: Honk. | (I would rather be unconscious.)
+narrator/dry: Asleep. Mostly in self-defence.
+
+@opt costume | Goose costume | mask | fail | Bird of a feather | They are registered at three ponds. | A disguise that works too well.
+~ Moe waddles in as a goose. The Sergeant's eyes become hearts. Smash cut: a wedding, Moe in a veil, a cake with two geese on top.
+moe/confident: Honk. I am a normal goose.
+honk/love: Honk? | (Where have you been all my life?)
+narrator/ceremony: Do you, Moe, take this goose?
+honk/tears: Honk. | (I do.)
+
+@opt bread | Bread | bread | fail | Crumb consequences | One slice. Four hundred opinions. | Sharing with one means sharing with all.
+~ Moe holds out one slice. Pause. The ground shakes. Four hundred geese rise over the hill like a sunrise.
+moe/sly: One slice for you, Sergeant.
+honk/loud: HONK! | (Lads! He has bread!)
+narrator/worried: That is a lot of lads.
+moe/small: I only brought one slice.
+
+@opt tooslow | Too slow | clock | slow | Honk | One honk. Straight to the soul. | Stand still in front of the Sergeant.
+~ The goose walks up. Nose to beak. A long silence. One honk. Moe falls over like a plank.
+narrator/whisper: It is looking into his soul.
+honk/quiet: Honk. | (Disappointing.)
+moe/faint: It is right, you know.
+
+@scene m1_s3 | Cat gang alley | 0
+~ A dark alley. Many pairs of eyes switch on. Cats in tiny waistcoats step out.
+narrator/dramatic: A dark alley. A locked gate. A gang with very soft feet.
+cat/tough: Nice beanie. Shame if someone sat on it.
+moe/nervous: Good evening, gentlecats.
+
+@opt fishtax | Pay the fish tax | fish | works | Fully compliant | Keep the receipt for seven years. |
+~ Moe hands over a fish. A cat inspects it with a magnifying glass, stamps a receipt and pulls a lever. The gate opens.
+cat/official: One fish. Fresh. Any other fish to declare?
+moe/nervous: No, officer.
+cat/official: Stamp. Receipt. Next.
+narrator/impressed: The best-run office in the city.
+
+@opt laser | Laser pointer | laser | fail | Light work | He was the toy all along. | Point it somewhere else.
+~ The red dot dances on the wall, slides down and stops on Moe's own nose. Forty heads tilt. Pounce.
+moe/confident: Follow the dot, my furry friends.
+narrator/dry: The dot is on your nose, Moe.
+moe/realising: Oh. So it is.
+
+@opt bark | Bark | dog | fail | Bad accent | Fluent in wrong. | Speak the enemy's language. Badly.
+~ Moe barks. The cats look at each other. One puts on reading glasses and points at a chart. Then they pounce.
+moe/brave: Woof!
+cat/teacher: No, no. Rounder. From the chest. Woof.
+moe/trying: Whuf?
+cat/disappointed: Get him.
+
+@scene m1_s4 | The locked storeroom | 0
+~ An enormous door with forty locks, chains and one tiny welcome mat.
+narrator/dramatic: The storeroom. Forty locks. No one has ever passed.
+moe/thinking: There must be a clever way in.
+narrator/dry: There must be. Please hold.
+
+@opt knock | Knock politely | hand | works | After you | Forty locks, zero manners, until now. |
+~ Moe wipes his feet and knocks twice. A pause. All forty locks open one by one. The door swings wide.
+moe/polite: Hello? May I come in, please?
+door/relieved: Finally. Manners.
+narrator/stunned: Forty years I have been describing that door.
+
+@opt key | Giant key | key | fail | Key mistake | He unlocked the entire street. | Turn it, and see what else turns.
+~ Moe heaves the key round. The key turns. The door does not. The whole building spins with Moe on it.
+moe/straining: It is turning!
+narrator/dry: Something is turning.
+moe/dizzy: Why is the moon going past again?
+
+@opt cannon | Cannon | cannon | fail | Special delivery | Thirteen doors. No signature. | A fast way through. And through. And through.
+~ Boom. Moe-shaped hole. Another door. Moe-shaped hole. Eleven more, faster and faster. A quiet pause. One last small crash.
+moe/excited: Knock knock!
+narrator/counting: One door. Two doors. Eleven more doors.
+stranger/calm: There is a man in my bath again.
+
+@scene m1_s5 | The kitchen | 8
+~ Steam, sparks and two flying blades. Chef Clang fills the kitchen.
+clang/shout: WHO IS IN MY KITCHEN?
+clang/shout: THE SECRET IS BEHIND THE BLUE POT! I SHOULD NOT SAY THAT!
+moe/whisper: Think fast. Think like a chef.
+
+@opt rhythm | Chop in rhythm | blades | works | Chop chop | A hit single, served hot. |
+~ Moe picks up two spoons and copies the beat. Pots join in. Lanterns become spotlights. Full musical number with a big finish.
+clang/shout: YOU HAVE THE RHYTHM!
+moe/singing: Chop it, flip it, do not drop it!
+clang/singing: CHOP IT, FLIP IT, NEVER STOP IT!
+narrator/moved: I am not crying. It is the onions.
+
+@opt chilli | Chilli powder | chilli | fail | Bless you | The roof sends its regards. | Something in the air. Then everything in the air.
+~ Moe throws a pinch. It drifts back to him. His nose twitches. A long pause. The sneeze launches the roof into the sky.
+moe/sly: A little cloud of confusion.
+moe/sneeze: Ah... ah... CHOO!
+clang/shout: I LIKED THAT ROOF!
+narrator/dry: Open kitchen. Very modern.
+
+@opt dough | Hide in the dough | dough | fail | On a roti | Best served flat. | A soft place to hide, briefly.
+~ Moe slides into the dough. The chef slaps, flattens, spins and flips it. A plate slides out with Moe's face on it.
+moe/whisper: Nobody looks inside the dough.
+clang/shout: THIS ONE HAS A BEANIE! GOOD! EXTRA FLAVOUR!
+moe/flat: I would like to speak to the menu.
+
+@opt tooslow | Too slow | clock | slow | Order up | Congratulations. You start forever ago. | Stand around in a kitchen and see.
+~ The chef stops. Looks at Moe. Drops an apron over him. Calendar pages fly. Moe has a grey beard and is still washing pots.
+clang/shout: YOU ARE LATE FOR WORK!
+moe/confused: I do not work here.
+clang/shout: YOU DO NOW! FOREVER!
+narrator/dry: Good benefits, though.
+
+@scene m1_s6 | The chef's mother | 0
+~ A cosy room. A tiny old lady, an enormous spoon, a table that goes on and on.
+narrator/fearful: The final guard. The one they whisper about.
+amma/sweet: You look thin, my child. Sit.
+moe/nervous: I have already had two helpings.
+
+@opt third | Accept a third helping | plate | works | Well rounded | He came, he sat, he rolled. |
+~ Moe eats. He grows rounder with each bite until he is a ball in a beanie. Amma pats him and rolls him through the door.
+moe/full: One more. Thank you, Amma.
+amma/proud: Good boy. Now you may go.
+narrator/dry: And so our hero rolled on, with a blessing.
+
+@opt full | Say "I'm full" | stop | fail | Wrong answer | Two words. Forty dishes. | Two words you never say in this room.
+~ A spoon stops in mid-air. Thunder. The lights go out. When they return, forty dishes surround Moe.
+moe/innocent: No thank you. I am full.
+narrator/terrified: He said it. He actually said it.
+amma/cold: Full?
+amma/sweet: Then we start with something light.
+
+@opt call | Fake phone call | phone | fail | Hold the line | She sends her love. For six hours. | Someone always knows your mother.
+~ Moe holds a banana to his ear. Amma takes it. She laughs. The clock spins six hours. Moe is a skeleton-thin heap on the floor.
+moe/acting: Hello? An emergency? Right now?
+amma/delighted: Give it here. Oh! It is your mother!
+amma/gossip: Yes. Still wearing that hat. I know. I know.
+narrator/tired: Six hours. On a banana.
+
+@scene m1_s7 | The last plate | 0
+~ A golden beam of light. The last plate steams on a stone table. Chef Clang snores beside it.
+narrator/awe: There it is. The last kottu.
+moe/awe: It is beautiful.
+clang/sleeping: ZZZ. DO NOT TOUCH MY KOTTU. ZZZ.
+
+@opt sneak | Sneak away | feet | ending | Quiet bite | The loudest silence in history. | Not a sound. Until the best part.
+~ Total silence. Moe tiptoes past the chef, the goose and the cats. He reaches a quiet hill, sits under the moon and lifts one bite. The crunch shakes the whole city awake.
+narrator/whisper: Not a sound. Even I am whispering.
+moe/whisper: Past the chef. Past the goose. Past the cats.
+narrator/whisper: He made it. One hill. One moon. One bite.
+moe/happy: At last.
+narrator/shock: What was THAT?
+clang/shout: MY KOTTU!
+moe/content: Worth it.
+
+@opt tuktuk | Tuk-tuk chase | tuktuk | ending | Fast food | Three wheels, no brakes, extra sauce. | Somebody start the engine.
+~ Moe dives into a tuk-tuk. The chef follows in one, the cats in one, the geese in one. Loops, ramps, a fruit stall. Moe jumps the canal and the others splash in, one after another.
+moe/excited: Follow nobody! Drive!
+clang/shout: COME BACK! YOU FORGOT THE GRAVY!
+cat/official: That vehicle has not paid fish tax.
+honk/siren: HONK HONK HONK! | (This is the police! I am the police!)
+narrator/excited: Left! Right! Through the fruit! Why is there always fruit?
+moe/triumph: Delivered. Hot. And mostly on the plate.
+
+@opt share | Share it | heart | ending | Table for everyone | One plate. Two hundred spoons. | The kindest answer.
+~ Moe wakes the chef and pushes the plate to the middle. The chef's chin wobbles. The wall lifts away and the whole market pulls up chairs. The goose brings bread.
+moe/kind: It is too good for one person.
+clang/crying: NOBODY EVER SHARED WITH ME! I AM CRYING! LOUDLY!
+amma/proud: See? I told you he was thin, but good.
+honk/soft: Honk. | (I brought bread.)
+narrator/warm: One plate. Two hundred spoons. Somehow, it was enough.
+moe/happy: Someone pass the gravy.
+
+@opt rod | Fishing rod | rod | fail | Catch of the day | It is chefs all the way down. | Hook the plate. Or something above it.
+~ Moe casts. The hook catches the chef's hat. Under it stands a smaller chef in a smaller hat.
+moe/focused: Gently. Gently.
+clang/shout: WHO TOOK MY HAT?
+smallchef/shout: AND WHO LET THE COLD IN?
+narrator/confused: I have so many questions.
+
+@opt fan | Giant fan | fan | fail | Wear and share | This season, everyone is wearing dinner. | Blow it towards you. And everyone else.
+~ Moe switches on the fan. The plate empties across the crowd. A pause. Somebody poses. Lights, runway, fashion show.
+moe/clever: The wind will bring it to me.
+narrator/dry: The wind brought it to everyone.
+announcer/glamorous: Next on the runway: egg, onion and regret.
+
+@mission m2 | The Recipe Express | Baron Bland steals the kottu recipe and boards a night train. By sunrise he will make all food taste of nothing.
+
+@opening m2_open_a | sneak
+~ Moe's bedroom. He sneaks out of bed on tiptoe, still in his beanie. The floor creaks once.
+narrator/whisper: One night later. Our hero is still sneaking.
+moe/whisper: Someone stole the recipe? I am on my way. Quietly.
+bland/flat: By sunrise, all food will taste of nothing. How exciting. Yawn.
+
+@opening m2_open_b | tuktuk
+~ The tuk-tuk stands on three bent wheels, smoking. The bumper falls off. Then the horn.
+narrator/dry: One night later. The tuk-tuk is still smoking.
+moe/confident: It is fine. It is only warm.
+bland/flat: By sunrise, all food will taste of nothing. How exciting. Yawn.
+
+@opening m2_open_c | share
+~ The whole market waves handkerchiefs. Amma hands Moe nine lunch boxes. The goose salutes.
+narrator/warm: One night later. The whole market comes to wave him off.
+amma/sweet: Take a snack. Take nine.
+bland/flat: By sunrise, all food will taste of nothing. How exciting. Yawn.
+
+@scene m2_s1 | Catch the train | 0
+~ Moonlit station. The Recipe Express pulls away, trailing grey smoke. Moe arrives as the last carriage passes.
+narrator/dramatic: The Recipe Express. It never stops. It is also leaving.
+moe/panic: Wait! I have a very small bag!
+
+@opt ramp | Tuk-tuk ramp | tuktuk | works | Exact change only | The meter never sleeps. |
+~ The tuk-tuk hits the ramp. Slow motion. Moon behind it. In mid-air the driver turns round and holds out a hand.
+moe/slow: We are flying!
+driver/calm: That will be four hundred. Five hundred for flying.
+narrator/dry: He landed on the train. The fare landed on Moe.
+
+@opt pogo | Pogo stick | pogo | fail | Low clearance | Up. Down. Up. Sign. | What goes up meets a tunnel.
+~ Boing. Boing. Moe matches the train's speed, waves at a window, and meets a tunnel sign.
+moe/bouncing: Boing! Boing! I am winning!
+narrator/calm: The tunnel sign says: low clearance.
+moe/flat: I read it. With my face.
+
+@opt hook | Grappling hook | hook | fail | Station to station | He caught the wrong end of the journey. | Check what it is attached to.
+~ The hook flies, wraps round the station roof and holds. The train pulls the rope. The whole station follows, tea stall included.
+moe/hero: Got it!
+narrator/dry: He has. He has got the station.
+announcer/polite: The station now departing is this station.
+
+@scene m2_s2 | Inspector Mild | 8
+~ A long corridor. Slow footsteps. A tall, thin inspector unfolds round the door.
+mild/bored: Tickets. Or do not. I will still be here.
+moe/nervous: Ticket. Yes. I am a person who has one.
+
+@opt library | Library card | card | works | Overdue but underway | Confidence is a kind of ticket. |
+~ Moe presents the card with a bow. The inspector studies it for a long, long time, then punches it.
+moe/confident: There you are, my good inspector.
+mild/bored: This is two years overdue. Carry on.
+narrator/amazed: That worked. Write that down.
+
+@opt suitcase | Hide in a suitcase | suitcase | fail | Lost luggage | Signed for by a penguin. | Hide well enough to be posted.
+~ Zip. Stamp. Lorry, ship, sledge. The case opens on white snow. A penguin holds a clipboard.
+moe/muffled: They will never find me in here.
+mild/bored: Unlabelled. Antarctica.
+penguin/official: Meep. | (Sign here. And here.)
+moe/cold: Is there a return label?
+
+@opt seat | Pretend to be a seat | seat | fail | Taken | Firm, but supportive. | Become furniture. Regret furniture.
+~ Moe folds into a chair shape. A very large man sits down with a sigh and opens a newspaper.
+moe/whisper: I am a chair. I am a chair.
+largeman/content: Ahh. A warm one. Tea, please. A large pot.
+moe/squashed: I am a sad chair.
+
+@opt tooslow | Too slow | clock | slow | Fine | The small print goes twice round. | Give a bored man time to write.
+~ The inspector writes. The ticket gets longer. It loops round Moe until only his eyes show, like a mummy.
+mild/bored: Fine for standing. Fine for blinking. Fine for the hat.
+moe/muffled: How are you?
+mild/bored: Fine.
+
+@scene m2_s3 | The snoring giant | 0
+~ A giant sleeps across the whole carriage. The curtains move in and out with every snore.
+giant/snore: Hhhhhhonk... shhhhhh.
+narrator/whisper: He has been asleep since the last station. The station was in spring.
+moe/whisper: Over, under, or through?
+
+@opt harmony | Snore in harmony | music | works | Sleeping duet | Number one in the pillow charts. |
+~ Moe breathes in and snores a perfect third above. Moonlight becomes a spotlight. The giant smiles, rolls over and clears the way.
+moe/snore: Hoooonk... shooooo.
+giant/happy: Hhhhhonk... la la laaa.
+narrator/moved: The most beautiful thing I have ever slept through.
+
+@opt peg | Nose peg | peg | fail | Under pressure | All that air has to go somewhere. | Block one end and wait.
+~ Peg on. Silence. The giant swells like a balloon, fills the carriage and squashes Moe against the window. The peg pings.
+moe/pleased: There. Peace and quiet.
+narrator/nervous: Moe. Where is the air going?
+moe/squeaky: Everywhere. It is going everywhere.
+
+@opt bubblewrap | Tiptoe on bubble wrap | bubbles | fail | Pop star | A solo in three thousand parts. | A quiet floor covering, it is not.
+~ Moe lowers one toe. Pop. Freeze. Another. Pop. He slips. Every single bubble. One bubble is left. The giant pops it himself.
+moe/whisper: Light as a feather.
+narrator/pained: Every. Single. Bubble.
+giant/awake: You missed one.
+
+@scene m2_s4 | The dining car | 0
+~ White tablecloths, brass lamps and very fancy diners blocking the only aisle.
+waiter/snooty: No table, no trousers, no entry.
+moe/thinking: I need a distraction. Or a table. Or trousers.
+
+@opt foodfight | Start a food fight | pie | works | Table manners | Not one drop on the beanie. |
+~ Moe flicks one pea. It lands on a monocle. A pause. Everything flies. Moe strolls behind a silver tray, untouched.
+moe/whisper: One small pea.
+waiter/shout: WHO THREW THE TRIFLE?
+narrator/thrilled: Soup to the left! Jelly to the right! And Moe, perfectly clean.
+
+@opt soup | Soup disguise | soup | fail | Soup of the day | Compliments to nobody. | You are what you hide in.
+~ Moe sits in a giant bowl with a leaf on his head. A diner dips a spoon, tastes, frowns and waves it away.
+moe/whisper: I am soup.
+diner/posh: Waiter. This soup is cold. And it is looking at me.
+waiter/snooty: I shall have it reheated.
+moe/alarmed: Reheated?
+
+@opt skates | Roller skates | skates | fail | Going places | Next stop: not this train. | Smooth floor. Long train. No brakes.
+~ Moe rolls. Carriage after carriage flicks past. He rolls off the end, along the track, and past the next station, waving.
+moe/smooth: Smooth and stylish.
+moe/panic: How do I stop?
+announcer/polite: The Moe now passing platform two does not stop here.
+
+@scene m2_s5 | The luggage car | 0
+~ Mountains of suitcases block the way. At a tiny desk, a postal worker stamps things without looking up.
+narrator/dry: The luggage car. Bags to the ceiling. No way past.
+postal/dull: Letters left. Parcels right. Feelings nowhere.
+moe/thinking: Parcels, you say?
+
+@opt mail | Mail himself forward | stamp | works | First class | Handle with moderate care. |
+~ Moe sticks a stamp on his own forehead and lies on the desk. Thump. The worker slides him down a chute.
+moe/still: I am a parcel.
+postal/dull: Weight, one idiot. Second class. Next.
+moe/hurt: Second class?
+
+@opt parrot | Angry parrot | parrot | fail | Tell-tale | Now everybody knows about the teddy. | Feathers, and no secrets.
+~ The parrot is meant to scare people. It takes a microphone instead. Lights come on. A crowd takes notes.
+moe/sly: Go on. Scare them.
+parrot/loud: He is stealing the recipe back! He is twenty-six! He sleeps with a teddy!
+moe/hiss: Stop talking!
+parrot/loud: His password is password! With a capital P!
+
+@opt boat | Inflatable boat | boat | fail | Full inflation | All aboard. All of it. | Pull the cord. Then stand well back.
+~ Moe pulls the cord. The boat grows. Bags squash. Walls bulge. Pop: the carriage is now the boat, rolling on train wheels.
+moe/confident: One small pull.
+narrator/nervous: It has stopped growing. No. It has not.
+postal/dull: Boats go by sea mail.
+
+@scene m2_s6 | The train roof | 8
+~ Wind, moon and a very long roof. Low bridges ahead. Moe's scarf is horizontal.
+moe/shout: It is a little breezy!
+narrator/dramatic: Six carriages. One roof. And a bridge schedule.
+
+@opt trolley | Tea trolley | trolley | works | High tea | Not a drop. Not one. |
+~ Moe surfs the trolley over the gaps, teapot in one hand. He lands, pours and sips. Not a drop is spilled.
+moe/joy: Tea is served! At speed!
+narrator/thrilled: Over the gap! Under the bridge! He is pouring!
+moe/calm: One sugar.
+
+@opt kite | Kite | kite | fail | Gone with the breeze | Please wave at the dot. | Hold on tight. Or perhaps let go.
+~ The kite snaps open. Moe rises, waving. Smaller. Smaller. A very small dot. The dot squeaks.
+moe/excited: It is working! I am steering!
+narrator/dry: He is not steering.
+moe/tiny: I can see my house!
+
+@opt glue | Super glue | glue | fail | Stuck until Tuesday | At least the birds are settled. | A firm commitment to one spot.
+~ Moe glues his feet down. Perfect grip. A calendar flips: Friday, Saturday, Sunday, Monday. Birds build a nest on his beanie.
+moe/proud: The wind cannot move me now.
+narrator/dry: Nothing can move you now.
+moe/resigned: The eggs are due on Tuesday.
+
+@opt tooslow | Too slow | clock | slow | Low bridge | The bridge had better reflexes. | Wait on a roof and look the wrong way.
+~ A bridge comes closer. At the last second the bridge ducks politely. Moe jumps at the same moment. Bonk.
+narrator/amazed: The bridge ducked. It actually ducked.
+moe/dizzy: I jumped.
+bridge/apologetic: I am so sorry. After you.
+
+@scene m2_s7 | Spoon-Bot | 8
+~ A steel door. A boxy robot unfolds. Its giant spoon arm hums.
+spoonbot/polite: Good evening. I am Spoon-Bot. I will now serve you. To the floor.
+moe/nervous: It has a very big spoon.
+
+@opt stir | Ask it to stir some tea | teacup | works | Stirring moment | Purpose: found. Oil: everywhere. |
+~ Moe holds up a tiny cup. The giant spoon trembles, dips and stirs once. Oil tears roll. The door opens.
+moe/kind: Could you stir this, please?
+spoonbot/emotional: Stirring. This is what the arm is for.
+spoonbot/crying: I am leaking. It is a happy leak.
+narrator/moved: Somebody hand that robot a tissue.
+
+@opt magnet | Magnet hat | magnet | fail | Head hunter | Every spoon. Every single spoon. | An attractive hat, in the worst way.
+~ Moe clicks the hat on. The robot does not move. A rattle. Every spoon on the train arrives at once.
+moe/clever: Now it will stick to the ceiling.
+spoonbot/polite: I am made of plastic. The spoons are not.
+moe/muffled: How many spoons are on this train?
+spoonbot/polite: All of them.
+
+@opt robotdance | Robot dance | robot | fail | Factory reset | Now with a two-year guarantee. | Convince a robot you are family.
+~ Moe pops and locks. Spoon-Bot tilts its head, opens a toolbox and repairs him. Moe leaves with wheels and a power light.
+moe/robotic: Beep. Boop. I am one of you.
+spoonbot/concerned: Poor unit. Your knees are installed backwards.
+moe/panic: Those are my normal knees!
+spoonbot/pleased: Repair complete. Have you tried being off and on again?
+
+@opt tooslow | Too slow | clock | slow | Portion control | Best before sunrise. | Keep a spoon waiting.
+~ Scoop. Lid. Label. Moe sits in a clear box on a fridge shelf next to half a sandwich.
+spoonbot/polite: One portion of Moe.
+spoonbot/polite: Filed under leftovers.
+moe/muffled: The sandwich says hello.
+
+@scene m2_s8 | Baron Bland | 0
+~ The final carriage. Everything is grey. The Baron holds the only coloured thing: the recipe.
+bland/flat: Welcome to my evil carriage. Please wipe your feet.
+bland/flat: Soon every meal will taste like a wet envelope.
+moe/brave: Not on my watch. Or my plate.
+
+@opt swap | Swap the recipe | paper | ending | Instructions unclear | He is still missing one screw. | He never reads the first page.
+~ Moe swaps the papers behind his back. The Baron leaves with a proud, grey walk. Dawn. In his lair he unveils his masterpiece: a chair with five legs. He sits. It folds.
+moe/sly: Look, Baron! A slightly different grey!
+bland/interested: Where? Oh. Lovely.
+narrator/whisper: And the papers are swapped.
+bland/flat: At last. The secret recipe. Step one. Insert leg A into leg B.
+moe/laughing: He is going to need a small spanner.
+bland/flat: It is delicious. It wobbles.
+narrator/warm: The recipe went home. The chair, sadly, did not stand.
+
+@opt spicy | One spicy bite | chilli | ending | Full flavour | It turns out he was only hungry. | Just one taste.
+~ Moe holds out a spoonful. The Baron sighs and bites. A long pause. His moustache turns ginger. Colour bursts across his suit, the carriage and the whole train.
+moe/kind: One bite. Then you can be as boring as you like.
+bland/flat: Very well. It will change nothing.
+narrator/whisper: Wait for it.
+bland/awakening: Oh. OH. Is that... chilli? Is that... JOY?
+bland/joyful: I can taste COLOURS! My moustache is SINGING!
+moe/happy: Welcome back, Baron.
+narrator/warm: And from that day on, he always asked for extra spicy.
+
+@opt split | Split the train | lever | ending | Parting ways | He is still on point four of nine. | Every train has a join.
+~ Moe pulls the coupling pin. The carriages part. The Baron rolls slowly backwards, still giving his speech. Sunrise. The train curves home. Far away, the Baron is still talking.
+bland/flat: My plan has nine points. Point one. Beige.
+moe/whisper: Goodbye, Baron.
+narrator/dry: Clunk. That was the sound of a man leaving slowly.
+bland/distant: Point two. A lighter beige.
+moe/happy: I have the recipe! And most of a train!
+narrator/warm: He rolled into the sunrise. The sunrise asked him to stop.
+bland/fardistant: Point four. Are you still there?
+
+@opt dance | Dance battle | dance | fail | Smooth operator | Nobody warned the floor. | Never judge a man by his cardigan.
+~ Moe does his best move. The Baron puts down his tea. A mirror ball drops. He is astonishing. The judges faint.
+moe/confident: Beat this!
+bland/flat: I did train for eleven years.
+narrator/stunned: Where is he keeping those hips?
+moe/defeated: Can he teach me?
+
+@opt button | Big red button | button | fail | Toot | Dangerous button. Tiny toot. | It is big. It is red. It is disappointing.
+~ Moe slams the button. Music stops. Everyone braces. A tiny toot. Everyone stares at Moe. Someone coughs.
+moe/hero: This ends now!
+narrator/awkward: It was the horn.
+bland/flat: We are all very embarrassed for you.

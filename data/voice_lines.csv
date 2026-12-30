@@ -1,0 +1,253 @@
+line_id,character,text,emotion,audio_file
+m1_s1_intro_01,narrator,Midnight. The market. One plate of legendary kottu remains.,dramatic,res://audio/voice/m1_s1_intro_01.ogg
+m1_s1_intro_02,narrator,"And in the queue, at number two hundred... Moe.",dry,res://audio/voice/m1_s1_intro_02.ogg
+m1_s1_intro_03,moe,Two hundred is basically one. With extra steps.,confident,res://audio/voice/m1_s1_intro_03.ogg
+m1_s1_umbrella_01,moe,Do not mind me. I am the weather.,calm,res://audio/voice/m1_s1_umbrella_01.ogg
+m1_s1_umbrella_02,crowd,Feels like a Moe-ish evening.,puzzled,res://audio/voice/m1_s1_umbrella_02.ogg
+m1_s1_umbrella_03,narrator,"Cloudy, with a chance of queue jumping.",dry,res://audio/voice/m1_s1_umbrella_03.ogg
+m1_s1_slippers_01,moe,Comfortable and fast!,excited,res://audio/voice/m1_s1_slippers_01.ogg
+m1_s1_slippers_02,moe,Too fast! Too comfortable!,panic,res://audio/voice/m1_s1_slippers_02.ogg
+m1_s1_slippers_03,passenger,Not on my holiday.,bored,res://audio/voice/m1_s1_slippers_03.ogg
+m1_s1_slippers_04,narrator,He did reach the front. Of a different country.,dry,res://audio/voice/m1_s1_slippers_04.ogg
+m1_s1_phones_01,moe,Free phones!,shout,res://audio/voice/m1_s1_phones_01.ogg
+m1_s1_phones_02,narrator,Two hundred people heard that.,dry,res://audio/voice/m1_s1_phones_02.ogg
+m1_s1_phones_03,grandmother,"Excuse me, dear. Nearly there. Other foot now.",sweet,res://audio/voice/m1_s1_phones_03.ogg
+m1_s1_phones_04,moe,Take your time.,squashed,res://audio/voice/m1_s1_phones_04.ogg
+m1_s2_intro_01,narrator,The kitchen gate is guarded by the finest soldier in the market.,dramatic,res://audio/voice/m1_s2_intro_01.ogg
+m1_s2_intro_02,moe,It is a goose.,confident,res://audio/voice/m1_s2_intro_02.ogg
+m1_s2_intro_03,honk,HONK. (You will call me Sergeant.),stern,res://audio/voice/m1_s2_intro_03.ogg
+m1_s2_lullaby_01,moe,"Sleepy little gooooose, please do not bite my knees.",singing,res://audio/voice/m1_s2_lullaby_01.ogg
+m1_s2_lullaby_02,honk,Honk. (I would rather be unconscious.),tired,res://audio/voice/m1_s2_lullaby_02.ogg
+m1_s2_lullaby_03,narrator,Asleep. Mostly in self-defence.,dry,res://audio/voice/m1_s2_lullaby_03.ogg
+m1_s2_costume_01,moe,Honk. I am a normal goose.,confident,res://audio/voice/m1_s2_costume_01.ogg
+m1_s2_costume_02,honk,Honk? (Where have you been all my life?),love,res://audio/voice/m1_s2_costume_02.ogg
+m1_s2_costume_03,narrator,"Do you, Moe, take this goose?",ceremony,res://audio/voice/m1_s2_costume_03.ogg
+m1_s2_costume_04,honk,Honk. (I do.),tears,res://audio/voice/m1_s2_costume_04.ogg
+m1_s2_bread_01,moe,"One slice for you, Sergeant.",sly,res://audio/voice/m1_s2_bread_01.ogg
+m1_s2_bread_02,honk,HONK! (Lads! He has bread!),loud,res://audio/voice/m1_s2_bread_02.ogg
+m1_s2_bread_03,narrator,That is a lot of lads.,worried,res://audio/voice/m1_s2_bread_03.ogg
+m1_s2_bread_04,moe,I only brought one slice.,small,res://audio/voice/m1_s2_bread_04.ogg
+m1_s2_tooslow_01,narrator,It is looking into his soul.,whisper,res://audio/voice/m1_s2_tooslow_01.ogg
+m1_s2_tooslow_02,honk,Honk. (Disappointing.),quiet,res://audio/voice/m1_s2_tooslow_02.ogg
+m1_s2_tooslow_03,moe,"It is right, you know.",faint,res://audio/voice/m1_s2_tooslow_03.ogg
+m1_s3_intro_01,narrator,A dark alley. A locked gate. A gang with very soft feet.,dramatic,res://audio/voice/m1_s3_intro_01.ogg
+m1_s3_intro_02,cat,Nice beanie. Shame if someone sat on it.,tough,res://audio/voice/m1_s3_intro_02.ogg
+m1_s3_intro_03,moe,"Good evening, gentlecats.",nervous,res://audio/voice/m1_s3_intro_03.ogg
+m1_s3_fishtax_01,cat,One fish. Fresh. Any other fish to declare?,official,res://audio/voice/m1_s3_fishtax_01.ogg
+m1_s3_fishtax_02,moe,"No, officer.",nervous,res://audio/voice/m1_s3_fishtax_02.ogg
+m1_s3_fishtax_03,cat,Stamp. Receipt. Next.,official,res://audio/voice/m1_s3_fishtax_03.ogg
+m1_s3_fishtax_04,narrator,The best-run office in the city.,impressed,res://audio/voice/m1_s3_fishtax_04.ogg
+m1_s3_laser_01,moe,"Follow the dot, my furry friends.",confident,res://audio/voice/m1_s3_laser_01.ogg
+m1_s3_laser_02,narrator,"The dot is on your nose, Moe.",dry,res://audio/voice/m1_s3_laser_02.ogg
+m1_s3_laser_03,moe,Oh. So it is.,realising,res://audio/voice/m1_s3_laser_03.ogg
+m1_s3_bark_01,moe,Woof!,brave,res://audio/voice/m1_s3_bark_01.ogg
+m1_s3_bark_02,cat,"No, no. Rounder. From the chest. Woof.",teacher,res://audio/voice/m1_s3_bark_02.ogg
+m1_s3_bark_03,moe,Whuf?,trying,res://audio/voice/m1_s3_bark_03.ogg
+m1_s3_bark_04,cat,Get him.,disappointed,res://audio/voice/m1_s3_bark_04.ogg
+m1_s4_intro_01,narrator,The storeroom. Forty locks. No one has ever passed.,dramatic,res://audio/voice/m1_s4_intro_01.ogg
+m1_s4_intro_02,moe,There must be a clever way in.,thinking,res://audio/voice/m1_s4_intro_02.ogg
+m1_s4_intro_03,narrator,There must be. Please hold.,dry,res://audio/voice/m1_s4_intro_03.ogg
+m1_s4_knock_01,moe,"Hello? May I come in, please?",polite,res://audio/voice/m1_s4_knock_01.ogg
+m1_s4_knock_02,door,Finally. Manners.,relieved,res://audio/voice/m1_s4_knock_02.ogg
+m1_s4_knock_03,narrator,Forty years I have been describing that door.,stunned,res://audio/voice/m1_s4_knock_03.ogg
+m1_s4_key_01,moe,It is turning!,straining,res://audio/voice/m1_s4_key_01.ogg
+m1_s4_key_02,narrator,Something is turning.,dry,res://audio/voice/m1_s4_key_02.ogg
+m1_s4_key_03,moe,Why is the moon going past again?,dizzy,res://audio/voice/m1_s4_key_03.ogg
+m1_s4_cannon_01,moe,Knock knock!,excited,res://audio/voice/m1_s4_cannon_01.ogg
+m1_s4_cannon_02,narrator,One door. Two doors. Eleven more doors.,counting,res://audio/voice/m1_s4_cannon_02.ogg
+m1_s4_cannon_03,stranger,There is a man in my bath again.,calm,res://audio/voice/m1_s4_cannon_03.ogg
+m1_s5_intro_01,clang,WHO IS IN MY KITCHEN?,shout,res://audio/voice/m1_s5_intro_01.ogg
+m1_s5_intro_02,clang,THE SECRET IS BEHIND THE BLUE POT! I SHOULD NOT SAY THAT!,shout,res://audio/voice/m1_s5_intro_02.ogg
+m1_s5_intro_03,moe,Think fast. Think like a chef.,whisper,res://audio/voice/m1_s5_intro_03.ogg
+m1_s5_rhythm_01,clang,YOU HAVE THE RHYTHM!,shout,res://audio/voice/m1_s5_rhythm_01.ogg
+m1_s5_rhythm_02,moe,"Chop it, flip it, do not drop it!",singing,res://audio/voice/m1_s5_rhythm_02.ogg
+m1_s5_rhythm_03,clang,"CHOP IT, FLIP IT, NEVER STOP IT!",singing,res://audio/voice/m1_s5_rhythm_03.ogg
+m1_s5_rhythm_04,narrator,I am not crying. It is the onions.,moved,res://audio/voice/m1_s5_rhythm_04.ogg
+m1_s5_chilli_01,moe,A little cloud of confusion.,sly,res://audio/voice/m1_s5_chilli_01.ogg
+m1_s5_chilli_02,moe,Ah... ah... CHOO!,sneeze,res://audio/voice/m1_s5_chilli_02.ogg
+m1_s5_chilli_03,clang,I LIKED THAT ROOF!,shout,res://audio/voice/m1_s5_chilli_03.ogg
+m1_s5_chilli_04,narrator,Open kitchen. Very modern.,dry,res://audio/voice/m1_s5_chilli_04.ogg
+m1_s5_dough_01,moe,Nobody looks inside the dough.,whisper,res://audio/voice/m1_s5_dough_01.ogg
+m1_s5_dough_02,clang,THIS ONE HAS A BEANIE! GOOD! EXTRA FLAVOUR!,shout,res://audio/voice/m1_s5_dough_02.ogg
+m1_s5_dough_03,moe,I would like to speak to the menu.,flat,res://audio/voice/m1_s5_dough_03.ogg
+m1_s5_tooslow_01,clang,YOU ARE LATE FOR WORK!,shout,res://audio/voice/m1_s5_tooslow_01.ogg
+m1_s5_tooslow_02,moe,I do not work here.,confused,res://audio/voice/m1_s5_tooslow_02.ogg
+m1_s5_tooslow_03,clang,YOU DO NOW! FOREVER!,shout,res://audio/voice/m1_s5_tooslow_03.ogg
+m1_s5_tooslow_04,narrator,"Good benefits, though.",dry,res://audio/voice/m1_s5_tooslow_04.ogg
+m1_s6_intro_01,narrator,The final guard. The one they whisper about.,fearful,res://audio/voice/m1_s6_intro_01.ogg
+m1_s6_intro_02,amma,"You look thin, my child. Sit.",sweet,res://audio/voice/m1_s6_intro_02.ogg
+m1_s6_intro_03,moe,I have already had two helpings.,nervous,res://audio/voice/m1_s6_intro_03.ogg
+m1_s6_third_01,moe,"One more. Thank you, Amma.",full,res://audio/voice/m1_s6_third_01.ogg
+m1_s6_third_02,amma,Good boy. Now you may go.,proud,res://audio/voice/m1_s6_third_02.ogg
+m1_s6_third_03,narrator,"And so our hero rolled on, with a blessing.",dry,res://audio/voice/m1_s6_third_03.ogg
+m1_s6_full_01,moe,No thank you. I am full.,innocent,res://audio/voice/m1_s6_full_01.ogg
+m1_s6_full_02,narrator,He said it. He actually said it.,terrified,res://audio/voice/m1_s6_full_02.ogg
+m1_s6_full_03,amma,Full?,cold,res://audio/voice/m1_s6_full_03.ogg
+m1_s6_full_04,amma,Then we start with something light.,sweet,res://audio/voice/m1_s6_full_04.ogg
+m1_s6_call_01,moe,Hello? An emergency? Right now?,acting,res://audio/voice/m1_s6_call_01.ogg
+m1_s6_call_02,amma,Give it here. Oh! It is your mother!,delighted,res://audio/voice/m1_s6_call_02.ogg
+m1_s6_call_03,amma,Yes. Still wearing that hat. I know. I know.,gossip,res://audio/voice/m1_s6_call_03.ogg
+m1_s6_call_04,narrator,Six hours. On a banana.,tired,res://audio/voice/m1_s6_call_04.ogg
+m1_s7_intro_01,narrator,There it is. The last kottu.,awe,res://audio/voice/m1_s7_intro_01.ogg
+m1_s7_intro_02,moe,It is beautiful.,awe,res://audio/voice/m1_s7_intro_02.ogg
+m1_s7_intro_03,clang,ZZZ. DO NOT TOUCH MY KOTTU. ZZZ.,sleeping,res://audio/voice/m1_s7_intro_03.ogg
+m1_s7_sneak_01,narrator,Not a sound. Even I am whispering.,whisper,res://audio/voice/m1_s7_sneak_01.ogg
+m1_s7_sneak_02,moe,Past the chef. Past the goose. Past the cats.,whisper,res://audio/voice/m1_s7_sneak_02.ogg
+m1_s7_sneak_03,narrator,He made it. One hill. One moon. One bite.,whisper,res://audio/voice/m1_s7_sneak_03.ogg
+m1_s7_sneak_04,moe,At last.,happy,res://audio/voice/m1_s7_sneak_04.ogg
+m1_s7_sneak_05,narrator,What was THAT?,shock,res://audio/voice/m1_s7_sneak_05.ogg
+m1_s7_sneak_06,clang,MY KOTTU!,shout,res://audio/voice/m1_s7_sneak_06.ogg
+m1_s7_sneak_07,moe,Worth it.,content,res://audio/voice/m1_s7_sneak_07.ogg
+m1_s7_tuktuk_01,moe,Follow nobody! Drive!,excited,res://audio/voice/m1_s7_tuktuk_01.ogg
+m1_s7_tuktuk_02,clang,COME BACK! YOU FORGOT THE GRAVY!,shout,res://audio/voice/m1_s7_tuktuk_02.ogg
+m1_s7_tuktuk_03,cat,That vehicle has not paid fish tax.,official,res://audio/voice/m1_s7_tuktuk_03.ogg
+m1_s7_tuktuk_04,honk,HONK HONK HONK! (This is the police! I am the police!),siren,res://audio/voice/m1_s7_tuktuk_04.ogg
+m1_s7_tuktuk_05,narrator,Left! Right! Through the fruit! Why is there always fruit?,excited,res://audio/voice/m1_s7_tuktuk_05.ogg
+m1_s7_tuktuk_06,moe,Delivered. Hot. And mostly on the plate.,triumph,res://audio/voice/m1_s7_tuktuk_06.ogg
+m1_s7_share_01,moe,It is too good for one person.,kind,res://audio/voice/m1_s7_share_01.ogg
+m1_s7_share_02,clang,NOBODY EVER SHARED WITH ME! I AM CRYING! LOUDLY!,crying,res://audio/voice/m1_s7_share_02.ogg
+m1_s7_share_03,amma,"See? I told you he was thin, but good.",proud,res://audio/voice/m1_s7_share_03.ogg
+m1_s7_share_04,honk,Honk. (I brought bread.),soft,res://audio/voice/m1_s7_share_04.ogg
+m1_s7_share_05,narrator,"One plate. Two hundred spoons. Somehow, it was enough.",warm,res://audio/voice/m1_s7_share_05.ogg
+m1_s7_share_06,moe,Someone pass the gravy.,happy,res://audio/voice/m1_s7_share_06.ogg
+m1_s7_rod_01,moe,Gently. Gently.,focused,res://audio/voice/m1_s7_rod_01.ogg
+m1_s7_rod_02,clang,WHO TOOK MY HAT?,shout,res://audio/voice/m1_s7_rod_02.ogg
+m1_s7_rod_03,smallchef,AND WHO LET THE COLD IN?,shout,res://audio/voice/m1_s7_rod_03.ogg
+m1_s7_rod_04,narrator,I have so many questions.,confused,res://audio/voice/m1_s7_rod_04.ogg
+m1_s7_fan_01,moe,The wind will bring it to me.,clever,res://audio/voice/m1_s7_fan_01.ogg
+m1_s7_fan_02,narrator,The wind brought it to everyone.,dry,res://audio/voice/m1_s7_fan_02.ogg
+m1_s7_fan_03,announcer,"Next on the runway: egg, onion and regret.",glamorous,res://audio/voice/m1_s7_fan_03.ogg
+m2_open_a_01,narrator,One night later. Our hero is still sneaking.,whisper,res://audio/voice/m2_open_a_01.ogg
+m2_open_a_02,moe,Someone stole the recipe? I am on my way. Quietly.,whisper,res://audio/voice/m2_open_a_02.ogg
+m2_open_a_03,bland,"By sunrise, all food will taste of nothing. How exciting. Yawn.",flat,res://audio/voice/m2_open_a_03.ogg
+m2_open_b_01,narrator,One night later. The tuk-tuk is still smoking.,dry,res://audio/voice/m2_open_b_01.ogg
+m2_open_b_02,moe,It is fine. It is only warm.,confident,res://audio/voice/m2_open_b_02.ogg
+m2_open_b_03,bland,"By sunrise, all food will taste of nothing. How exciting. Yawn.",flat,res://audio/voice/m2_open_b_03.ogg
+m2_open_c_01,narrator,One night later. The whole market comes to wave him off.,warm,res://audio/voice/m2_open_c_01.ogg
+m2_open_c_02,amma,Take a snack. Take nine.,sweet,res://audio/voice/m2_open_c_02.ogg
+m2_open_c_03,bland,"By sunrise, all food will taste of nothing. How exciting. Yawn.",flat,res://audio/voice/m2_open_c_03.ogg
+m2_s1_intro_01,narrator,The Recipe Express. It never stops. It is also leaving.,dramatic,res://audio/voice/m2_s1_intro_01.ogg
+m2_s1_intro_02,moe,Wait! I have a very small bag!,panic,res://audio/voice/m2_s1_intro_02.ogg
+m2_s1_ramp_01,moe,We are flying!,slow,res://audio/voice/m2_s1_ramp_01.ogg
+m2_s1_ramp_02,driver,That will be four hundred. Five hundred for flying.,calm,res://audio/voice/m2_s1_ramp_02.ogg
+m2_s1_ramp_03,narrator,He landed on the train. The fare landed on Moe.,dry,res://audio/voice/m2_s1_ramp_03.ogg
+m2_s1_pogo_01,moe,Boing! Boing! I am winning!,bouncing,res://audio/voice/m2_s1_pogo_01.ogg
+m2_s1_pogo_02,narrator,The tunnel sign says: low clearance.,calm,res://audio/voice/m2_s1_pogo_02.ogg
+m2_s1_pogo_03,moe,I read it. With my face.,flat,res://audio/voice/m2_s1_pogo_03.ogg
+m2_s1_hook_01,moe,Got it!,hero,res://audio/voice/m2_s1_hook_01.ogg
+m2_s1_hook_02,narrator,He has. He has got the station.,dry,res://audio/voice/m2_s1_hook_02.ogg
+m2_s1_hook_03,announcer,The station now departing is this station.,polite,res://audio/voice/m2_s1_hook_03.ogg
+m2_s2_intro_01,mild,Tickets. Or do not. I will still be here.,bored,res://audio/voice/m2_s2_intro_01.ogg
+m2_s2_intro_02,moe,Ticket. Yes. I am a person who has one.,nervous,res://audio/voice/m2_s2_intro_02.ogg
+m2_s2_library_01,moe,"There you are, my good inspector.",confident,res://audio/voice/m2_s2_library_01.ogg
+m2_s2_library_02,mild,This is two years overdue. Carry on.,bored,res://audio/voice/m2_s2_library_02.ogg
+m2_s2_library_03,narrator,That worked. Write that down.,amazed,res://audio/voice/m2_s2_library_03.ogg
+m2_s2_suitcase_01,moe,They will never find me in here.,muffled,res://audio/voice/m2_s2_suitcase_01.ogg
+m2_s2_suitcase_02,mild,Unlabelled. Antarctica.,bored,res://audio/voice/m2_s2_suitcase_02.ogg
+m2_s2_suitcase_03,penguin,Meep. (Sign here. And here.),official,res://audio/voice/m2_s2_suitcase_03.ogg
+m2_s2_suitcase_04,moe,Is there a return label?,cold,res://audio/voice/m2_s2_suitcase_04.ogg
+m2_s2_seat_01,moe,I am a chair. I am a chair.,whisper,res://audio/voice/m2_s2_seat_01.ogg
+m2_s2_seat_02,largeman,"Ahh. A warm one. Tea, please. A large pot.",content,res://audio/voice/m2_s2_seat_02.ogg
+m2_s2_seat_03,moe,I am a sad chair.,squashed,res://audio/voice/m2_s2_seat_03.ogg
+m2_s2_tooslow_01,mild,Fine for standing. Fine for blinking. Fine for the hat.,bored,res://audio/voice/m2_s2_tooslow_01.ogg
+m2_s2_tooslow_02,moe,How are you?,muffled,res://audio/voice/m2_s2_tooslow_02.ogg
+m2_s2_tooslow_03,mild,Fine.,bored,res://audio/voice/m2_s2_tooslow_03.ogg
+m2_s3_intro_01,giant,Hhhhhhonk... shhhhhh.,snore,res://audio/voice/m2_s3_intro_01.ogg
+m2_s3_intro_02,narrator,He has been asleep since the last station. The station was in spring.,whisper,res://audio/voice/m2_s3_intro_02.ogg
+m2_s3_intro_03,moe,"Over, under, or through?",whisper,res://audio/voice/m2_s3_intro_03.ogg
+m2_s3_harmony_01,moe,Hoooonk... shooooo.,snore,res://audio/voice/m2_s3_harmony_01.ogg
+m2_s3_harmony_02,giant,Hhhhhonk... la la laaa.,happy,res://audio/voice/m2_s3_harmony_02.ogg
+m2_s3_harmony_03,narrator,The most beautiful thing I have ever slept through.,moved,res://audio/voice/m2_s3_harmony_03.ogg
+m2_s3_peg_01,moe,There. Peace and quiet.,pleased,res://audio/voice/m2_s3_peg_01.ogg
+m2_s3_peg_02,narrator,Moe. Where is the air going?,nervous,res://audio/voice/m2_s3_peg_02.ogg
+m2_s3_peg_03,moe,Everywhere. It is going everywhere.,squeaky,res://audio/voice/m2_s3_peg_03.ogg
+m2_s3_bubblewrap_01,moe,Light as a feather.,whisper,res://audio/voice/m2_s3_bubblewrap_01.ogg
+m2_s3_bubblewrap_02,narrator,Every. Single. Bubble.,pained,res://audio/voice/m2_s3_bubblewrap_02.ogg
+m2_s3_bubblewrap_03,giant,You missed one.,awake,res://audio/voice/m2_s3_bubblewrap_03.ogg
+m2_s4_intro_01,waiter,"No table, no trousers, no entry.",snooty,res://audio/voice/m2_s4_intro_01.ogg
+m2_s4_intro_02,moe,I need a distraction. Or a table. Or trousers.,thinking,res://audio/voice/m2_s4_intro_02.ogg
+m2_s4_foodfight_01,moe,One small pea.,whisper,res://audio/voice/m2_s4_foodfight_01.ogg
+m2_s4_foodfight_02,waiter,WHO THREW THE TRIFLE?,shout,res://audio/voice/m2_s4_foodfight_02.ogg
+m2_s4_foodfight_03,narrator,"Soup to the left! Jelly to the right! And Moe, perfectly clean.",thrilled,res://audio/voice/m2_s4_foodfight_03.ogg
+m2_s4_soup_01,moe,I am soup.,whisper,res://audio/voice/m2_s4_soup_01.ogg
+m2_s4_soup_02,diner,Waiter. This soup is cold. And it is looking at me.,posh,res://audio/voice/m2_s4_soup_02.ogg
+m2_s4_soup_03,waiter,I shall have it reheated.,snooty,res://audio/voice/m2_s4_soup_03.ogg
+m2_s4_soup_04,moe,Reheated?,alarmed,res://audio/voice/m2_s4_soup_04.ogg
+m2_s4_skates_01,moe,Smooth and stylish.,smooth,res://audio/voice/m2_s4_skates_01.ogg
+m2_s4_skates_02,moe,How do I stop?,panic,res://audio/voice/m2_s4_skates_02.ogg
+m2_s4_skates_03,announcer,The Moe now passing platform two does not stop here.,polite,res://audio/voice/m2_s4_skates_03.ogg
+m2_s5_intro_01,narrator,The luggage car. Bags to the ceiling. No way past.,dry,res://audio/voice/m2_s5_intro_01.ogg
+m2_s5_intro_02,postal,Letters left. Parcels right. Feelings nowhere.,dull,res://audio/voice/m2_s5_intro_02.ogg
+m2_s5_intro_03,moe,"Parcels, you say?",thinking,res://audio/voice/m2_s5_intro_03.ogg
+m2_s5_mail_01,moe,I am a parcel.,still,res://audio/voice/m2_s5_mail_01.ogg
+m2_s5_mail_02,postal,"Weight, one idiot. Second class. Next.",dull,res://audio/voice/m2_s5_mail_02.ogg
+m2_s5_mail_03,moe,Second class?,hurt,res://audio/voice/m2_s5_mail_03.ogg
+m2_s5_parrot_01,moe,Go on. Scare them.,sly,res://audio/voice/m2_s5_parrot_01.ogg
+m2_s5_parrot_02,parrot,He is stealing the recipe back! He is twenty-six! He sleeps with a teddy!,loud,res://audio/voice/m2_s5_parrot_02.ogg
+m2_s5_parrot_03,moe,Stop talking!,hiss,res://audio/voice/m2_s5_parrot_03.ogg
+m2_s5_parrot_04,parrot,His password is password! With a capital P!,loud,res://audio/voice/m2_s5_parrot_04.ogg
+m2_s5_boat_01,moe,One small pull.,confident,res://audio/voice/m2_s5_boat_01.ogg
+m2_s5_boat_02,narrator,It has stopped growing. No. It has not.,nervous,res://audio/voice/m2_s5_boat_02.ogg
+m2_s5_boat_03,postal,Boats go by sea mail.,dull,res://audio/voice/m2_s5_boat_03.ogg
+m2_s6_intro_01,moe,It is a little breezy!,shout,res://audio/voice/m2_s6_intro_01.ogg
+m2_s6_intro_02,narrator,Six carriages. One roof. And a bridge schedule.,dramatic,res://audio/voice/m2_s6_intro_02.ogg
+m2_s6_trolley_01,moe,Tea is served! At speed!,joy,res://audio/voice/m2_s6_trolley_01.ogg
+m2_s6_trolley_02,narrator,Over the gap! Under the bridge! He is pouring!,thrilled,res://audio/voice/m2_s6_trolley_02.ogg
+m2_s6_trolley_03,moe,One sugar.,calm,res://audio/voice/m2_s6_trolley_03.ogg
+m2_s6_kite_01,moe,It is working! I am steering!,excited,res://audio/voice/m2_s6_kite_01.ogg
+m2_s6_kite_02,narrator,He is not steering.,dry,res://audio/voice/m2_s6_kite_02.ogg
+m2_s6_kite_03,moe,I can see my house!,tiny,res://audio/voice/m2_s6_kite_03.ogg
+m2_s6_glue_01,moe,The wind cannot move me now.,proud,res://audio/voice/m2_s6_glue_01.ogg
+m2_s6_glue_02,narrator,Nothing can move you now.,dry,res://audio/voice/m2_s6_glue_02.ogg
+m2_s6_glue_03,moe,The eggs are due on Tuesday.,resigned,res://audio/voice/m2_s6_glue_03.ogg
+m2_s6_tooslow_01,narrator,The bridge ducked. It actually ducked.,amazed,res://audio/voice/m2_s6_tooslow_01.ogg
+m2_s6_tooslow_02,moe,I jumped.,dizzy,res://audio/voice/m2_s6_tooslow_02.ogg
+m2_s6_tooslow_03,bridge,I am so sorry. After you.,apologetic,res://audio/voice/m2_s6_tooslow_03.ogg
+m2_s7_intro_01,spoonbot,Good evening. I am Spoon-Bot. I will now serve you. To the floor.,polite,res://audio/voice/m2_s7_intro_01.ogg
+m2_s7_intro_02,moe,It has a very big spoon.,nervous,res://audio/voice/m2_s7_intro_02.ogg
+m2_s7_stir_01,moe,"Could you stir this, please?",kind,res://audio/voice/m2_s7_stir_01.ogg
+m2_s7_stir_02,spoonbot,Stirring. This is what the arm is for.,emotional,res://audio/voice/m2_s7_stir_02.ogg
+m2_s7_stir_03,spoonbot,I am leaking. It is a happy leak.,crying,res://audio/voice/m2_s7_stir_03.ogg
+m2_s7_stir_04,narrator,Somebody hand that robot a tissue.,moved,res://audio/voice/m2_s7_stir_04.ogg
+m2_s7_magnet_01,moe,Now it will stick to the ceiling.,clever,res://audio/voice/m2_s7_magnet_01.ogg
+m2_s7_magnet_02,spoonbot,I am made of plastic. The spoons are not.,polite,res://audio/voice/m2_s7_magnet_02.ogg
+m2_s7_magnet_03,moe,How many spoons are on this train?,muffled,res://audio/voice/m2_s7_magnet_03.ogg
+m2_s7_magnet_04,spoonbot,All of them.,polite,res://audio/voice/m2_s7_magnet_04.ogg
+m2_s7_robotdance_01,moe,Beep. Boop. I am one of you.,robotic,res://audio/voice/m2_s7_robotdance_01.ogg
+m2_s7_robotdance_02,spoonbot,Poor unit. Your knees are installed backwards.,concerned,res://audio/voice/m2_s7_robotdance_02.ogg
+m2_s7_robotdance_03,moe,Those are my normal knees!,panic,res://audio/voice/m2_s7_robotdance_03.ogg
+m2_s7_robotdance_04,spoonbot,Repair complete. Have you tried being off and on again?,pleased,res://audio/voice/m2_s7_robotdance_04.ogg
+m2_s7_tooslow_01,spoonbot,One portion of Moe.,polite,res://audio/voice/m2_s7_tooslow_01.ogg
+m2_s7_tooslow_02,spoonbot,Filed under leftovers.,polite,res://audio/voice/m2_s7_tooslow_02.ogg
+m2_s7_tooslow_03,moe,The sandwich says hello.,muffled,res://audio/voice/m2_s7_tooslow_03.ogg
+m2_s8_intro_01,bland,Welcome to my evil carriage. Please wipe your feet.,flat,res://audio/voice/m2_s8_intro_01.ogg
+m2_s8_intro_02,bland,Soon every meal will taste like a wet envelope.,flat,res://audio/voice/m2_s8_intro_02.ogg
+m2_s8_intro_03,moe,Not on my watch. Or my plate.,brave,res://audio/voice/m2_s8_intro_03.ogg
+m2_s8_swap_01,moe,"Look, Baron! A slightly different grey!",sly,res://audio/voice/m2_s8_swap_01.ogg
+m2_s8_swap_02,bland,Where? Oh. Lovely.,interested,res://audio/voice/m2_s8_swap_02.ogg
+m2_s8_swap_03,narrator,And the papers are swapped.,whisper,res://audio/voice/m2_s8_swap_03.ogg
+m2_s8_swap_04,bland,At last. The secret recipe. Step one. Insert leg A into leg B.,flat,res://audio/voice/m2_s8_swap_04.ogg
+m2_s8_swap_05,moe,He is going to need a small spanner.,laughing,res://audio/voice/m2_s8_swap_05.ogg
+m2_s8_swap_06,bland,It is delicious. It wobbles.,flat,res://audio/voice/m2_s8_swap_06.ogg
+m2_s8_swap_07,narrator,"The recipe went home. The chair, sadly, did not stand.",warm,res://audio/voice/m2_s8_swap_07.ogg
+m2_s8_spicy_01,moe,One bite. Then you can be as boring as you like.,kind,res://audio/voice/m2_s8_spicy_01.ogg
+m2_s8_spicy_02,bland,Very well. It will change nothing.,flat,res://audio/voice/m2_s8_spicy_02.ogg
+m2_s8_spicy_03,narrator,Wait for it.,whisper,res://audio/voice/m2_s8_spicy_03.ogg
+m2_s8_spicy_04,bland,Oh. OH. Is that... chilli? Is that... JOY?,awakening,res://audio/voice/m2_s8_spicy_04.ogg
+m2_s8_spicy_05,bland,I can taste COLOURS! My moustache is SINGING!,joyful,res://audio/voice/m2_s8_spicy_05.ogg
+m2_s8_spicy_06,moe,"Welcome back, Baron.",happy,res://audio/voice/m2_s8_spicy_06.ogg
+m2_s8_spicy_07,narrator,"And from that day on, he always asked for extra spicy.",warm,res://audio/voice/m2_s8_spicy_07.ogg
+m2_s8_split_01,bland,My plan has nine points. Point one. Beige.,flat,res://audio/voice/m2_s8_split_01.ogg
+m2_s8_split_02,moe,"Goodbye, Baron.",whisper,res://audio/voice/m2_s8_split_02.ogg
+m2_s8_split_03,narrator,Clunk. That was the sound of a man leaving slowly.,dry,res://audio/voice/m2_s8_split_03.ogg
+m2_s8_split_04,bland,Point two. A lighter beige.,distant,res://audio/voice/m2_s8_split_04.ogg
+m2_s8_split_05,moe,I have the recipe! And most of a train!,happy,res://audio/voice/m2_s8_split_05.ogg
+m2_s8_split_06,narrator,He rolled into the sunrise. The sunrise asked him to stop.,warm,res://audio/voice/m2_s8_split_06.ogg
+m2_s8_split_07,bland,Point four. Are you still there?,fardistant,res://audio/voice/m2_s8_split_07.ogg
+m2_s8_dance_01,moe,Beat this!,confident,res://audio/voice/m2_s8_dance_01.ogg
+m2_s8_dance_02,bland,I did train for eleven years.,flat,res://audio/voice/m2_s8_dance_02.ogg
+m2_s8_dance_03,narrator,Where is he keeping those hips?,stunned,res://audio/voice/m2_s8_dance_03.ogg
+m2_s8_dance_04,moe,Can he teach me?,defeated,res://audio/voice/m2_s8_dance_04.ogg
+m2_s8_button_01,moe,This ends now!,hero,res://audio/voice/m2_s8_button_01.ogg
+m2_s8_button_02,narrator,It was the horn.,awkward,res://audio/voice/m2_s8_button_02.ogg
+m2_s8_button_03,bland,We are all very embarrassed for you.,flat,res://audio/voice/m2_s8_button_03.ogg
