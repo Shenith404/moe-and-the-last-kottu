@@ -38,6 +38,13 @@ func _run() -> void:
 	if DisplayServer.get_name() != "headless":
 		await RenderingServer.frame_post_draw
 		root.get_texture().get_image().save_png("res://builds/shots/banner.png")
+	main.chaos.always_goose = true
+	main.chaos.judges(false)
+	for i in 150: await process_frame
+	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		root.get_texture().get_image().save_png("res://builds/shots/goose.png")
+	main.chaos.clear_judges()
 	print("POKE: PROBLEMS ", bad)
 	main.stop_show()
 	for f: String in [save.path, save.path + ".bak"]: DirAccess.remove_absolute(f)

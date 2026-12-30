@@ -15,6 +15,7 @@ const BODY := {
 }
 
 @export var who := "moe"
+static var plasters := 0      ## Moe collects sticking plasters on his hat as the fails add up
 var coat := Pal.TEAL            ## clothes colour for ordinary people
 var extra := ""                 ## goose, veil, apron, chef_small, beard, soup, wheels...
 var round_belly := 0.0          ## Moe after too many helpings
@@ -211,7 +212,7 @@ func _bone(at: Vector2, towards: Vector2) -> Transform2D:
 
 func _refresh() -> void:
 	if _parts.is_empty(): return
-	var sig := hash([who, extra, coat, grey, round_belly, outline, border])
+	var sig := hash([who, extra, coat, grey, round_belly, outline, border, plasters])
 	var ink := tint(Pal.INK)
 	var limb := _b("limb")
 	if sig != _sig:
@@ -347,6 +348,13 @@ func _head(part: String, ink: Color) -> void:
 			if part == "hat": shapes.poly([Vector2(-r - 3, -9), Vector2(-r + 2, -31), Vector2(-24, -52), Vector2(4, -59), Vector2(30, -50), Vector2(r - 2, -30), Vector2(r + 3, -9)], tint(Pal.TEAL))
 			if part == "hat": shapes.poly([Vector2(16, -56), Vector2(30, -50), Vector2(r - 2, -30), Vector2(r + 2, -14), Vector2(26, -14)], tint(Pal.TEAL_DARK), false)
 			if part == "hat": shapes.line([Vector2(-r + 1, -13), Vector2(r - 1, -13)], 16, tint(Pal.TEAL_DARK))
+			if part == "hat":
+				var spots := [[Vector2(-16, -37), 0.6], [Vector2(12, -42), -0.5], [Vector2(-30, -22), -0.3], [Vector2(-2, -30), 1.2]]
+				for i in mini(plasters, spots.size()):
+					var c: Vector2 = spots[i][0]
+					for turn: float in [spots[i][1], spots[i][1] + PI * 0.5]:
+						var d := Vector2.from_angle(turn) * 9.0
+						shapes.line([c - d, c + d], 7, tint(Color("f6d3b0")), false)
 			if part == "hat" and extra == "veil":
 				shapes.poly([Vector2(-20, -62), Vector2(-46, -20), Vector2(-84, 90), Vector2(-40, 70), Vector2(-30, 0)], Color(1, 1, 1, 0.8), false)
 		"clang", "smallchef":

@@ -17,6 +17,7 @@ const HIGH := ["10", "10", "11", "9.9", "YES", "FISH!"]
 const COATS := [Color("ff9f3f"), Color("8b8b91"), Color("d9a441"), Color("5b86c4")]
 
 var idle_on := false
+var always_goose := false     ## tests switch this on
 var _idle := 0.0
 var _last_word := -10.0
 var _judges: Array[Node2D] = []
@@ -149,6 +150,43 @@ func judges(win: bool) -> void:
 		t.tween_interval(0.35 + i * 0.2)
 		t.tween_callback(Sound.effect.bind("judge", j, 1.0 + i * 0.12, -4.0))
 		t.tween_property(j, "position:y", s.y - 14.0, 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+
+	# a big word slams down above the panel
+	var b := Burst.new()
+	b.text = ["KOTTU!", "YUM!", "HOORAY!"][randi() % 3] if win else ["NOPE!", "OOPS!", "AIYO!", "OUCH!", "WHOOPS!", "FAIL!", "OH NO!"][randi() % 7]
+	b.tone = Pal.TEAL if win else Color("f08a8a")
+	b.position = Vector2(s.x * 0.5, s.y * 0.15)
+	b.rotation = randf_range(-0.12, 0.12)
+	b.scale = Vector2.ONE * 4.0
+	b.modulate.a = 0.0
+	add_child(b)
+	_judges.append(b)
+	var slam := b.create_tween()
+	slam.tween_interval(0.12)
+	slam.tween_property(b, "modulate:a", 1.0, 0.01)
+	slam.tween_property(b, "scale", Vector2.ONE * 1.25, 0.14).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	slam.tween_callback(Sound.effect.bind("stamp", b, 0.8, -2.0))
+	slam.tween_property(b, "scale", Vector2.ONE * 1.15, 0.1)
+	# now and then a very large goose leans in to share its opinion
+	if not win and (always_goose or randi() % 4 == 0):
+		var g := Goose.new()
+		g.set_anim("stare", true)
+		g.scale = Vector2.ONE * 2.6
+		g.position = Vector2(-620.0, s.y * 0.62)
+		add_child(g)
+		move_child(g, 0)
+		_judges.append(g)
+		var lean := g.create_tween()
+		lean.tween_interval(1.3)
+		lean.tween_property(g, "position:x", -70.0, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		lean.tween_callback(func() -> void:
+			g.set_anim("honk")
+			Sound.effect("honk_big", g, 0.9, -2.0)
+			_last_word = -10.0
+			word("honk_big"))
+		lean.tween_interval(1.4)
+		lean.tween_callback(g.set_anim.bind("stare"))
+		lean.tween_property(g, "position:x", -700.0, 0.5)
 
 func clear_judges() -> void:
 	for j in _judges:

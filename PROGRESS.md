@@ -1,6 +1,6 @@
 # Progress: Moe and the Last Kottu
 
-Last update: 30 December 2026, 23:30
+Last update: 31 December 2026, 00:45
 
 ## Where we are
 
@@ -16,6 +16,23 @@ All 10 phases are built. The game is in `builds/release/`. **Next: you play it a
 | 9 Windows release | Done. **Waiting for your playthrough** |
 | 10 Publishing pack | Done, in `publishing/`. **Waiting for your review** |
 
+## "More fun" pass (31 December, after your first playthrough)
+
+You said the game was not funny enough, the music was boring, and it needed to be more creative. Added:
+
+- **Music:** 11 new tunes (kazoo, tuba, honking goose, slide whistle, sudden stops). Each scene has its own. Made by `tools/make_music.py`.
+- **Music reacts:** it speeds up as the timer runs out, runs faster during a result, and winds down like a tired record on a fail. Four different "fail" stingers and a kazoo fanfare.
+- **Comic words** (BONK! BOOM! HONK!!) on loud effects, with objects flying out of big bangs.
+- **Fail screen:** four cat judges hold up score cards, a big word slams down, a fail counter with a teasing line, and now and then a giant goose leans in.
+- **Running joke:** Moe gets one more plaster on his hat every 3 fails (up to 4).
+- **While choosing:** a goose with a sign, a penguin or a parrot wanders past. A parrot may tow a banner during a result.
+- **Click a character** while choosing and they jump and make a noise.
+- **Cartoon voices:** `data/voice_style.json` sets how high or low each character speaks. You can edit it.
+
+All of this is in `scripts/ui/chaos.gd`, `scripts/core/sound.gd` and `scripts/core/main.gd`.
+
+**Not done yet:** the story and the spoken jokes are the same as before. If they still feel flat, the next step is to rewrite scenes. I need to know which scenes and what kind of jokes you like.
+
 ## Checklist (section 13 of the plan)
 
 | Check | Result |
@@ -23,7 +40,7 @@ All 10 phases are built. The game is in `builds/release/`. **Next: you play it a
 | 49 options and 5 "too slow" results play and go to the right place | Pass, in the project and in the finished `.exe` |
 | 6 endings, 41 gallery entries | Pass |
 | Mission 2 openings (3 and the default) | Pass |
-| Fast clicking, keys, pausing, restarting | Pass, 2,678 random rounds in the last four runs |
+| Fast clicking, keys, pausing, restarting | Pass, 1,573 random rounds after the "more fun" pass |
 | Last instant of the timer gives one result | Pass, 4 orders in each of the 5 timed scenes |
 | Progress kept; missing and damaged saves | Pass |
 | Every line has a voice file and a subtitle | Pass, 252 of 252 |
@@ -39,7 +56,7 @@ None known.
 
 ## Not checked
 
-- Nobody has listened to the voices, music and effects yet. Only length, loudness, gaps and clipping were measured.
+- Nobody has listened to the voices, the new music and the effects yet. I cannot hear. I only measured length, loudness, gaps and clipping. The new tunes may have notes that sound wrong.
 - Fullscreen and the volume sliders were not tried by hand.
 - The game was only run on this PC.
 
@@ -68,6 +85,7 @@ None known.
 | `mash.gd` | Random fast clicks, keys, pauses, skips and restarts |
 | `text.gd` | No text is cut off, at one window size |
 | `fps.gd`, `fps_play.gd` | Drawing speed |
+| `poke.gd` | Clicking on characters, passers-by, judges |
 | `tools/checks/play_all.sh` | The whole game in parts; any warning is a failure |
 | `tools/checks/voice_check.py` | Every voice file: length, loudness, gaps, clipping |
 | `leave.gd` | The game closes with no warnings |

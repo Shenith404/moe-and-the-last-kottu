@@ -1,7 +1,7 @@
 # Credits
 
 The story, jokes, characters, art, animation, sound effects and music were made from scratch for this game.
-The art is drawn by the game's own code. The effects and music are made by `tools/make_audio.py`.
+The art is drawn by the game's own code. The effects are made by `tools/make_audio.py`. The music and the joke stingers are made by `tools/make_music.py`: every tune was written for this game.
 Honks, penguin noises and snores are also made by code, not by a voice model.
 
 ## Outside items inside the game

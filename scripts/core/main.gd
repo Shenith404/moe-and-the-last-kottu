@@ -18,6 +18,12 @@ var _opening := ""         ## the mission whose opening is playing
 var _held := 0.0
 var _seen_id := ""
 var _skip_to: Callable
+const QUIPS := [
+	"A strong start.", "The cats are taking notes.", "Moe gets a plaster.", "The goose is not surprised.", "A new personal best.",
+	"Saved for the family album.", "Amma says eat something.", "The parrot told everyone.", "Still faster than the queue.",
+	"The judges want a refund.", "Somewhere, a goose is laughing.", "Practice makes... this.", "The kottu is getting cold.",
+	"Moe calls this research.", "Even the door saw that.", "Bold. Wrong, but bold.",
+]
 const TRACKS := {
 	"m1_s1": "market", "m1_s2": "goose", "m1_s3": "sneak", "m1_s4": "market", "m1_s5": "kitchen", "m1_s6": "warm", "m1_s7": "sneak",
 	"m2_s1": "train", "m2_s2": "sneak", "m2_s3": "lullaby", "m2_s4": "warm", "m2_s5": "goose", "m2_s6": "chase", "m2_s7": "robot", "m2_s8": "baron",
@@ -177,6 +183,8 @@ func start_scene(id: String, with_intro: bool) -> void:
 	replaying = false
 	scene = Story.scenes[id]
 	result = {}
+	Humanoid.plasters = clampi(int(Save.data.fails) / 3, 0, 4)
+	Sound.rush(0.0)
 	Save.data.resume = id
 	Save.store()
 	Sound.music(TRACKS.get(id, "market"))
@@ -204,7 +212,7 @@ func choose(id: String) -> void:
 	if state != CHOOSE or get_tree().paused: return
 	_set_state(RESULT)
 	time_left = 0.0
-	Sound.rush(0.0)
+	Sound.rush(0.3)          # the music runs a little faster while things go wrong
 	result = Story.results[id]
 	Sound.effect("click", self)
 	_play(scene.id, id.trim_prefix(scene.id + "_"), result.lines, id, _result_done)
@@ -234,7 +242,7 @@ func _result_done() -> void:
 			Sound.tape_stop()
 			Sound.effect("fail_" + "abcd"[randi() % 4], self, 1.0, -3.0)
 			chaos.judges(false)
-			hud.show_result("Fail number %d!  Saved to the gallery" % Save.data.fails, result.title, result.joke, [["Try again", start_scene.bind(scene.id, false), Pal.CHILLI], ["Menu", go_menu, Pal.TEAL_DARK]])
+			hud.show_result("Fail number %d!  %s" % [Save.data.fails, QUIPS[(int(Save.data.fails) - 1) % QUIPS.size()]], result.title, result.joke, [["Try again", start_scene.bind(scene.id, false), Pal.CHILLI], ["Menu", go_menu, Pal.TEAL_DARK]])
 
 ## Leaves the last picture on screen behind the result panel, but stops its voices.
 func stop_or_freeze() -> void:

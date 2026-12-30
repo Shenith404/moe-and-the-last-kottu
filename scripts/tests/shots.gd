@@ -1,6 +1,6 @@
 extends SceneTree
 ## Saves full size 1920x1080 store pictures. Run with --fixed-fps 30 --disable-vsync.
-## Usage: -- list=m1_s4_bike@3.0,m2_s8_spicy@14   (result @ seconds, or cards:scene, or menu)
+## Usage: -- list=m1_s4_bike@3.0,m2_s8_spicy@14   (result @ seconds, or cards:scene, or menu)   fails=12 (how often Moe has failed)
 func _initialize() -> void: _run.call_deferred()
 func _run() -> void:
 	var list := ""
@@ -10,6 +10,7 @@ func _run() -> void:
 	var save: Node = root.get_node("Save")
 	save.path = "user://test_shots_%d.json" % OS.get_process_id()
 	save.data = save.DEFAULT.duplicate(true)
+	for x in OS.get_cmdline_user_args(): if x.begins_with("fails="): save.data.fails = int(x.trim_prefix("fails="))
 	var main: Node = load("res://scenes/main.tscn").instantiate()
 	root.add_child(main)
 	DirAccess.make_dir_recursive_absolute("res://publishing/screenshots")
