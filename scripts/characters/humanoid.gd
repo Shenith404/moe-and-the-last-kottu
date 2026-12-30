@@ -351,9 +351,9 @@ func _head(part: String, ink: Color) -> void:
 			if part == "face": draw_eyes(Vector2(9, -2), 17, Vector2(13, 14), Pal.WHITE, ink, ink)
 			if part == "face": draw_mouth(Vector2(10, 30), 28 if talking else 20)
 			if part == "hat": shapes.poly([Vector2(8, 10), Vector2(38, 6), Vector2(62, 18), Vector2(36, 24), Vector2(8, 18), Vector2(-20, 24), Vector2(-44, 18), Vector2(-22, 6)], tint(Pal.WOOD_DARK), false)
-			if part == "hat": shapes.poly([Vector2(-36, -32), Vector2(-44, -92), Vector2(-20, -132), Vector2(8, -152), Vector2(52, -160), Vector2(66, -138), Vector2(40, -104), Vector2(38, -32)], tint(Pal.WHITE))
-			if part == "hat": shapes.poly([Vector2(14, -34), Vector2(24, -100), Vector2(54, -150), Vector2(66, -138), Vector2(40, -104), Vector2(38, -32)], tint(Pal.CREAM_DARK), false)
-			if part == "hat": shapes.line([Vector2(-38, -34), Vector2(38, -34)], 17, tint(Pal.CHILLI))
+			if part == "hat" and extra != "hatless": shapes.poly([Vector2(-36, -32), Vector2(-44, -92), Vector2(-20, -132), Vector2(8, -152), Vector2(52, -160), Vector2(66, -138), Vector2(40, -104), Vector2(38, -32)], tint(Pal.WHITE))
+			if part == "hat" and extra != "hatless": shapes.poly([Vector2(14, -34), Vector2(24, -100), Vector2(54, -150), Vector2(66, -138), Vector2(40, -104), Vector2(38, -32)], tint(Pal.CREAM_DARK), false)
+			if part == "hat" and extra != "hatless": shapes.line([Vector2(-38, -34), Vector2(38, -34)], 17, tint(Pal.CHILLI))
 		"amma", "granny":
 			if part == "skull": shapes.circle(Vector2.ZERO, r, ink)
 			if part == "skull": shapes.circle(Vector2(-r * 0.7, -r * 0.65), 23, tint(fur))

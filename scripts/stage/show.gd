@@ -63,8 +63,10 @@ func _level() -> float:
 func run(setup: String, routine: String, line_ids: Array) -> void:
 	queue = line_ids.duplicate()
 	if has_method(setup): call(setup)
-	if routine != "" and has_method(routine):
-		await call(routine)
+	if has_method("do_" + routine): routine = "do_" + routine
+	if routine != "":
+		if not has_method(routine): push_error("Missing routine: " + routine)
+		else: await call(routine)
 	while not queue.is_empty():
 		await say()
 	await w(0.35)
@@ -90,6 +92,9 @@ func a(who: String, x: float, anim := "idle", expr := "normal", face := 1.0, ext
 	var h: Actor
 	match who:
 		"honk": h = Goose.new()
+		"cat", "parrot", "penguin", "spoonbot":
+			h = Critter.new()
+			h.kind = who
 		_:
 			h = Humanoid.new()
 			h.who = who

@@ -36,7 +36,7 @@ func umbrella() -> void:
 	act(moe, "think", "sly")
 	await w(0.7)
 	var u := p("umbrella", -400, -300, 1.5, 5)
-	hold(u, moe, "r", Vector2(0, -50))
+	hold(u, moe, "r", Vector2(0, -96))
 	act(moe, "hold_up", "happy")
 	pop(u)
 	sfx("pop")
@@ -46,8 +46,6 @@ func umbrella() -> void:
 	sfx("slide_up")
 	await hop(moe, Vector2(-230, -205), 170, 0.9).finished
 	for h in crowd: h.expression = "worried"
-	moe.set_anim("walk")
-	moe.set_anim("hold_up")
 	var stroll := go(moe, Vector2(1180, -205), 6.4, Tween.TRANS_LINEAR)
 	look(Vector2(1000, -260), 1.15, 6.4, Tween.TRANS_LINEAR)
 	_steps(12)

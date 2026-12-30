@@ -622,3 +622,87 @@ func _p_glow() -> void:
 func _p_shockwave() -> void:
 	outline = Color.TRANSPARENT
 	for i in 3: A(0, 0, 60 + level * 900 + i * 50, 0, TAU, 17, Color(Pal.GLOW, clampf(1.0 - level, 0, 1) * 0.8))
+
+func _p_big_storedoor() -> void:
+	R(-215, -560, 430, 566, Pal.WOOD_DARK, true, 12)
+	if level >= 1.0:
+		R(-180, -525, 360, 531, Pal.INK, false)
+		P([V(-180, -525), V(-290, -470), V(-290, 50), V(-180, 6)], Pal.WOOD)
+		return
+	R(-180, -525, 360, 531, Pal.WOOD, false)
+	for i in 4: R(-180 + i * 92, -525, 6, 531, Pal.WOOD_DARK, false)
+	for k: float in [-70.0, 70.0]:
+		C(k, -330, 30, Pal.CREAM, false)
+		C(k + 6, -326, 14, Pal.INK, false)
+		if colour == Pal.CREAM: R(k - 36, -366, 72, 32, Pal.WOOD, false)
+	R(-52, -250, 104, 11 + 26 * absf(sin(t * 11)) * float(label == "talk"), Pal.INK, false, 5)
+	for i in int((1.0 - level) * 40.0):
+		var at := V(-150 + (i % 5) * 75, -495 + (i / 5) * 64)
+		if at.y > -390 and at.y < -230 and absf(at.x) < 120: at.x = 158 * signf(at.x + 0.1)
+		A(at.x, at.y - 9, 9, PI, TAU, 5, Pal.STEEL)
+		R(at.x - 13, at.y - 8, 26, 21, Pal.BRASS, false, 3)
+
+func _p_big_hole() -> void:
+	R(-215, -560, 430, 566, Pal.WOOD_DARK, true, 12)
+	R(-180, -525, 360, 531, colour, false)
+	C(0, -235, 58, Pal.INK, false)
+	P([V(-46, -270), V(-34, -330), V(34, -330), V(46, -270)], Pal.INK, false)
+	C(0, -340, 19, Pal.INK, false)
+	L([V(0, -200), V(0, -110)], 46, Pal.INK, false)
+	L([V(-104, -210), V(104, -210)], 26, Pal.INK, false)
+	L([V(-38, -24), V(0, -115), V(38, -24)], 28, Pal.INK, false)
+
+func _p_building() -> void:
+	R(-330, -300, 660, 600, Color("6d3580"), true, 8)
+	P([V(-370, -300), V(370, -300), V(250, -420), V(-250, -420)], Pal.CHILLI)
+	for i in 6: R(-270 + (i % 3) * 205, -230 + (i / 3) * 170, 100, 112, Pal.GLOW if i != 4 else Color("301a44"), false, 4)
+	R(-60, 120, 120, 180, Pal.WOOD, false, 5)
+	C(36, 215, 9, Pal.BRASS, false)
+
+func _p_big_tub() -> void:
+	P([V(-210, -130), V(210, -130), V(160, 0), V(-160, 0)], Pal.WHITE)
+	L([V(-222, -132), V(222, -132)], 23, Pal.CREAM_DARK)
+	for i in 9: C(-170 + i * 42, -156 - (i * 17) % 22, 27, Color("dff3f7"))
+
+func _p_roti() -> void:
+	E(0, 0, 130, 40, Pal.CREAM)
+	E(16, 6, 96, 25, Pal.CREAM_DARK, false)
+	P([V(-46, -6), V(-34, -25), V(34, -25), V(46, -6)], Pal.TEAL, false)
+	C(0, -30, 9, Pal.CREAM, false)
+	for k: float in [-1.0, 1.0]:
+		C(k * 19, 8, 8, Pal.WHITE, false)
+		C(k * 19, 8, 4, Pal.INK, false)
+	L([V(-11, 23), V(11, 23)], 4, Pal.INK, false)
+
+func _p_goosecrowd() -> void:
+	for i in 26:
+		var x := -620.0 + i * 50
+		var y := -absf(sin(i * 2.4)) * 34 - sin((i + 0.5) / 26.0 * PI) * 120
+		E(x, y, 34, 26, Pal.WHITE)
+		L([V(x + 14, y - 8), V(x + 19, y - 62)], 15, Pal.WHITE)
+		C(x + 21, y - 68, 13, Pal.WHITE)
+		P([V(x + 31, y - 74), V(x + 53, y - 66), V(x + 31, y - 61)], Pal.LANTERN, false)
+		C(x + 24, y - 71, 3, Pal.INK, false)
+
+func _p_door_small() -> void:
+	R(-70, -210, 140, 212, Pal.WOOD, true, 6)
+	C(44, -100, 8, Pal.BRASS, false)
+
+func _p_big_throne() -> void:
+	R(-120, -92, 240, 92, Color("8a72a0"), true, 6)
+	R(-140, -112, 280, 27, Color("a58cba"), true, 6)
+
+func _p_gramophone() -> void:
+	R(-50, -44, 100, 44, Pal.WOOD)
+	P([V(0, -44), V(16, -90), V(82, -150), V(110, -80), V(30, -72)], Pal.BRASS)
+
+func _p_skyline_crunch() -> void:
+	outline = Color.TRANSPARENT
+	for i in 8:
+		var a := TAU * i / 8.0 + 0.2
+		L([V(0, 0) + V(80, 0).rotated(a), V(0, 0) + V(150 + 30 * (i % 2), 0).rotated(a)], 13, Pal.GLOW, false)
+
+func _p_gravy() -> void:
+	P([V(-46, -24), V(40, -24), V(66, -40), V(44, 22), V(-34, 22)], Pal.CREAM)
+	E(0, -24, 42, 10, Pal.WOOD, false)
+	A(-52, 0, 17, PI * 0.5, PI * 1.5, 8, Pal.CREAM, true)

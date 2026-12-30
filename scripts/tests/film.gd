@@ -59,6 +59,7 @@ func _run() -> void:
 				save.data.last_m1_ending = "m1_s7_" + parts[1]
 				main.start_mission("m2")
 			"page":
+				main.go_menu()
 				if parts[1] != "menu": main.menus.call("open_" + parts[1])
 		if parts[0] in ["cards", "page"]:
 			for i in 45: await process_frame

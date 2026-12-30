@@ -34,7 +34,6 @@ func _market() -> void:
 	_add(0.78, _market_stalls, -30)
 	_add(0.78, _lanterns.bind(-560.0, 230.0, 1.0), -29)
 	_add(1.0, _market_floor, -20)
-	_add(1.35, _market_front, 60)
 
 func _market_sky(l: Layer) -> void:
 	gradient(l, Rect2(-2600, -1600, 5200, 1700), Color("170a2b"), Color("74336f"))
@@ -142,12 +141,6 @@ func _market_floor(l: Layer) -> void:
 			var x := (i + (0.5 if r % 2 else 0.0)) * 104.0 * (1.0 + r * 0.15)
 			l.ink.draw_line(Vector2(x, y), Vector2(x * 1.03, y + 30 + r * 26), Color("8f5064", 0.35), 3)
 
-func _market_front(l: Layer) -> void:
-	for x: float in [-2100.0, -1190.0, 1190.0, 2100.0]:
-		l.ink.draw_rect(Rect2(x - 85, 28, 170, 400), Color("150a20"))
-		l.ink.draw_circle(Vector2(x - 40, 24), 42, Color("150a20"), true, -1, true)
-		l.ink.draw_circle(Vector2(x + 36, 16), 48, Color("150a20"), true, -1, true)
-
 # ---------- open sky ----------
 
 func _sky() -> void:
@@ -169,3 +162,194 @@ func _sky_clouds(l: Layer, pace: float, size: float, alpha: float) -> void:
 func _cloud(l: Layer, size: float, alpha: float) -> void:
 	for q: Array in [[-90, 10, 50], [-30, -18, 68], [50, -8, 60], [104, 16, 42]]:
 		l.ink.draw_circle(Vector2(q[0], q[1]) * size, q[2] * size, Color(Color("b58ab0"), alpha))
+
+# ---------- helpers for indoor and outdoor places ----------
+
+func _wall(l: Layer, top: Color, bottom: Color, skirting: Color) -> void:
+	gradient(l, Rect2(-W, -1400, W * 2, 1400), top, bottom)
+	l.ink.draw_rect(Rect2(-W, -34, W * 2, 36), skirting)
+
+func _floor(l: Layer, near: Color, far: Color, line: Color, gap := 150.0) -> void:
+	gradient(l, Rect2(-W, 0, W * 2, 900), far, near)
+	for i in range(-24, 25): l.ink.draw_line(Vector2(i * gap, 0), Vector2(i * gap * 1.9, 500), line, 4)
+	for r in 4: l.ink.draw_line(Vector2(-W, 18 + r * r * 34 + r * 20), Vector2(W, 18 + r * r * 34 + r * 20), line, 3 + r)
+
+func _stars(l: Layer, top: Color, bottom: Color, seed_ := 7, moon := Vector2(520, -640)) -> void:
+	gradient(l, Rect2(-2600, -1700, 5200, 2300), top, bottom)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_
+	for i in 140: l.ink.draw_circle(Vector2(rng.randf_range(-1900, 1900), rng.randf_range(-1400, -220)), rng.randf_range(1.2, 3.4), Color(Pal.CREAM, rng.randf_range(0.25, 0.9)))
+	if moon != Vector2.ZERO:
+		glow(l, moon, 230, Color(Pal.GLOW, 0.3))
+		l.ink.draw_circle(moon, 92, Pal.CREAM)
+		l.ink.draw_circle(moon + Vector2(-28, -22), 17, Pal.CREAM_DARK)
+		l.ink.draw_circle(moon + Vector2(28, 26), 24, Pal.CREAM_DARK)
+
+# ---------- wedding ----------
+
+func _wedding() -> void:
+	_add(0.03, func(l: Layer) -> void:
+		gradient(l, Rect2(-2600, -1600, 5200, 1900), Color("ff9e7a"), Color("ffe3b0"))
+		glow(l, Vector2(-420, -560), 300, Color(Pal.WHITE, 0.5))
+		l.ink.draw_circle(Vector2(-420, -560), 100, Pal.WHITE), -60)
+	_add(0.3, func(l: Layer) -> void:
+		for i in range(-8, 9): l.ink.draw_circle(Vector2(i * 330, 60), 250 + (i * 37) % 70, Color("d98a7a")), -50)
+	_add(0.6, func(l: Layer) -> void:
+		for i in range(-9, 10): l.ink.draw_circle(Vector2(i * 260 + 90, 50), 170 + (i * 53) % 50, Color("7fae6a")), -40)
+	_add(1.0, func(l: Layer) -> void:
+		gradient(l, Rect2(-W, -20, W * 2, 900), Color("9cc873"), Color("4f8a55"))
+		l.ink.draw_colored_polygon(PackedVector2Array([Vector2(-90, -20), Vector2(90, -20), Vector2(420, 600), Vector2(-420, 600)]), Pal.CHILLI)
+		for i in 40: l.ink.draw_circle(Vector2(-1950 + i * 100, 40 + (i * 71) % 150), 9, [Pal.WHITE, Color("f7b7a8"), Pal.GLOW][i % 3]), -20)
+
+# ---------- alley ----------
+
+func _alley() -> void:
+	_add(0.03, _stars.bind(Color("0e0a22"), Color("3a2458"), 9, Vector2(330, -640)), -60)
+	_add(0.25, _market_city, -50)
+	_add(1.0, func(l: Layer) -> void:
+		for side: float in [-1.0, 1.0]:
+			var x := -W if side < 0 else 430.0
+			var w := W - 430.0
+			l.ink.draw_rect(Rect2(x, -900, w, 900), Color("4a2742"))
+			for r in 22:
+				for c in 26:
+					var bx := x + c * 118.0 + (59.0 if r % 2 else 0.0)
+					if bx + 106 < x + w: l.ink.draw_rect(Rect2(bx, -896 + r * 41, 106, 32), Color("5a3050").lightened(0.05 * ((r * 7 + c * 3) % 3)))
+		for q: Vector2 in [Vector2(-900, -560), Vector2(-560, -560), Vector2(620, -560), Vector2(960, -560)]:
+			l.ink.draw_rect(Rect2(q.x - 12, q.y - 12, 154, 194), Color("2b1530"))
+			l.ink.draw_rect(Rect2(q.x, q.y, 130, 170), Color("e09a4a") if int(q.x) % 100 == 0 else Color("301a44"))
+		_floor(l, Color("1c1028"), Color("46304f"), Color("2e1d38")), -30)
+	_add(1.0, func(l: Layer) -> void:
+		for x: float in [-820.0, 760.0]:
+			l.ink.draw_rect(Rect2(x, -124, 112, 136), Pal.STEEL_DARK)
+			for i in 4: l.ink.draw_rect(Rect2(x + 12 + i * 26, -112, 7, 116), Color("5d6876"))
+			l.ink.draw_rect(Rect2(x - 9, -142, 130, 21), Pal.STEEL)
+		for i in 3: l.ink.draw_rect(Rect2(-690 + i * 74, -72 - (i % 2) * 0, 68, 82), Pal.WOOD.darkened(0.1 * i)), -20)
+
+# ---------- storeroom corridor ----------
+
+func _store() -> void:
+	_add(0.6, _wall.bind(Color("2a1a38"), Color("52304f"), Pal.WOOD_DARK), -50)
+	_add(0.8, func(l: Layer) -> void:
+		for i in range(-10, 11):
+			if absi(i) < 2: continue
+			l.ink.draw_rect(Rect2(i * 290 - 100, -620, 200, 620), Color("3c2340"))
+			for k in 4:
+				l.ink.draw_rect(Rect2(i * 290 - 100, -500 + k * 140, 200, 15), Pal.WOOD)
+				for j in 4: l.ink.draw_rect(Rect2(i * 290 - 88 + j * 45, -500 + k * 140 - 46 - (j * i * 7) % 24, 36, 46 + absi(j * i * 7) % 24), [Pal.TEAL_DARK, Pal.CHILLI_DARK, Pal.BRASS_DARK, Color("6d5a80")][absi(j + k + i) % 4]), -40)
+	_add(1.0, func(l: Layer) -> void:
+		_floor(l, Color("24142c"), Color("6b4350"), Color("3c2436"))
+		for x: float in [-430.0, 430.0]:
+			glow(l, Vector2(x, -430), 170, Color(Pal.LANTERN, 0.35))
+			l.ink.draw_line(Vector2(x, -330), Vector2(x, -400), Pal.WOOD_DARK, 19)
+			l.ink.draw_circle(Vector2(x, -430), 27, Pal.LANTERN)
+			l.ink.draw_circle(Vector2(x, -424), 14, Pal.GLOW), -20)
+
+func _bath() -> void:
+	_add(1.0, func(l: Layer) -> void:
+		_wall(l, Color("bfe3dc"), Color("8cc7c0"), Pal.TEAL_DARK)
+		for r in 10:
+			for c in range(-16, 17): l.ink.draw_rect(Rect2(c * 92, -930 + r * 92, 86, 86), Color("d3efe8", 0.6))
+		_floor(l, Color("4c8f8d"), Color("8cc7c0"), Color("6aadaa"), 90), -20)
+
+# ---------- kitchen ----------
+
+func _kitchen() -> void:
+	_add(0.7, func(l: Layer) -> void:
+		_wall(l, Color("7a2f36"), Color("c25a3c"), Pal.WOOD_DARK)
+		for r in 9:
+			for c in range(-24, 25): l.ink.draw_rect(Rect2(c * 96, -760 + r * 78, 90, 72), Color("e8a35c", 0.16 + 0.08 * ((r + c) % 2)))
+		for i in range(-6, 7):
+			glow(l, Vector2(i * 420, -470), 150, Color(Pal.GLOW, 0.3)), -50)
+	_add(0.85, func(l: Layer) -> void:
+		l.ink.draw_line(Vector2(-W, -560), Vector2(W, -560), Pal.STEEL_DARK, 13)
+		for i in range(-9, 10):
+			var x := i * 190.0
+			l.ink.draw_line(Vector2(x, -556), Vector2(x, -500), Pal.STEEL, 6)
+			l.ink.draw_circle(Vector2(x, -456), 47 + absi(i * 13) % 17, [Pal.BRASS, Pal.STEEL_DARK, Pal.TEAL_DARK][absi(i) % 3])
+			l.ink.draw_circle(Vector2(x - 11, -466), 25, [Pal.GLOW, Pal.STEEL, Pal.TEAL][absi(i) % 3])
+		for i in range(-7, 8):
+			var x := i * 330.0
+			l.ink.draw_rect(Rect2(x - 150, -190, 300, 200), Pal.STEEL)
+			l.ink.draw_rect(Rect2(x - 150, -190, 300, 21), Pal.WHITE)
+			l.ink.draw_rect(Rect2(x - 112, -140, 224, 112), Pal.INK)
+			glow(l, Vector2(x, -70), 105, Color(Pal.LANTERN, 0.6))
+			for k in 4: l.ink.draw_colored_polygon(PackedVector2Array([Vector2(x - 84 + k * 46, -32), Vector2(x - 40 + k * 46, -32), Vector2(x - 62 + k * 46, -88 - (k % 2) * 16)]), [Pal.LANTERN, Pal.CHILLI][k % 2]), -40)
+	_add(1.0, _floor.bind(Color("3a1a2c"), Color("93503f"), Color("5a2c34"), 110), -20)
+
+# ---------- Amma's room ----------
+
+func _parlour() -> void:
+	_add(0.75, func(l: Layer) -> void:
+		_wall(l, Color("8a3f48"), Color("d17f58"), Pal.WOOD)
+		for i in range(-30, 31): l.ink.draw_rect(Rect2(i * 110, -1400, 42, 1366), Color("e8a35c", 0.2))
+		for q: Array in [[-520, -520, 150, 120], [-300, -560, 110, 150], [330, -540, 170, 130], [600, -520, 120, 150]]:
+			l.ink.draw_rect(Rect2(q[0] - 12, q[1] - 12, q[2] + 24, q[3] + 24), Pal.BRASS)
+			l.ink.draw_rect(Rect2(q[0], q[1], q[2], q[3]), Pal.CREAM)
+			l.ink.draw_circle(Vector2(q[0] + q[2] * 0.5, q[1] + q[3] * 0.45), q[3] * 0.2, Pal.INK)
+			l.ink.draw_circle(Vector2(q[0] + q[2] * 0.5, q[1] + q[3] * 0.95), q[3] * 0.3, Pal.INK)
+		glow(l, Vector2(0, -560), 300, Color(Pal.GLOW, 0.4))
+		l.ink.draw_line(Vector2(0, -1400), Vector2(0, -640), Pal.WOOD_DARK, 7)
+		l.ink.draw_colored_polygon(PackedVector2Array([Vector2(-50, -640), Vector2(50, -640), Vector2(112, -550), Vector2(-112, -550)]), Pal.TEAL), -50)
+	_add(1.0, func(l: Layer) -> void:
+		_floor(l, Color("4a2030"), Color("a35c44"), Color("7a4038"))
+		for i in 3: l.ink.draw_colored_polygon(PackedVector2Array([Vector2(-640 + i * 60, 14 + i * 9), Vector2(640 - i * 60, 14 + i * 9), Vector2(820 - i * 90, 150 - i * 15), Vector2(-820 + i * 90, 150 - i * 15)]), [Pal.CHILLI, Pal.CREAM, Pal.TEAL_DARK][i]), -20)
+
+# ---------- the last plate ----------
+
+func _vault() -> void:
+	_add(0.7, func(l: Layer) -> void:
+		_wall(l, Color("140b22"), Color("3c2350"), Color("251436"))
+		for r in 13:
+			for c in range(-12, 13): l.ink.draw_rect(Rect2(c * 210 + (105 if r % 2 else 0), -900 + r * 68, 202, 60), Color("4a2d60", 0.35 + 0.15 * ((r * 5 + c * 3) % 3) * 0.5)), -50)
+	_add(0.85, func(l: Layer) -> void:
+		for x: float in [-900.0, -520.0, 520.0, 900.0]:
+			l.ink.draw_rect(Rect2(x - 46, -900, 92, 910), Color("57366c"))
+			l.ink.draw_rect(Rect2(x + 14, -900, 32, 910), Color("40274f"))
+			l.ink.draw_rect(Rect2(x - 66, -40, 132, 50), Color("6b457f")), -40)
+	_add(1.0, _floor.bind(Color("170c24"), Color("543362"), Color("33203f")), -20)
+
+func _hill() -> void:
+	_add(0.03, _stars.bind(Color("0f0a26"), Color("5a3a7a"), 4, Vector2(300, -520)), -60)
+	_add(0.16, _market_city, -50)
+	_add(1.0, func(l: Layer) -> void:
+		var top := PackedVector2Array()
+		for i in 41: top.append(Vector2(-2000 + i * 100, 30 + pow((i - 20) / 20.0, 2) * 420))
+		top.append(Vector2(2000, 1200))
+		top.append(Vector2(-2000, 1200))
+		l.ink.draw_colored_polygon(top, Color("243f45"))
+		for i in 60: l.ink.draw_line(Vector2(-900 + i * 30, 44 + pow((i - 30) / 67.0, 2) * 420), Vector2(-894 + i * 30, 22 + pow((i - 30) / 67.0, 2) * 420), Color("37605c"), 5), -20)
+
+# ---------- moving road for the chase ----------
+
+func _road() -> void:
+	_add(0.03, _stars.bind(Color("170a2b"), Color("74336f"), 7), -60)
+	_add(0.0, func(l: Layer) -> void: for i in 14: l.slide(_house.bind(i), Vector2(i * 300.0, 0), 230.0, 4200.0), -50)
+	_add(0.0, func(l: Layer) -> void: for i in 7: l.slide(_road_stall.bind(i), Vector2(i * 640.0, 0), 640.0, 4480.0), -40)
+	_add(0.0, func(l: Layer) -> void:
+		gradient(l, Rect2(-W, -20, W * 2, 900), Color("5a3452"), Color("2c1338"))
+		for i in 16: l.slide(func(k: Layer) -> void: k.ink.draw_rect(Rect2(-80, 92, 160, 15), Pal.GLOW), Vector2(i * 280.0, 0), 1500.0, 4480.0), -20)
+
+func _house(l: Layer, i: int) -> void:
+	var h := 300.0 + (i * 97) % 260
+	l.ink.draw_rect(Rect2(-150, -h, 302, h + 20), Color("36174b"))
+	for q in 9:
+		if (q * 5 + i * 3) % 4 < 2: l.ink.draw_rect(Rect2(-110 + (q % 3) * 85, -h + 40 + (q / 3) * 80, 32, 44), Color(Pal.LANTERN, 0.7))
+
+func _road_stall(l: Layer, i: int) -> void:
+	l.ink.draw_rect(Rect2(-180, -130, 360, 140), Pal.WOOD)
+	l.ink.draw_rect(Rect2(-170, -300, 16, 200), Pal.WOOD_DARK)
+	l.ink.draw_rect(Rect2(154, -300, 16, 200), Pal.WOOD_DARK)
+	glow(l, Vector2(0, -190), 130, Color(Pal.LANTERN, 0.35))
+	for k in 8: l.ink.draw_circle(Vector2(-150 + k * 43, -136), 19, [Pal.CHILLI, Pal.LANTERN, Color("8fb84a")][i % 3])
+	_awning(l, -210, 420, -372, 84, [Pal.TEAL, Pal.CHILLI, Pal.LANTERN][i % 3], Pal.CREAM)
+
+func _runway() -> void:
+	_add(0.5, func(l: Layer) -> void:
+		gradient(l, Rect2(-W, -1400, W * 2, 1500), Color("150a24"), Color("5a2460"))
+		for i in range(-8, 9): l.ink.draw_colored_polygon(PackedVector2Array([Vector2(i * 260 - 20, -900), Vector2(i * 260 + 20, -900), Vector2(i * 260 + 130, 40), Vector2(i * 260 - 130, 40)]), Color(Pal.GLOW, 0.1)), -50)
+	_add(1.0, func(l: Layer) -> void:
+		l.ink.draw_rect(Rect2(-W, 0, W * 2, 700), Color("1c0f2c"))
+		l.ink.draw_rect(Rect2(-W, 14, W * 2, 70), Pal.CREAM)
+		l.ink.draw_rect(Rect2(-W, 84, W * 2, 26), Pal.CREAM_DARK)
+		for i in range(-20, 21): l.ink.draw_circle(Vector2(i * 120, 97), 9, Pal.LANTERN), -20)
