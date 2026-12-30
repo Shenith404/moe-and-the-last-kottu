@@ -27,5 +27,6 @@ func _run() -> void:
 		root.get_texture().get_image().save_png("res://publishing/screenshots/%s.png" % id.replace("cards:", "choice_"))
 		print("shot ", id)
 	main.stop_show()
+	for f: String in [save.path, save.path + ".bak"]: DirAccess.remove_absolute(f)
 	await root.get_node("Sound").hush()
 	quit()

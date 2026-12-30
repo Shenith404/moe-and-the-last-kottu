@@ -13,13 +13,15 @@ func set_stage() -> void:
 	frame(Vector2(10, -210), 1.25)
 
 func intro() -> void:
-	mild.position.x = 700
+	mild.position.x = 520
 	mild.scale = Vector2(0.3, 1)
+	mild.visible = false
 	for i in 4:
 		sfx("step", 0.6)
 		shake(2)
 		await w(0.42)
 	sfx("creak", 0.8)
+	mild.visible = true
 	to(mild, "scale", Vector2.ONE, 0.7, Tween.TRANS_BACK, Tween.EASE_OUT)
 	await walk(mild, 260, 1.5)
 	mild.facing = -1

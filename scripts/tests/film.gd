@@ -19,6 +19,11 @@ func _grab() -> Image:
 	await RenderingServer.frame_post_draw
 	var im := root.get_texture().get_image()
 	im.convert(Image.FORMAT_RGB8)
+	if im.get_width() > im.get_height() * 2:      # ultrawide: keep its shape inside the small picture
+		im.resize(480, int(480.0 * im.get_height() / im.get_width()), Image.INTERPOLATE_BILINEAR)
+		var tall := Image.create(480, 270, false, Image.FORMAT_RGB8)
+		tall.blit_rect(im, Rect2i(Vector2i.ZERO, im.get_size()), Vector2i(0, 30))
+		return tall
 	im.resize(480, 270, Image.INTERPOLATE_BILINEAR)
 	return im
 
@@ -66,7 +71,7 @@ func _run() -> void:
 				if parts[1] != "menu": main.menus.call("open_" + parts[1])
 		if parts[0] in ["cards", "page"]:
 			for i in 45: await process_frame
-			await _shot("res://builds/shots/film/%s.png" % name_)
+			await _shot("res://builds/shots/film/%s%s.png" % [name_, "" if args.size == "1280x720" else "_" + args.size])
 			continue
 		var start_state: int = main.state
 		var next := 0.4
@@ -77,10 +82,11 @@ func _run() -> void:
 			if ticks / 30.0 >= next:
 				next += float(args.every)
 				pics.append(await _grab())
-		_sheet(pics, "res://builds/shots/film/%s.png" % name_)
+		_sheet(pics, "res://builds/shots/film/%s%s.png" % [name_, "" if args.size == "1280x720" else "_" + args.size])
 		print("%s: %.1f s, %d pictures" % [id, ticks / 30.0, pics.size()])
 	for f in [save.path, save.path + ".bak", save.path + ".tmp"]:
 		if FileAccess.file_exists(f): DirAccess.remove_absolute(f)
 	if main.current: main.stop_show()
+	for f: String in [save.path, save.path + ".bak"]: DirAccess.remove_absolute(f)
 	await root.get_node("Sound").hush()
 	quit()
