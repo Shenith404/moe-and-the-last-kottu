@@ -1,0 +1,5 @@
+{
+  "_note": "How high or low each character speaks. 1.0 = the voice file as recorded. Above 1 = higher and faster, below 1 = lower and slower. Characters not listed use 1.0.",
+  "cat": 1.25, "parrot": 1.3, "penguin": 1.22, "smallchef": 1.25, "grandmother": 1.1, "amma": 1.08,
+  "clang": 0.92, "giant": 0.8, "door": 0.84, "bridge": 0.82, "largeman": 0.86, "bland": 0.93, "waiter": 1.06
+}

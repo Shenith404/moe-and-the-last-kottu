@@ -2,7 +2,7 @@ extends Node
 ## Autoload "Save": progress and settings, with a backup and safe recovery.
 signal changed
 const DEFAULT := {
-	version = 1, found = [], seen = [], last_m1_ending = "", resume = "",
+	version = 1, found = [], seen = [], last_m1_ending = "", resume = "", fails = 0,
 	settings = {master = 0.9, voice = 1.0, music = 0.6, effects = 0.7, subtitles = true, subtitle_size = 1, no_timer = false, reduced = false, fullscreen = false},
 }
 var path := "user://save.json"
@@ -45,6 +45,7 @@ func _merge(got: Dictionary) -> void:
 			if id is String and not id in data[k]: data[k].append(id)
 	for k: String in ["last_m1_ending", "resume"]:
 		if got.get(k) is String: data[k] = got[k]
+	if got.get("fails") is float or got.get("fails") is int: data.fails = clampi(int(got.fails), 0, 999999)
 	for k: String in data.settings:
 		var v: Variant = got.settings.get(k)
 		if v == null: continue

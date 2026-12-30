@@ -36,6 +36,19 @@ func _ready() -> void:
 		for i in head.size(): d[head[i]] = row[i]
 		lines[d.line_id] = d
 
+var _pitch := {}
+var _pitch_read := false
+
+## How high or low a character speaks, from data/voice_style.json. A missing or broken file means normal voices.
+func voice_pitch(character: String) -> float:
+	if not _pitch_read:
+		_pitch_read = true
+		var f := FileAccess.open("res://data/voice_style.json", FileAccess.READ)
+		var got: Variant = JSON.parse_string(f.get_as_text()) if f else null
+		if got is Dictionary: _pitch = got
+	var v: Variant = _pitch.get(character, 1.0)
+	return clampf(v, 0.6, 1.6) if (v is float or v is int) else 1.0
+
 func mission(id: String) -> Dictionary:
 	for m: Dictionary in missions:
 		if m.id == id: return m

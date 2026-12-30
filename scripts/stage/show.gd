@@ -5,6 +5,7 @@ extends Node2D
 signal finished
 signal subtitle(line: Dictionary, seconds: float)
 signal subtitle_end
+signal bang(effect: String)       ## a loud effect played: the comic word layer listens
 
 const FLOOR := 40.0
 var bg: Backdrop
@@ -135,6 +136,7 @@ func fx(kind: String, at: Vector2, n := 18, power := 1.0) -> void:
 
 func sfx(n: String, pitch := 1.0, db := 0.0) -> void:
 	Sound.effect(n, self, pitch, db)
+	if db > -9.0: bang.emit(n)
 
 # ---------- time ----------
 
@@ -230,7 +232,8 @@ func say(tail := 0.12) -> void:
 		_voice = AudioStreamPlayer.new()
 		_voice.stream = stream
 		_voice.bus = "Voice"
-		_voice.pitch_scale = 1.0
+		_voice.pitch_scale = Story.voice_pitch(line.character)
+		secs /= _voice.pitch_scale
 		add_child(_voice)
 		_voice.play()
 	var who: Actor = cast.get(line.character) if is_instance_valid(cast.get(line.character)) else null

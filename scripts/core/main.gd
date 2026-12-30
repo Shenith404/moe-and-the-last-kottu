@@ -12,11 +12,16 @@ var replaying := false
 var stage: Node2D
 var hud: Hud
 var menus: Menus
+var chaos: Chaos
 var current: Show
 var _opening := ""         ## the mission whose opening is playing
 var _held := 0.0
 var _seen_id := ""
 var _skip_to: Callable
+const TRACKS := {
+	"m1_s1": "market", "m1_s2": "goose", "m1_s3": "sneak", "m1_s4": "market", "m1_s5": "kitchen", "m1_s6": "warm", "m1_s7": "sneak",
+	"m2_s1": "train", "m2_s2": "sneak", "m2_s3": "lullaby", "m2_s4": "warm", "m2_s5": "goose", "m2_s6": "chase", "m2_s7": "robot", "m2_s8": "baron",
+}
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -30,6 +35,13 @@ func _ready() -> void:
 	hud = Hud.new()
 	layer.add_child(hud)
 	hud.chosen.connect(choose)
+	var silly := CanvasLayer.new()
+	silly.layer = 12
+	add_child(silly)
+	chaos = Chaos.new()
+	chaos.process_mode = Node.PROCESS_MODE_PAUSABLE
+	silly.add_child(chaos)
+	state_changed.connect(chaos.on_state)
 	var top := CanvasLayer.new()
 	top.layer = 20
 	add_child(top)
@@ -66,12 +78,27 @@ func _process(dt: float) -> void:
 		time_left -= dt
 		if ceilf(before) != ceilf(time_left): Sound.effect("tick" if time_left > 3.0 else "ding", self, 1.0, -6.0)
 		hud.set_timer(maxf(time_left, 0.0) / float(scene.timer))
+		Sound.rush(1.0 - maxf(time_left, 0.0) / float(scene.timer))
 		if time_left <= 0.0: choose(scene.too_slow.id)
 	if state in [INTRO, RESULT]:
 		var can := Save.seen(_seen_id)
 		_held = _held + dt if can and Input.is_key_pressed(KEY_SPACE) else 0.0
 		hud.set_skip(can, clampf(_held / 0.5, 0.0, 1.0))
 		if _held >= 0.5: skip()
+
+## Clicking on a character while choosing makes them jump.
+func _input(e: InputEvent) -> void:
+	if not (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT): return
+	if state != CHOOSE or get_tree().paused or not is_instance_valid(current): return
+	if e.position.y > get_viewport().get_visible_rect().size.y * 0.62: return
+	var at: Vector2 = current.get_canvas_transform().affine_inverse() * e.position
+	var best: Actor = null
+	for n: Node in current.world.get_children():
+		if n is Actor and n.visible:
+			var d: Vector2 = at - n.position
+			if absf(d.x) < 95.0 * absf(n.scale.x) and d.y < 30.0 and d.y > -340.0 * absf(n.scale.y):
+				if best == null or absf(d.x) < absf(at.x - best.position.x): best = n
+	if best: chaos.poke(best, current)
 
 func _unhandled_input(e: InputEvent) -> void:
 	if not (e is InputEventKey and e.pressed and not e.echo): return
@@ -104,6 +131,7 @@ func _play(file: String, routine: String, ids: Array, seen_id: String, done: Cal
 	_skip_to = done
 	show.subtitle.connect(hud.show_line)
 	show.subtitle_end.connect(hud.hide_line)
+	show.bang.connect(chaos.word)
 	show.finished.connect(func() -> void:
 		if show == current:
 			Save.mark_seen(seen_id)
@@ -151,7 +179,7 @@ func start_scene(id: String, with_intro: bool) -> void:
 	result = {}
 	Save.data.resume = id
 	Save.store()
-	Sound.music({"m1_s5": "kitchen", "m1_s6": "warm", "m2_s6": "chase", "m2_s8": "baron"}.get(id, "market" if scene.mission == "m1" else "train"))
+	Sound.music(TRACKS.get(id, "market"))
 	if with_intro:
 		_set_state(INTRO)
 		_play(id, "intro", scene.intro.lines, id + "_intro", offer)
@@ -176,6 +204,7 @@ func choose(id: String) -> void:
 	if state != CHOOSE or get_tree().paused: return
 	_set_state(RESULT)
 	time_left = 0.0
+	Sound.rush(0.0)
 	result = Story.results[id]
 	Sound.effect("click", self)
 	_play(scene.id, id.trim_prefix(scene.id + "_"), result.lines, id, _result_done)
@@ -194,14 +223,18 @@ func _result_done() -> void:
 			Save.data.resume = ""
 			if scene.mission == "m1": Save.data.last_m1_ending = result.id
 			Save.find_result(result.id)
-			Sound.effect("tada", self)
+			Sound.effect("fanfare", self)
+			chaos.judges(true)
 			var next := [["Next mission", start_mission.bind("m2"), Pal.CHILLI], ["Menu", go_menu, Pal.TEAL_DARK]] if scene.mission == "m1" else [["Menu", go_menu, Pal.CHILLI]]
 			next.append(["Try another", start_scene.bind(scene.id, false), Pal.TEAL_DARK])
 			hud.show_result("Ending found!", result.title, result.joke, next, Pal.TEAL)
 		_:
+			Save.data.fails = int(Save.data.fails) + 1
 			Save.find_result(result.id)
-			Sound.effect("fail", self, 1.0, -4.0)
-			hud.show_result("Saved to the gallery", result.title, result.joke, [["Try again", start_scene.bind(scene.id, false), Pal.CHILLI], ["Menu", go_menu, Pal.TEAL_DARK]])
+			Sound.tape_stop()
+			Sound.effect("fail_" + "abcd"[randi() % 4], self, 1.0, -3.0)
+			chaos.judges(false)
+			hud.show_result("Fail number %d!  Saved to the gallery" % Save.data.fails, result.title, result.joke, [["Try again", start_scene.bind(scene.id, false), Pal.CHILLI], ["Menu", go_menu, Pal.TEAL_DARK]])
 
 ## Leaves the last picture on screen behind the result panel, but stops its voices.
 func stop_or_freeze() -> void:
