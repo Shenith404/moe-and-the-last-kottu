@@ -17,6 +17,9 @@ func _targets() -> Dictionary:
 		"love": p.merge({neck = 8 + sin(t * 5) * 9, tilt = sin(t * 5) * 6, wing = 18}, true)
 	return p
 
+func _tick(_dt: float) -> void:
+	queue_redraw()
+
 func head_global() -> Vector2:
 	return global_transform * Vector2(facing * (64 + v("neck")), -188)
 

@@ -1,0 +1,6 @@
+Moe and the Last Kottu
+
+Story, art, animation, sound effects and music were made from scratch for this game.
+
+Made with Godot Engine 4.8 (MIT licence), godotengine.org
+First voices made with the Kokoro-82M voice model by hexgrad (Apache 2.0 licence)

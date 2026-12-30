@@ -53,7 +53,7 @@ func _targets() -> Dictionary:
 			p.merge({la1 = -152 - h * 14, ra1 = 152 + h * 14, la2 = -14, ra2 = 14, lift = h * 34, ll1 = -14, rl1 = 14, ll2 = -h * 30, rl2 = -h * 30, sy = 0.94 + h * 0.12, sx = 1.05 - h * 0.09}, true)
 		"think": p.merge({ra1 = 44, ra2 = 118, la1 = 26, la2 = 74, head = 10 + sin(t * 1.6) * 3, lean = -3}, true)
 		"hide": p.merge({ll1 = 82, rl1 = 92, ll2 = -140, rl2 = -140, lean = 26, la1 = 100, ra1 = 108, la2 = 96, ra2 = 96, head = 16}, true)
-		"squashed": p.merge({sy = 0.2, sx = 1.75, la1 = -84, ra1 = 84, ll1 = -58, rl1 = 58}, true)
+		"squashed": p.merge({sy = 0.36, sx = 1.5, la1 = -84, ra1 = 84, ll1 = -34, rl1 = 34}, true)
 		"dizzy": p.merge({lean = sin(t * 4.0) * 12, head = cos(t * 4.0) * 16, la1 = -24 + sin(t * 4) * 20, ra1 = 24 + sin(t * 4) * 20, ll1 = -12, rl1 = 12}, true)
 		"point": p.merge({ra1 = 92, ra2 = 0, la1 = -40, la2 = 96, lean = 5}, true)
 		"offer": p.merge({ra1 = 62, ra2 = 28, la1 = 54, la2 = 34, lean = 5}, true)
@@ -130,7 +130,10 @@ func head_global() -> Vector2:
 
 func _tick(dt: float) -> void:
 	_solve()
-	if who != "moe": return
+	if who == "moe": _swing_scarf(dt)
+	_refresh()
+
+func _swing_scarf(dt: float) -> void:
 	var m := global_transform * _body_xf()
 	var root := m * (_j.neck as Vector2)
 	var gs := global_scale.y
@@ -160,49 +163,122 @@ func _tick(dt: float) -> void:
 				else:
 					_scarf[i] -= fix
 
-func _draw() -> void:
-	if _j.is_empty(): _solve()
+## Body parts, back to front. Each is built once and then only moved and turned.
+const PARTS := ["scarf", "lup", "lfore", "lthigh", "lshin", "lfoot", "rthigh", "rshin", "rfoot", "torso", "skull", "face", "hat", "pom", "rup", "rfore"]
+var _parts := {}
+var _sig := 0
+var _face_sig := 0
+
+func _ready() -> void:
+	var back := RenderingServer.canvas_item_create()
+	var front := RenderingServer.canvas_item_create()
+	for r: RID in [back, front]: RenderingServer.canvas_item_set_parent(r, get_canvas_item())
+	RenderingServer.canvas_item_set_draw_index(back, 0)
+	RenderingServer.canvas_item_set_draw_index(front, 1)
+	_parts["_"] = [back, front]
+	for i in PARTS.size():
+		var pair: Array = []
+		for r: RID in [back, front]:
+			var it := RenderingServer.canvas_item_create()
+			RenderingServer.canvas_item_set_parent(it, r)
+			RenderingServer.canvas_item_set_draw_index(it, i)
+			pair.append(it)
+		_parts[PARTS[i]] = pair
+	_solve()
+	_refresh()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE:
+		for k: String in _parts:
+			for r: RID in _parts[k]: RenderingServer.free_rid(r)
+		_parts.clear()
+
+func _part(k: String, paint: Callable) -> void:
 	shapes.clear()
-	shapes.xf = _body_xf()
+	paint.call()
+	shapes.build(tint(outline), border)
+	var pair: Array = _parts[k]
+	for i in 2:
+		RenderingServer.canvas_item_clear(pair[i])
+		(shapes.edge if i == 0 else shapes.fill).emit(pair[i])
+
+func _place(k: String, m: Transform2D) -> void:
+	for r: RID in _parts[k]: RenderingServer.canvas_item_set_transform(r, m)
+
+## A frame at "at" whose downward axis points to "towards".
+func _bone(at: Vector2, towards: Vector2) -> Transform2D:
+	return Transform2D((towards - at).angle() - PI * 0.5, at)
+
+func _refresh() -> void:
+	if _parts.is_empty(): return
+	var sig := hash([who, extra, coat, grey, round_belly, outline, border])
 	var ink := tint(Pal.INK)
 	var limb := _b("limb")
-	var skin := ink
-	if who == "moe" and not _scarf.is_empty():
-		var keep := shapes.xf
-		shapes.xf = Transform2D.IDENTITY
-		var inv := global_transform.affine_inverse()
-		var pts: Array = []
-		for q in _scarf: pts.append(inv * q)
-		shapes.line(pts, 17.0, tint(Pal.CHILLI))
-		shapes.xf = keep
-	_limb("l", limb, skin)
-	_leg("l", limb, ink)
-	_leg("r", limb, ink)
-	_torso(limb, ink)
-	_head(ink)
-	_limb("r", limb, skin)
-	shapes.paint(self, tint(outline), border)
+	if sig != _sig:
+		_sig = sig
+		_face_sig = 0
+		for s: String in ["l", "r"]:
+			_part(s + "up", _draw_up.bind(s, limb, ink))
+			_part(s + "fore", _draw_fore.bind(s, limb, ink))
+			_part(s + "thigh", func() -> void: shapes.line([Vector2.ZERO, Vector2(0, _b("thigh"))], limb, ink))
+			_part(s + "shin", func() -> void: shapes.line([Vector2.ZERO, Vector2(0, _b("shin"))], limb, ink))
+			_part(s + "foot", func() -> void: shapes.line([Vector2.ZERO, Vector2(limb * 0.95, 0)], limb * 1.05, ink))
+		_part("torso", _torso.bind(limb, ink))
+		for k: String in ["skull", "hat"]: _part(k, _head.bind(k, ink))
+		if who == "moe": _part("pom", _draw_pom)
+	var spin_eyes := int(clock * 20.0) if expression == "dizzy" else 0
+	var fs := hash([expression, blinking(), talking, int(mouth_level * 7.0), Vector2i(look * 6.0), spin_eyes, grey])
+	if fs != _face_sig:
+		_face_sig = fs
+		_part("face", _head.bind("face", ink))
+	var m := _body_xf()
+	_place("_", m)
+	for s: String in ["l", "r"]:
+		_place(s + "up", _bone(_j[s + "sh"], _j[s + "elbow"]))
+		_place(s + "fore", _bone(_j[s + "elbow"], _j[s + "hand"]))
+		_place(s + "thigh", _bone(_j.hip, _j[s + "knee"]))
+		_place(s + "shin", _bone(_j[s + "knee"], _j[s + "foot"]))
+		_place(s + "foot", Transform2D(0, _j[s + "foot"]))
+	_place("torso", Transform2D(deg_to_rad(v("lean")), _j.hip))
+	var h := Transform2D(_j.ha, _j.head)
+	for k: String in ["skull", "face", "hat"]: _place(k, h)
+	if who == "moe":
+		_place("pom", h * Transform2D(0, Vector2(clampf(-v("lean") * 0.35 + _vel.get("lift", 0.0) * 0.03, -16, 16), 0)))
+		if not _scarf.is_empty():
+			_part("scarf", _draw_scarf)
+			_place("scarf", (global_transform * m).affine_inverse() if absf((global_transform * m).determinant()) > 0.0001 else Transform2D.IDENTITY)
 
-func _limb(s: String, w: float, c: Color) -> void:
+func _draw_scarf() -> void:
+	var gs := absf(global_scale.y)
+	var keep := border
+	shapes.line(_scarf, 17.0 * gs, tint(Pal.CHILLI))
+	border = keep
+
+func _draw_pom() -> void:
+	shapes.circle(Vector2(-2, -69), 17, tint(Pal.CREAM))
+	shapes.circle(Vector2(3, -64), 9, tint(Pal.CREAM_DARK), false)
+
+func _sleeve(s: String, c: Color) -> Color:
 	var sleeve: Color = {"clang": Pal.CREAM, "mild": Color("37506b"), "bland": Color("77777f"), "amma": Pal.CHILLI, "person": coat, "granny": coat, "giant": Color("4f6fa0")}.get(who, c)
-	if s == "l": sleeve = sleeve.darkened(0.16) if who != "moe" else sleeve
-	shapes.line([_j[s + "sh"], _j[s + "elbow"], _j[s + "elbow"].lerp(_j[s + "hand"], 0.5)], w * (1.25 if who != "moe" else 1.0), tint(sleeve))
-	shapes.line([_j[s + "elbow"].lerp(_j[s + "hand"], 0.5), _j[s + "hand"]], w, c)
-	shapes.circle(_j[s + "hand"], w * 0.72, c)
+	return tint(sleeve.darkened(0.16) if s == "l" and who != "moe" else sleeve)
 
-func _leg(s: String, w: float, c: Color) -> void:
-	shapes.line([_j.hip, _j[s + "knee"], _j[s + "foot"]], w, c)
-	shapes.line([_j[s + "foot"], (_j[s + "foot"] as Vector2) + Vector2(w * 0.95, 0)], w * 1.05, c)
+func _draw_up(s: String, w: float, c: Color) -> void:
+	shapes.line([Vector2.ZERO, Vector2(0, _b("arm"))], w * (1.25 if who != "moe" else 1.0), _sleeve(s, c))
+
+func _draw_fore(s: String, w: float, c: Color) -> void:
+	var f := _b("fore")
+	shapes.line([Vector2(0, f * 0.5), Vector2(0, f)], w, c)
+	shapes.circle(Vector2(0, f), w * 0.72, c)
+	shapes.line([Vector2.ZERO, Vector2(0, f * 0.5)], w * (1.25 if who != "moe" else 1.0), _sleeve(s, c))
 
 func _side(at: Vector2, w: float) -> Array:
-	var up: Vector2 = _j.up
-	var n := Vector2(-up.y, up.x)
+	var n := Vector2(1, 0)
 	return [at - n * w, at + n * w]
 
 func _torso(w: float, ink: Color) -> void:
-	var hip: Vector2 = _j.hip
-	var neck: Vector2 = _j.neck
-	var up: Vector2 = _j.up
+	var hip := Vector2.ZERO
+	var neck := Vector2(0, -_b("torso"))
+	var up := Vector2(0, -1)
 	match who:
 		"moe":
 			shapes.line([hip, neck], w * 1.15, ink)
@@ -212,7 +288,7 @@ func _torso(w: float, ink: Color) -> void:
 			shapes.line([neck + Vector2(-12, 9), neck + Vector2(12, 9)], 4, tint(Pal.CHILLI_DARK), false)
 		"clang":
 			var mid := hip.lerp(neck, 0.42)
-			shapes.ellipse(mid, Vector2(96, 84), tint(Pal.CREAM), true, deg_to_rad(v("lean")))
+			shapes.ellipse(mid, Vector2(96, 84), tint(Pal.CREAM))
 			var a := _side(neck - up * 8, 66)
 			var b := _side(mid, 92)
 			shapes.poly([a[0], a[1], b[1], b[0]], tint(Pal.CREAM))
@@ -253,74 +329,69 @@ func _torso(w: float, ink: Color) -> void:
 		shapes.ellipse(hip.lerp(neck, 0.4), Vector2(54, 48), tint(Pal.WHITE))
 		shapes.poly([hip + Vector2(-44, -20), hip + Vector2(-86, -44), hip + Vector2(-40, -48)], tint(Pal.WHITE))
 
-func _head(ink: Color) -> void:
+func _head(part: String, ink: Color) -> void:
 	var r := _b("head")
-	var keep := shapes.xf
-	shapes.xf = keep * Transform2D(_j.ha, _j.head)
 	var fur := Color("d8d2dc")
 	match who:
 		"moe":
-			shapes.circle(Vector2.ZERO, r, ink)
-			draw_eyes(Vector2(9, 5), 16.5, Vector2(14.5, 18.5), tint(Pal.WHITE), ink, ink)
-			draw_mouth(Vector2(10, 31), 17, tint(Pal.WHITE))
-			if extra == "goose":
+			if part == "skull": shapes.circle(Vector2.ZERO, r, ink)
+			if part == "face": draw_eyes(Vector2(9, 5), 16.5, Vector2(14.5, 18.5), tint(Pal.WHITE), ink, ink)
+			if part == "face": draw_mouth(Vector2(10, 31), 17, tint(Pal.WHITE))
+			if part == "hat" and extra == "goose":
 				shapes.poly([Vector2(20, 14), Vector2(72, 22), Vector2(20, 32)], tint(Pal.LANTERN))
-			if extra == "beard":
+			if part == "hat" and extra == "beard":
 				shapes.poly([Vector2(-22, 26), Vector2(40, 24), Vector2(26, 82), Vector2(8, 96), Vector2(-10, 74)], fur)
-			var bob := clampf(-v("lean") * 0.35 + _vel.get("lift", 0.0) * 0.03, -16, 16)
-			shapes.poly([Vector2(-r - 3, -9), Vector2(-r + 2, -31), Vector2(-24, -52), Vector2(4, -59), Vector2(30, -50), Vector2(r - 2, -30), Vector2(r + 3, -9)], tint(Pal.TEAL))
-			shapes.poly([Vector2(16, -56), Vector2(30, -50), Vector2(r - 2, -30), Vector2(r + 2, -14), Vector2(26, -14)], tint(Pal.TEAL_DARK), false)
-			shapes.line([Vector2(-r + 1, -13), Vector2(r - 1, -13)], 16, tint(Pal.TEAL_DARK))
-			shapes.circle(Vector2(-2 + bob, -69), 17, tint(Pal.CREAM))
-			shapes.circle(Vector2(3 + bob, -64), 9, tint(Pal.CREAM_DARK), false)
-			if extra == "veil":
+			if part == "hat": shapes.poly([Vector2(-r - 3, -9), Vector2(-r + 2, -31), Vector2(-24, -52), Vector2(4, -59), Vector2(30, -50), Vector2(r - 2, -30), Vector2(r + 3, -9)], tint(Pal.TEAL))
+			if part == "hat": shapes.poly([Vector2(16, -56), Vector2(30, -50), Vector2(r - 2, -30), Vector2(r + 2, -14), Vector2(26, -14)], tint(Pal.TEAL_DARK), false)
+			if part == "hat": shapes.line([Vector2(-r + 1, -13), Vector2(r - 1, -13)], 16, tint(Pal.TEAL_DARK))
+			if part == "hat" and extra == "veil":
 				shapes.poly([Vector2(-20, -62), Vector2(-46, -20), Vector2(-84, 90), Vector2(-40, 70), Vector2(-30, 0)], Color(1, 1, 1, 0.8), false)
 		"clang", "smallchef":
-			shapes.circle(Vector2.ZERO, r, ink)
-			draw_eyes(Vector2(9, -2), 17, Vector2(13, 14), Pal.WHITE, ink, ink)
-			draw_mouth(Vector2(10, 30), 28 if talking else 20)
-			shapes.poly([Vector2(8, 10), Vector2(38, 6), Vector2(62, 18), Vector2(36, 24), Vector2(8, 18), Vector2(-20, 24), Vector2(-44, 18), Vector2(-22, 6)], tint(Pal.WOOD_DARK), false)
-			shapes.poly([Vector2(-36, -32), Vector2(-44, -92), Vector2(-20, -132), Vector2(8, -152), Vector2(52, -160), Vector2(66, -138), Vector2(40, -104), Vector2(38, -32)], tint(Pal.WHITE))
-			shapes.poly([Vector2(14, -34), Vector2(24, -100), Vector2(54, -150), Vector2(66, -138), Vector2(40, -104), Vector2(38, -32)], tint(Pal.CREAM_DARK), false)
-			shapes.line([Vector2(-38, -34), Vector2(38, -34)], 17, tint(Pal.CHILLI))
+			if part == "skull": shapes.circle(Vector2.ZERO, r, ink)
+			if part == "face": draw_eyes(Vector2(9, -2), 17, Vector2(13, 14), Pal.WHITE, ink, ink)
+			if part == "face": draw_mouth(Vector2(10, 30), 28 if talking else 20)
+			if part == "hat": shapes.poly([Vector2(8, 10), Vector2(38, 6), Vector2(62, 18), Vector2(36, 24), Vector2(8, 18), Vector2(-20, 24), Vector2(-44, 18), Vector2(-22, 6)], tint(Pal.WOOD_DARK), false)
+			if part == "hat": shapes.poly([Vector2(-36, -32), Vector2(-44, -92), Vector2(-20, -132), Vector2(8, -152), Vector2(52, -160), Vector2(66, -138), Vector2(40, -104), Vector2(38, -32)], tint(Pal.WHITE))
+			if part == "hat": shapes.poly([Vector2(14, -34), Vector2(24, -100), Vector2(54, -150), Vector2(66, -138), Vector2(40, -104), Vector2(38, -32)], tint(Pal.CREAM_DARK), false)
+			if part == "hat": shapes.line([Vector2(-38, -34), Vector2(38, -34)], 17, tint(Pal.CHILLI))
 		"amma", "granny":
-			shapes.circle(Vector2.ZERO, r, ink)
-			shapes.circle(Vector2(-r * 0.7, -r * 0.65), 23, tint(fur))
-			shapes.poly([Vector2(-r, 2), Vector2(-r * 0.86, -r * 0.7), Vector2(0, -r - 6), Vector2(r * 0.8, -r * 0.66), Vector2(r * 0.4, -r * 0.5), Vector2(-r * 0.4, -r * 0.4)], tint(fur))
-			draw_eyes(Vector2(9, 3), 17, Vector2(11, 12), Pal.WHITE, ink, ink)
-			for s: float in [-1.0, 1.0]: shapes.arc(Vector2(9 + 17 * s, 3), 17, 0, TAU, 4.5, tint(Pal.BRASS))
-			draw_mouth(Vector2(9, 28), 13)
+			if part == "skull": shapes.circle(Vector2.ZERO, r, ink)
+			if part == "skull": shapes.circle(Vector2(-r * 0.7, -r * 0.65), 23, tint(fur))
+			if part == "skull": shapes.poly([Vector2(-r, 2), Vector2(-r * 0.86, -r * 0.7), Vector2(0, -r - 6), Vector2(r * 0.8, -r * 0.66), Vector2(r * 0.4, -r * 0.5), Vector2(-r * 0.4, -r * 0.4)], tint(fur))
+			if part == "face": draw_eyes(Vector2(9, 3), 17, Vector2(11, 12), Pal.WHITE, ink, ink)
+			if part == "face":
+				for s: float in [-1.0, 1.0]: shapes.arc(Vector2(9 + 17 * s, 3), 17, 0, TAU, 4.5, tint(Pal.BRASS))
+			if part == "face": draw_mouth(Vector2(9, 28), 13)
 		"mild":
-			shapes.ellipse(Vector2(0, 0), Vector2(r * 0.86, r * 1.3), ink)
-			draw_eyes(Vector2(7, -2), 12, Vector2(10, 11), Pal.WHITE, ink, ink)
-			draw_mouth(Vector2(8, 26), 13)
-			shapes.rect(Rect2(-32, -62, 64, 28), tint(Color("37506b")), true, 6)
-			shapes.line([Vector2(-30, -35), Vector2(48, -35)], 9, tint(Pal.INK))
-			shapes.circle(Vector2(6, -49), 7, tint(Pal.BRASS), false)
+			if part == "skull": shapes.ellipse(Vector2(0, 0), Vector2(r * 0.86, r * 1.3), ink)
+			if part == "face": draw_eyes(Vector2(7, -2), 12, Vector2(10, 11), Pal.WHITE, ink, ink)
+			if part == "face": draw_mouth(Vector2(8, 26), 13)
+			if part == "hat": shapes.rect(Rect2(-32, -62, 64, 28), tint(Color("37506b")), true, 6)
+			if part == "hat": shapes.line([Vector2(-30, -35), Vector2(48, -35)], 9, tint(Pal.INK))
+			if part == "hat": shapes.circle(Vector2(6, -49), 7, tint(Pal.BRASS), false)
 		"bland":
-			shapes.circle(Vector2.ZERO, r, ink)
+			if part == "skull": shapes.circle(Vector2.ZERO, r, ink)
 			var hair := Color("b4b4ba").lerp(Pal.LANTERN, 1.0 - grey if extra == "joy" else 0.0)
-			shapes.poly([Vector2(-r - 3, 6), Vector2(-r, -24), Vector2(-20, -r - 6), Vector2(16, -r - 6), Vector2(r, -22), Vector2(12, -26), Vector2(-24, -18)], hair)
-			draw_eyes(Vector2(8, -2), 16, Vector2(12, 13), Color("dedee2"), ink, ink)
-			draw_mouth(Vector2(9, 34), 14, Color("dedee2"))
-			shapes.poly([Vector2(9, 11), Vector2(38, 14), Vector2(48, 30), Vector2(26, 26), Vector2(9, 21), Vector2(-8, 26), Vector2(-30, 30), Vector2(-20, 14)], hair)
+			if part == "hat": shapes.poly([Vector2(-r - 3, 6), Vector2(-r, -24), Vector2(-20, -r - 6), Vector2(16, -r - 6), Vector2(r, -22), Vector2(12, -26), Vector2(-24, -18)], hair)
+			if part == "face": draw_eyes(Vector2(8, -2), 16, Vector2(12, 13), Color("dedee2"), ink, ink)
+			if part == "face": draw_mouth(Vector2(9, 34), 14, Color("dedee2"))
+			if part == "hat": shapes.poly([Vector2(9, 11), Vector2(38, 14), Vector2(48, 30), Vector2(26, 26), Vector2(9, 21), Vector2(-8, 26), Vector2(-30, 30), Vector2(-20, 14)], hair)
 		"giant":
-			shapes.circle(Vector2.ZERO, r, ink)
-			draw_eyes(Vector2(16, 0), 32, Vector2(23, 26), Pal.WHITE, ink, ink)
-			draw_mouth(Vector2(18, 54), 38)
-			shapes.poly([Vector2(-r - 4, -20), Vector2(-60, -76), Vector2(-90, -150), Vector2(-150, -96), Vector2(-120, -170), Vector2(-40, -164), Vector2(60, -76), Vector2(r + 4, -20)], tint(Pal.CHILLI))
-			shapes.circle(Vector2(-150, -92), 24, tint(Pal.CREAM))
+			if part == "skull": shapes.circle(Vector2.ZERO, r, ink)
+			if part == "face": draw_eyes(Vector2(16, 0), 32, Vector2(23, 26), Pal.WHITE, ink, ink)
+			if part == "face": draw_mouth(Vector2(18, 54), 38)
+			if part == "hat": shapes.poly([Vector2(-r - 4, -20), Vector2(-60, -76), Vector2(-90, -150), Vector2(-150, -96), Vector2(-120, -170), Vector2(-40, -164), Vector2(60, -76), Vector2(r + 4, -20)], tint(Pal.CHILLI))
+			if part == "hat": shapes.circle(Vector2(-150, -92), 24, tint(Pal.CREAM))
 		_:
-			shapes.circle(Vector2.ZERO, r, ink)
-			draw_eyes(Vector2(8, 0), 14, Vector2(11, 14), Pal.WHITE, ink, ink)
-			draw_mouth(Vector2(9, 24), 14)
-			if extra == "cap":
+			if part == "skull": shapes.circle(Vector2.ZERO, r, ink)
+			if part == "face": draw_eyes(Vector2(8, 0), 14, Vector2(11, 14), Pal.WHITE, ink, ink)
+			if part == "face": draw_mouth(Vector2(9, 24), 14)
+			if part == "hat" and extra == "cap":
 				shapes.poly([Vector2(-r - 2, -10), Vector2(-28, -44), Vector2(20, -46), Vector2(r, -12), Vector2(r + 24, -8)], tint(coat.lightened(0.2)))
-			elif extra == "bun":
+			elif part == "hat" and extra == "bun":
 				shapes.circle(Vector2(-16, -r - 8), 18, tint(Pal.WOOD_DARK))
 				shapes.poly([Vector2(-r - 2, -4), Vector2(-28, -36), Vector2(14, -44), Vector2(r, -14)], tint(Pal.WOOD_DARK))
-			elif extra == "tophat":
+			elif part == "hat" and extra == "tophat":
 				shapes.rect(Rect2(-26, -92, 52, 60), tint(Pal.INK))
 				shapes.line([Vector2(-44, -34), Vector2(44, -34)], 10, tint(Pal.INK))
 				shapes.line([Vector2(-24, -44), Vector2(24, -44)], 9, tint(Pal.CHILLI), false)
-	shapes.xf = keep

@@ -13,6 +13,7 @@ var outline := Pal.CREAM
 var border := 5.0
 var grey := 0.0                 ## 0 = full colour, 1 = Baron grey
 var clock := 0.0
+var background := false         ## crowd members rest while they are off screen
 var shapes := Shapes.new()
 var _val := {}
 var _vel := {}
@@ -31,6 +32,7 @@ func set_anim(a: String, snap := false) -> void:
 func _process(dt: float) -> void:
 	dt = minf(dt, 0.05)
 	clock += dt * speed
+	if background and absf(get_global_transform_with_canvas().origin.x - get_viewport_rect().size.x * 0.5) > get_viewport_rect().size.x * 0.5 + 160.0: return
 	_blink -= dt
 	if _blink < -0.12:
 		_blink = randf_range(1.6, 4.5)
@@ -40,7 +42,6 @@ func _process(dt: float) -> void:
 	for k: String in t:
 		_spring(k, t[k], dt)
 	_tick(dt)
-	queue_redraw()
 
 ## A slightly bouncy spring. This is what gives poses overshoot and follow-through.
 func _spring(k: String, target: float, dt: float, stiff := 260.0, damp := 20.0) -> void:

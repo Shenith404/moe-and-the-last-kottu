@@ -11,6 +11,12 @@ boot_splash/show_image=false
 config/use_custom_user_dir=true
 config/custom_user_dir_name="MoeLastKottu"
 
+[autoload]
+
+Story="*res://scripts/core/story.gd"
+Save="*res://scripts/core/save_game.gd"
+Sound="*res://scripts/core/sound.gd"
+
 [display]
 
 window/size/viewport_width=1920
